@@ -16,7 +16,7 @@ material looks like what it is, everything is at real-world size, and light come
 5. [Breaking up tiling and uniformity](#5-breaking-up-tiling-and-uniformity)
 6. [Scale and real-world sizes](#6-scale-and-real-world-sizes)
 7. [Geometry and models](#7-geometry-and-models)
-8. [Lighting, shadows and sky](#8-lighting-shadows-and-sky)
+8. [Lighting, shadows and sky](#8-lighting-shadows-and-sky), including [ray tracing](#ray-tracing)
 9. [Rendering and post-processing](#9-rendering-and-post-processing)
 10. [Environment, vegetation and water](#10-environment-vegetation-and-water)
 11. [Effects and destruction](#11-effects-and-destruction)
@@ -221,6 +221,65 @@ Movement speeds are real (walk 1.4 m/s, run 5 to 7 m/s, tanks 40 to 70 km/h) unl
 - **Night and interiors.** Lit windows are emissive with some variation (not every window lit), street lights are
   actual lights with falloff, muzzle flashes and explosions light their surroundings for a moment.
 
+### Ray tracing
+
+Ray tracing follows light paths through the scene, so it gets right what shadow maps and screen-space effects only
+approximate: reflections of things off screen, light bouncing between surfaces, and shadows that soften with distance.
+It is an **upgrade on capable hardware, never a requirement**. The game must pass every rule in this guide with ray
+tracing off, and ray tracing doesn't make up for missing textures, wrong sizes or bad light placement.
+
+**When to use it.** Spend it where the player will notice, in this order, and stop when the frame budget is used:
+
+| Effect | Worth it when | Without ray tracing |
+|---|---|---|
+| Global illumination (bounced light) | Interiors, caves, narrow streets, moving sun or destructible walls | Baked lightmaps and light probes when the lights and walls don't move; otherwise the engine's real-time or screen-space GI |
+| Reflections | Wet streets, glass fronts, polished floors, mirrors, car paint | Screen-space reflections, falling back to local reflection probes, then the environment map; planar reflections for one flat mirror or water surface |
+| Shadows | Large or close light sources, many small lights, fine detail near the camera | Cascaded shadow maps with soft edges, plus contact shadows |
+| Ambient occlusion | Rarely on its own; ray-traced GI already includes it | Baked AO plus SSAO or GTAO |
+| Full path tracing | Photo mode, cutscenes rendered ahead of time, baking, and reference images to compare the real-time look with | Not needed in play |
+
+Skip ray tracing when the scene is mostly open daylight with rough surfaces, where a good sun, sky and shadow map look
+nearly the same, or when the game can't hold its target frame rate with it on.
+
+**What each platform can do** (checked December 2026; check again before relying on it):
+
+| Platform | Ray tracing | Use |
+|---|---|---|
+| Web (three.js and others) | Standard WebGPU and WebGL have no access to ray tracing hardware. Compute shader ray tracers exist but are too slow for most games. | Baked lightmaps, probes and an environment map first. With `WebGPURenderer`, add `SSGINode` and `SSRNode` on fast devices. Keep `three-gpu-pathtracer` for stills and reference images. |
+| Unreal | Lumen traces GI and reflections, in hardware or in software. | Hardware ray tracing on current consoles and capable PCs, software as the fallback. Epic's budget for Lumen on consoles is about 8 ms of a 30 fps frame and 4 ms at 60 fps. |
+| Apple (custom Metal renderer) | The Metal ray tracing API, with dedicated hardware from A17 Pro and M3. | Check `supportsRaytracing`, but it is also true on older chips that trace slowly on the GPU's general cores, so check the GPU family or measure before turning it on. |
+| Godot | Godot 4.7 exposes hardware ray tracing only as an experimental, low-level `RenderingDevice` API, not as a setting. | `LightmapGI` for fixed levels, `VoxelGI` for small dynamic spaces, `SDFGI` for large worlds. The last two need the desktop Forward+ renderer. |
+
+**Falling back on slower devices.** Pick the tier from what the device supports and a short measured test, not from
+its name, and let the player change it:
+
+1. **High:** hardware ray-traced GI and reflections, with shadow maps for lights that don't need more.
+2. **Medium:** baked or real-time GI without ray hardware, screen-space reflections over reflection probes,
+   shadow maps and screen-space AO.
+3. **Low:** baked lightmaps or probes, an environment map, one sun shadow map and the AO in the materials.
+
+- Every tier shows the same scene: the same light sources, direction, color and overall brightness. A room that is
+  readable with ray tracing isn't black without it, so light and check each level on the low tier too.
+- If the frame rate drops, lower the ray-traced resolution and ray distance first, then turn off shadows, reflections
+  and GI in that order. Never drop textures or the sun's shadows to pay for rays.
+- Turn off what ray tracing replaces. Baked bounce light plus ray-traced GI, or screen-space AO on top of it, counts the
+  same light or shade twice.
+- Screen-space effects can't see what is off screen or hidden. Fade them out at the screen edges into a probe or the
+  environment map, so reflections never cut off or vanish as the camera turns.
+
+**Making it look right.**
+
+- **Denoise.** Real-time ray tracing has only a few rays per pixel, so it needs a denoiser. No crawling noise, no
+  boiling in dark corners, and no smeared trails behind moving objects.
+- **Match reflections to roughness.** Trace sharp reflections only on smooth surfaces; above a roughness of about 0.4,
+  use the GI or probes. Most of the world is rough: ray tracing is no reason to make streets and floors into mirrors.
+- **Keep reflected objects complete.** What appears in a mirror has its textures and is lit. Simpler LODs are fine if
+  the difference can't be seen, and characters and vehicles, including the player's own, appear in reflections.
+- **Keep the ray-traced scene small.** Use instances and lower LODs, leave out tiny or distant objects, and avoid many
+  large overlapping meshes. Alpha-tested leaves and fences are slow to trace, so use opaque or simplified versions.
+- **Allow for animation.** Characters and other deforming meshes update their ray tracing data every frame, so limit
+  how many do at once.
+
 ## 9. Rendering and post-processing
 
 - **Tone mapping and color space:** a filmic tone mapper (ACES Filmic, AgX or Neutral) with sRGB output
@@ -272,8 +331,8 @@ Performance limits are real, but the fix is never to drop textures or switch to 
 - **Level of detail:** at least two LODs for anything that is seen from far away; distant buildings can become
   textured impostors.
 - **Atlases and trim sheets** for building details, so a whole street shares a few materials.
-- **Quality tiers** lower texture resolution, shadow resolution, draw distance, AO quality and vegetation density,
-  in that order. Every tier still meets [2](#2-never-ship-these).
+- **Quality tiers** turn off ray tracing first (see [Ray tracing](#ray-tracing)), then lower texture resolution, shadow
+  resolution, draw distance, AO quality and vegetation density, in that order. Every tier still meets [2](#2-never-ship-these).
 - **Target frame rates** come from the game's own docs; measure on the slowest device it supports.
 
 ## 13. Where assets come from
@@ -343,6 +402,7 @@ photo of the same kind of place:
 4. From the air or a high point, looking toward the horizon.
 5. Low sun or night, if the game has them.
 6. Damage: a destroyed building, a wrecked vehicle, scorch marks.
+7. If the game has ray tracing: an interior and a reflective surface, each with it on and off.
 
 For each screenshot, answer every question with yes, or fix it:
 
@@ -353,6 +413,8 @@ For each screenshot, answer every question with yes, or fix it:
 - Do textures look the right size next to doors, people and vehicles, with no visible repeats?
 - Does light come from a clear source, with darker shaded sides, soft shadows and darker corners?
 - Is everything at its real size, resting on what holds it up?
+- With ray tracing on, are reflections and dark corners free of noise and trails? With it off, is the scene as bright and
+  readable, with no reflections cut off at the screen edge?
 - Is there no void, no edge of the world, no unlit or flat area?
 
 Share the screenshots with the person who asked for the work, and keep the latest set in the game's repo or project

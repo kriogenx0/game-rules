@@ -12,6 +12,12 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 - New: Realistic 3D in detail: a Ray tracing section on when it is worth using, what each platform supports, what to fall back on for slower devices and how to keep it free of noise. Ray tracing is optional, and the game must meet the guide with it off.
 
+## v1.3.0 (2026-12-22)
+
+- New: Games: whoever adds the rules to a game asks which art style it has, suggesting realism first, and records the answer in the game's own docs.
+- New: Games: the chosen art style is strictly followed by every asset, with no mixing or drifting, and only the person changes it.
+- New: Screen and touch: game UI follows the UI rules in agent-rules; where the two differ, the game rules win.
+
 ## v1.2.0 (2026-12-22)
 
 - New: a `guides/` folder, listed under `guides` in index.json: Game design inspiration, Game settings and their components, Building components, City zones and their models, Realistic 3D in detail (numbers, a material reference and a scene audit for the Realistic 3D rule), Mobile and touch controls (code and phone checks for the Screen and touch rule) and Getting assets into a game.

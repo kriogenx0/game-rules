@@ -8,6 +8,12 @@ Applies to every game. The browser rules apply to games that run in a web browse
 - Nothing the player needs sits under a device's notch, camera cutout, rounded corners, status bar or home indicator. Keep controls, text and HUD inside the safe area (in a browser, `env(safe-area-inset-*)` with `viewport-fit=cover`), while the game's world still fills the screen behind them.
 - Expect the visible area to differ from the screen size: some devices and browsers leave space at the top or bottom, or change it as toolbars show and hide. Lay out from the size actually visible, and update on resize, rotation and toolbar changes.
 
+## Game UI
+
+- Menus, HUD, settings, inventory and every other piece of game UI follow the UI rules in [agent-rules](https://github.com/kriogenx0/agent-rules): its design principles (`design-principles.md`) for every game, and its frontend rules (`frontend.md`) for UI built with web technology.
+- Where they differ from these game rules, the game rules win. For example, text in a game can't be selected, though agent-rules keeps content text selectable.
+- The game's art style decides how the UI looks (see Art style in [Games](games.md)); agent-rules decides how it behaves and how clear it is.
+
 ## Controls
 
 - On-screen controls never overlap each other, the HUD or the safe-area edges, at any screen size, aspect ratio or orientation the game supports.

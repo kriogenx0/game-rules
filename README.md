@@ -10,7 +10,7 @@ Start with [games.md](rules/games.md), which says which rules apply to 2D and 3D
 |---|---|
 | [Games](rules/games.md): which rules apply, art style | Every game |
 | [Play and feel](rules/game-play.md): input, feedback, frame rate, saves, pause menu, accessibility | Every game |
-| [Screen and touch](rules/game-screen.md): full screen, safe areas, controls that don't overlap, no browser gestures | Every game |
+| [Screen and touch](rules/game-screen.md): full screen, safe areas, game UI, controls that don't overlap, no browser gestures | Every game |
 | [Safe spawning](rules/game-spawning.md): nothing can hurt the player where they spawn | Every game |
 | [3D collision](rules/game-collision.md): no clipping, invisible barriers or passing through objects | 3D games |
 | [Realistic 3D](rules/game-realistic-3d.md): lighting, geometry, materials, textures, environment | 3D games |
@@ -36,9 +36,9 @@ Copy a release's `rules/` and `guides/` folders into your game repo, so agents h
 
 ```sh
 mkdir -p docs/game-rules
-curl -fsSL https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.2.0 -o /tmp/game-rules.tgz
-tar -xzf /tmp/game-rules.tgz --strip-components=2 -C docs/game-rules game-rules-1.2.0/rules
-tar -xzf /tmp/game-rules.tgz --strip-components=1 -C docs/game-rules game-rules-1.2.0/guides
+curl -fsSL https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.3.0 -o /tmp/game-rules.tgz
+tar -xzf /tmp/game-rules.tgz --strip-components=2 -C docs/game-rules game-rules-1.3.0/rules
+tar -xzf /tmp/game-rules.tgz --strip-components=1 -C docs/game-rules game-rules-1.3.0/guides
 ```
 
 The rules land in `docs/game-rules/` and the guides in `docs/game-rules/guides/`. Leave out the last line if you only want the rules.
@@ -60,7 +60,14 @@ Read the guides in docs/game-rules/guides/ when the work touches their topic.
 
 The `@` lines make Claude Code load each file; other agents follow the first two lines. Don't add `@` lines for the guides: they are long, so agents should open them only when needed. A 2D game can leave out the 3D-only files. To update, run the same command with a newer version and review the [changelog](CHANGELOG.md).
 
-Say in your game's own docs whether it is 2D or 3D and, for 2D, whether it aims for a realistic look. Keep anything specific to your game there too, not in these files.
+When you add the rules to a game, ask what art style it has. Most games aim for realism, so suggest that first; [games.md](rules/games.md#art-style) lists the other choices. An agent adding the rules asks this itself. The chosen style is then strictly followed. Record the answer in the game's own docs, for example:
+
+```md
+- **Dimensions:** 3D
+- **Art style:** realistic
+```
+
+Keep anything specific to your game there too, not in these files.
 
 ## Publish them on a site
 
@@ -75,7 +82,7 @@ The latest release is at `https://api.github.com/repos/kriogenx0/game-rules/rele
 A Node project can install a release instead of fetching files, with the tarball as a dependency in `package.json`; the files are then in `node_modules/game-rules/`:
 
 ```json
-"game-rules": "https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.2.0"
+"game-rules": "https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.3.0"
 ```
 
 ## Contributing

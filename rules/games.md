@@ -13,7 +13,7 @@ Rules for AI coding agents (and people) building games and the tools made alongs
 | [Realistic 3D](game-realistic-3d.md): lighting, geometry, materials, textures, environment | No | No | Yes |
 | [Realistic behavior](game-realistic-behavior.md): physics, animation, camera, audio, characters, world | No | Yes | Yes |
 
-The game's own docs say whether it is 2D or 3D and, for a 2D game, whether it aims for a realistic look. If they don't say, ask before visual work.
+The game's own docs say whether it is 2D or 3D and its art style (see [Art style](#art-style)). If they don't say, ask before visual work.
 
 ## Guides
 
@@ -21,5 +21,11 @@ The game-rules repo also has longer guides, which a game can copy next to these 
 
 ## Art style
 
+- When these rules are added to a game, ask the person which art style the game has, unless its docs already say. Ask one question with realism first as the suggested answer, since most games aim for it:
+  - **Realistic** (suggested): looks like the real world.
+  - **Stylized**: painterly, toon-shaded or exaggerated shapes, still textured and lit.
+  - **Pixel art, hand-drawn or another 2D style**: 2D games only.
+  - Something else, in their own words.
+- Write the answer in the game's own docs, not in these files: 2D or 3D, the art style, and any reference games or images they name. Don't assume realism without asking; if the person can't answer yet, work as if it were realistic and ask again before finishing visual work.
 - Every 3D game strictly follows [Realistic 3D](game-realistic-3d.md), whether it aims for photorealism or a stylized look. No 3D game is low poly.
 - Every part of the game holds to one consistent look: models, textures, lighting, UI, effects, animation and sound all belong to the same world.

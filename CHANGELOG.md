@@ -10,6 +10,10 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+## v1.3.0 (2026-12-22)
+
+- New: Games: whoever adds the rules to a game asks which art style it has, suggesting realism first, and records the answer in the game's own docs.
+
 ## v1.2.0 (2026-12-22)
 
 - New: a `guides/` folder, listed under `guides` in index.json: Game design inspiration, Game settings and their components, Building components, City zones and their models, Realistic 3D in detail (numbers, a material reference and a scene audit for the Realistic 3D rule), Mobile and touch controls (code and phone checks for the Screen and touch rule) and Getting assets into a game.

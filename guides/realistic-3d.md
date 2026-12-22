@@ -32,7 +32,7 @@ material looks like what it is, everything is at real-world size, and light come
   textured and lit, never flat colored boxes. Write the style down in the game's design docs so the choice is deliberate.
 - **2D games** skip this guide. No 3D game is low poly (see the Games rule, `games.md`).
 
-A game says which it is in its own docs (for example a design doc). If it doesn't say, treat it as realistic.
+A game says which it is in its own docs (for example a design doc). If it doesn't say, ask, and treat it as realistic until answered.
 
 ## 2. Never ship these
 

@@ -60,7 +60,7 @@ Read the guides in docs/game-rules/guides/ when the work touches their topic.
 
 The `@` lines make Claude Code load each file; other agents follow the first two lines. Don't add `@` lines for the guides: they are long, so agents should open them only when needed. A 2D game can leave out the 3D-only files. To update, run the same command with a newer version and review the [changelog](CHANGELOG.md).
 
-When you add the rules to a game, ask what art style it has. Most games aim for realism, so suggest that first; [games.md](rules/games.md#art-style) lists the other choices. An agent adding the rules asks this itself. Record the answer in the game's own docs, for example:
+When you add the rules to a game, ask what art style it has. Most games aim for realism, so suggest that first; [games.md](rules/games.md#art-style) lists the other choices. An agent adding the rules asks this itself. The chosen style is then strictly followed. Record the answer in the game's own docs, for example:
 
 ```md
 - **Dimensions:** 3D

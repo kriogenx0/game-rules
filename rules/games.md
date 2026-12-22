@@ -15,6 +15,10 @@ Rules for AI coding agents (and people) building games and the tools made alongs
 
 The game's own docs say whether it is 2D or 3D and, for a 2D game, whether it aims for a realistic look. If they don't say, ask before visual work.
 
+## Guides
+
+The game-rules repo also has longer guides, which a game can copy next to these rules. Two add detail to a rule above and are requirements where they apply: `realistic-3d.md` for 3D games and `mobile-controls.md` for touch controls in a browser. The rest are ideas and how-tos: game design, settings, building components, city zones and getting assets.
+
 ## Art style
 
 - Every 3D game strictly follows [Realistic 3D](game-realistic-3d.md), whether it aims for photorealism or a stylized look. No 3D game is low poly.

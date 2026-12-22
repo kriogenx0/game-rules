@@ -1,6 +1,6 @@
 {
   "name": "game-rules",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "repository": "https://github.com/kriogenx0/game-rules",
   "rules": [
     {
@@ -71,6 +71,90 @@
       "description": "Physics, animation, camera, audio, characters and the world move, sound and behave the way the visuals look.",
       "path": "rules/game-realistic-behavior.md",
       "applies": [
+        "2d-realistic",
+        "3d"
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "slug": "game-design",
+      "title": "Game design inspiration",
+      "description": "Optional, genre-independent idea bank for games: weapons, ammo and inventory, map layouts, visual styles, physics, movement and animation, mechanics, elemental damage, health, armor, shields, status effects and weather. Inspiration, not requirements: pick what fits the game.",
+      "path": "guides/game-design.md",
+      "kind": "ideas",
+      "applies": [
+        "2d",
+        "2d-realistic",
+        "3d"
+      ]
+    },
+    {
+      "slug": "game-settings",
+      "title": "Game settings and their components",
+      "description": "Places a game can be set in (homes, offices, hospitals, cities, forests, dungeons, castles, spaceships...) and the components that make each one: shell, furniture, props, characters, sounds and surfaces, named as Party Assets tags so each can be searched. An idea bank for planning a level's asset list.",
+      "path": "guides/game-settings.md",
+      "kind": "ideas",
+      "applies": [
+        "2d",
+        "2d-realistic",
+        "3d"
+      ]
+    },
+    {
+      "slug": "building-components",
+      "title": "Building components",
+      "description": "The parts that make a building work: roofs and walls, windows, shutters and doors, heating and air conditioning, electrical panels and power, solar and renewables, plumbing, gas, fire safety, security, communications, structure and lighting. What each is, and how it can be used in a game.",
+      "path": "guides/building-components.md",
+      "kind": "ideas",
+      "applies": [
+        "2d",
+        "2d-realistic",
+        "3d"
+      ]
+    },
+    {
+      "slug": "realistic-3d",
+      "title": "Realistic 3D",
+      "description": "Strict, checkable rules for 3D games: PBR textures on nearly every surface, what each material (concrete, brick, wood, metal, glass...) must show, real-world sizes, lighting, shadows and sky, environment, effects, and the scene audit and screenshot review to pass before shipping. Requirements, not ideas.",
+      "path": "guides/realistic-3d.md",
+      "kind": "requirements",
+      "applies": [
+        "3d"
+      ]
+    },
+    {
+      "slug": "city-zones",
+      "title": "City zones and their models",
+      "description": "How to lay out a city or regional map by zone (residential, commercial, mixed use, industrial, civic, parks, transport and utilities, rural and farmland, historic) and the models that make each zone: buildings, street and lot, props, vehicles, characters, sounds and surfaces, named as Party Assets search terms.",
+      "path": "guides/city-zones.md",
+      "kind": "ideas",
+      "applies": [
+        "2d",
+        "2d-realistic",
+        "3d"
+      ]
+    },
+    {
+      "slug": "mobile-controls",
+      "title": "Mobile and touch controls",
+      "description": "Requirements for games played with touch controls on a phone: the browser gestures to turn off (pinch and double-tap zoom, pull-to-refresh, long-press menus, text selection), code to start from, on-screen buttons that prefer icons, and what to check on a real phone.",
+      "path": "guides/mobile-controls.md",
+      "kind": "requirements",
+      "applies": [
+        "2d",
+        "2d-realistic",
+        "3d"
+      ]
+    },
+    {
+      "slug": "asset-library",
+      "title": "Getting assets into a game",
+      "description": "How a game searches the whole catalog and downloads what it picks, with its credit recorded (search and get), and how it pulls the shared library's game-ready characters, weapons, props, textures and sounds by path (party-assets.txt) or loads them from the CDN. One script, no GitHub access needed.",
+      "path": "guides/asset-library.md",
+      "kind": "how-to",
+      "applies": [
+        "2d",
         "2d-realistic",
         "3d"
       ]

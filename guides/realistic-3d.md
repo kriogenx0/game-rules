@@ -1,4 +1,4 @@
-# Realistic 3D
+# Realistic 3D in Detail
 
 Strict, checkable rules for 3D games. Unlike the other guides, this one is a set of
 **requirements**, not ideas: when a game is 3D, the rules here apply, and a build that breaks one isn't

@@ -22,7 +22,7 @@ Longer companions to the rules, in [guides/](guides). The rules win where the tw
 
 | Guide | Kind |
 |---|---|
-| [Realistic 3D](guides/realistic-3d.md): textures, real sizes, lighting, a scene audit and a screenshot review | Requirements for 3D games |
+| [Realistic 3D in detail](guides/realistic-3d.md): textures, real sizes, lighting, a scene audit and a screenshot review | Requirements for 3D games |
 | [Mobile and touch controls](guides/mobile-controls.md): browser gestures to turn off, code, icon buttons, phone checks | Requirements for touch games |
 | [Game design inspiration](guides/game-design.md): weapons, maps, styles, movement, mechanics, damage, weather | Ideas |
 | [Game settings and their components](guides/game-settings.md): about 60 places and what fills each one | Ideas |

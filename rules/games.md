@@ -27,5 +27,9 @@ The game-rules repo also has longer guides, which a game can copy next to these 
   - **Pixel art, hand-drawn or another 2D style**: 2D games only.
   - Something else, in their own words.
 - Write the answer in the game's own docs, not in these files: 2D or 3D, the art style, and any reference games or images they name. Don't assume realism without asking; if the person can't answer yet, work as if it were realistic and ask again before finishing visual work.
+- Once chosen, the art style is strictly followed. Every model, texture, light, effect, animation, sound, font and piece of UI fits it, including placeholders that ship and assets found or bought elsewhere.
+  - Don't mix styles or drift toward another one because an asset is easier to find or make. If nothing fits, adapt or make the asset, or ask; never ship one that breaks the style.
+  - Check each visual change against the recorded style and its reference images, next to what is already in the game, and fix what doesn't match before calling the work done.
+  - Only the person changes the style. When they do, update the game's docs and bring existing assets over to it.
 - Every 3D game strictly follows [Realistic 3D](game-realistic-3d.md), whether it aims for photorealism or a stylized look. No 3D game is low poly.
 - Every part of the game holds to one consistent look: models, textures, lighting, UI, effects, animation and sound all belong to the same world.

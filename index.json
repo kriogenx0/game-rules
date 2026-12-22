@@ -28,7 +28,7 @@
     {
       "slug": "game-screen",
       "title": "Screen and touch",
-      "description": "Full screen within the safe area, on-screen controls that never overlap, and no browser zoom, selection, scrolling or other gestures.",
+      "description": "Full screen within the safe area, game UI that follows agent-rules, on-screen controls that never overlap, and no browser zoom, selection, scrolling or other gestures.",
       "path": "rules/game-screen.md",
       "applies": [
         "2d",

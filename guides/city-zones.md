@@ -370,7 +370,8 @@ plan them first.
 ### Road network
 
 A hierarchy from highways to arterial roads to local streets and alleys. Fewer, wider roads move traffic; many small
-streets make a walkable grid.
+streets make a walkable grid. For lane widths, painted lines, intersections and traffic lights, see
+[Road design](road-design.md).
 
 - **Street and lot:** `highway`, `road`, `intersection`, `roundabout`, `bridge`, `tunnel`, `overpass`, `crosswalk`,
   `traffic-light`, `street-light`, `guardrail`, `toll-gate`

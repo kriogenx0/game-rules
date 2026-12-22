@@ -20,6 +20,7 @@ Applies to every game. The browser rules apply to games that run in a web browse
 
 - On-screen controls never overlap each other, the HUD or the safe-area edges, at any screen size, aspect ratio or orientation the game supports.
 - Each touch control is large enough to hit reliably (at least 44 by 44 points) with space between neighbors, so a thumb on one doesn't press another.
+- Touch controls prefer icons to words, such as a crosshair for fire or two bars for pause. Use a short word when no familiar icon exists or when a wrong tap costs something ("Quit", "Delete save"). Icons share one style, are never emoji, and have a name for screen readers.
 
 ## No browser gestures
 

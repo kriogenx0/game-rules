@@ -10,6 +10,10 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+## v1.6.0 (2026-12-22)
+
+- New: Screen and touch: touch controls prefer icons to words, with a word where no familiar icon exists or a wrong tap costs something.
+
 ## v1.5.0 (2026-12-22)
 
 - New: Play and feel: the pause menu always lets the player quit the game, in single-player and multiplayer, without losing progress unexpectedly.

@@ -13,7 +13,7 @@ Rules for AI coding agents (and people) building games and the tools made alongs
 | [Realistic 3D](game-realistic-3d.md): lighting, geometry, materials, textures, environment | No | No | Yes |
 | [Realistic behavior](game-realistic-behavior.md): physics, animation, camera, audio, characters, world | No | Yes | Yes |
 
-The game's own docs say whether it is 2D or 3D and its art style (see [Art style](#art-style)). If the art style isn't recorded there, ask for it first: this is required for every game.
+The game's own docs say whether it is 2D or 3D and its art style (see [Art style](#art-style)). If either isn't recorded there, ask before visual work; every game must have an answer.
 
 ## Guides
 

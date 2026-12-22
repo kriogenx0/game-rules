@@ -10,7 +10,7 @@ Start with [games.md](rules/games.md), which says which rules apply to 2D and 3D
 |---|---|
 | [Games](rules/games.md): which rules apply, art style | Every game |
 | [Play and feel](rules/game-play.md): input, feedback, frame rate, saves, pause menu, accessibility | Every game |
-| [Screen and touch](rules/game-screen.md): full screen, safe areas, controls that don't overlap, no browser gestures | Every game |
+| [Screen and touch](rules/game-screen.md): full screen, safe areas, game UI, controls that don't overlap, no browser gestures | Every game |
 | [Safe spawning](rules/game-spawning.md): nothing can hurt the player where they spawn | Every game |
 | [3D collision](rules/game-collision.md): no clipping, invisible barriers or passing through objects | 3D games |
 | [Realistic 3D](rules/game-realistic-3d.md): lighting, geometry, materials, textures, environment | 3D games |

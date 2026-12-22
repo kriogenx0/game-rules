@@ -14,6 +14,7 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 - New: Games: whoever adds the rules to a game asks which art style it has, suggesting realism first, and records the answer in the game's own docs.
 - New: Games: the chosen art style is strictly followed by every asset, with no mixing or drifting, and only the person changes it.
+- New: Screen and touch: game UI follows the UI rules in agent-rules; where the two differ, the game rules win.
 
 ## v1.2.0 (2026-12-22)
 

@@ -13,6 +13,7 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 ## v1.5.0 (2026-12-22)
 
 - New: Play and feel: the pause menu always lets the player quit the game, in single-player and multiplayer, without losing progress unexpectedly.
+- New: Play and feel: the pause menu keeps the list of controls behind a Controls button.
 
 ## v1.4.0 (2026-12-22)
 

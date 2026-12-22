@@ -10,6 +10,8 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+- New: Realistic 3D in detail: a Ray tracing section on when it is worth using, what each platform supports, what to fall back on for slower devices and how to keep it free of noise. Ray tracing is optional, and the game must meet the guide with it off.
+
 ## v1.2.0 (2026-12-22)
 
 - New: a `guides/` folder, listed under `guides` in index.json: Game design inspiration, Game settings and their components, Building components, City zones and their models, Realistic 3D in detail (numbers, a material reference and a scene audit for the Realistic 3D rule), Mobile and touch controls (code and phone checks for the Screen and touch rule) and Getting assets into a game.

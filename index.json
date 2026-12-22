@@ -116,7 +116,7 @@
     {
       "slug": "realistic-3d",
       "title": "Realistic 3D in detail",
-      "description": "Strict, checkable rules for 3D games: PBR textures on nearly every surface, what each material (concrete, brick, wood, metal, glass...) must show, real-world sizes, lighting, shadows and sky, environment, effects, and the scene audit and screenshot review to pass before shipping. Requirements, not ideas.",
+      "description": "Strict, checkable rules for 3D games: PBR textures on nearly every surface, what each material (concrete, brick, wood, metal, glass...) must show, real-world sizes, lighting, shadows and sky, ray tracing and its fallbacks, environment, effects, and the scene audit and screenshot review to pass before shipping. Requirements, not ideas.",
       "path": "guides/realistic-3d.md",
       "kind": "requirements",
       "applies": [

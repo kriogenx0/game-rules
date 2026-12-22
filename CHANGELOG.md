@@ -13,6 +13,7 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 ## v1.6.0 (2026-12-22)
 
 - New: Screen and touch: touch controls prefer icons to words, with a word where no familiar icon exists or a wrong tap costs something.
+- New: Screen and touch: messages to the player use as few words as possible.
 
 ## v1.5.0 (2026-12-22)
 

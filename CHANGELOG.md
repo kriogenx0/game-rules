@@ -3,12 +3,17 @@
 What changed in each release of the game rules, newest first. Releases follow semantic versioning:
 
 - **Major:** a rule changes or drops behavior that games built to the old rules rely on.
-- **Minor:** a new rule, or a new requirement in an existing one.
+- **Minor:** a new rule or guide, or a new requirement in an existing one.
 - **Patch:** wording and clarifications that don't change what to do.
 
-To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same version in `index.json`, and push to main. The release workflow tags it and creates the GitHub Release.
+To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same version in `index.json` and `package.json`, and push to main. The release workflow tags it and creates the GitHub Release.
 
 ## Unreleased
+
+## v1.2.0 (2026-12-22)
+
+- New: a `guides/` folder, listed under `guides` in index.json: Game design inspiration, Game settings and their components, Building components, City zones and their models, Realistic 3D (numbers, a material reference and a scene audit for the Realistic 3D rule), Mobile and touch controls (code and phone checks for the Screen and touch rule) and Getting assets into a game.
+- New: package.json, so a site or tool can install a release with npm.
 
 ## v1.1.0 (2026-12-22)
 

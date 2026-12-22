@@ -16,20 +16,38 @@ Start with [games.md](rules/games.md), which says which rules apply to 2D and 3D
 | [Realistic 3D](rules/game-realistic-3d.md): lighting, geometry, materials, textures, environment | 3D games |
 | [Realistic behavior](rules/game-realistic-behavior.md): physics, animation, camera, audio, characters, world | 3D games and realistic 2D games |
 
+## The guides
+
+Longer companions to the rules, in [guides/](guides). The rules win where the two disagree.
+
+| Guide | Kind |
+|---|---|
+| [Realistic 3D](guides/realistic-3d.md): textures, real sizes, lighting, a scene audit and a screenshot review | Requirements for 3D games |
+| [Mobile and touch controls](guides/mobile-controls.md): browser gestures to turn off, code, icon buttons, phone checks | Requirements for touch games |
+| [Game design inspiration](guides/game-design.md): weapons, maps, styles, movement, mechanics, damage, weather | Ideas |
+| [Game settings and their components](guides/game-settings.md): about 60 places and what fills each one | Ideas |
+| [Building components](guides/building-components.md): the parts that make a building work | Ideas |
+| [City zones and their models](guides/city-zones.md): laying out a city or regional map | Ideas |
+| [Getting assets into a game](guides/asset-library.md): searching and downloading from Party Assets | How-to |
+
 ## Add them to a game
 
-Copy a release's `rules/` folder into your game repo, so agents have the rules offline and pinned to a version:
+Copy a release's `rules/` and `guides/` folders into your game repo, so agents have them offline and pinned to a version:
 
 ```sh
 mkdir -p docs/game-rules
-curl -fsSL https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.1.0 \
-  | tar -xz --strip-components=2 -C docs/game-rules game-rules-1.1.0/rules
+curl -fsSL https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.2.0 -o /tmp/game-rules.tgz
+tar -xzf /tmp/game-rules.tgz --strip-components=2 -C docs/game-rules game-rules-1.2.0/rules
+tar -xzf /tmp/game-rules.tgz --strip-components=1 -C docs/game-rules game-rules-1.2.0/guides
 ```
+
+The rules land in `docs/game-rules/` and the guides in `docs/game-rules/guides/`. Leave out the last line if you only want the rules.
 
 Then point your agent at them from `AGENTS.md` (or `CLAUDE.md`):
 
 ```md
 Follow the game rules in docs/game-rules/, starting with docs/game-rules/games.md.
+Read the guides in docs/game-rules/guides/ when the work touches their topic.
 
 @docs/game-rules/games.md
 @docs/game-rules/game-play.md
@@ -40,13 +58,13 @@ Follow the game rules in docs/game-rules/, starting with docs/game-rules/games.m
 @docs/game-rules/game-realistic-behavior.md
 ```
 
-The `@` lines make Claude Code load each file; other agents follow the first line. A 2D game can leave out the 3D-only files. To update, run the same command with a newer version and review the [changelog](CHANGELOG.md).
+The `@` lines make Claude Code load each file; other agents follow the first two lines. Don't add `@` lines for the guides: they are long, so agents should open them only when needed. A 2D game can leave out the 3D-only files. To update, run the same command with a newer version and review the [changelog](CHANGELOG.md).
 
 Say in your game's own docs whether it is 2D or 3D and, for 2D, whether it aims for a realistic look. Keep anything specific to your game there too, not in these files.
 
 ## Publish them on a site
 
-[index.json](index.json) lists every rule with its `slug`, `title`, `description`, `path` and `applies` (`2d`, `2d-realistic`, `3d`), plus the release `version`. A site can render the rules from it:
+[index.json](index.json) lists every rule with its `slug`, `title`, `description`, `path` and `applies` (`2d`, `2d-realistic`, `3d`), plus the release `version`. Its `guides` list has the same fields and a `kind` (`requirements`, `ideas` or `how-to`). A site can render the rules from it:
 
 1. Fetch `https://raw.githubusercontent.com/kriogenx0/game-rules/vX.Y.Z/index.json`, pinned to a release tag (or `main` for the latest).
 2. Fetch each rule's Markdown from `https://raw.githubusercontent.com/kriogenx0/game-rules/vX.Y.Z/<path>`.
@@ -54,9 +72,15 @@ Say in your game's own docs whether it is 2D or 3D and, for 2D, whether it aims 
 
 The latest release is at `https://api.github.com/repos/kriogenx0/game-rules/releases/latest` (its `tag_name`), and each release's tarball has everything at once.
 
+A Node project can install a release instead of fetching files, with the tarball as a dependency in `package.json`; the files are then in `node_modules/game-rules/`:
+
+```json
+"game-rules": "https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.2.0"
+```
+
 ## Contributing
 
-Rules stay general: no engine, studio, game or person specifics. Each rule is one file in `rules/` with a `# Title` that matches its entry in `index.json`. Add what changed under **Unreleased** in [CHANGELOG.md](CHANGELOG.md), and run `python3 scripts/check.py` before opening a pull request; CI runs it too.
+Rules stay general: no engine, studio, game or person specifics. Each rule is one file in `rules/` with a `# Title` that matches its entry in `index.json`, and each guide one file in `guides/`, listed under `guides`. Add what changed under **Unreleased** in [CHANGELOG.md](CHANGELOG.md), and run `python3 scripts/check.py` before opening a pull request; CI runs it too.
 
 ## License
 

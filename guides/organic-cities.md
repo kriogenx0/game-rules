@@ -94,8 +94,8 @@ Near a river, streets do one of two things: follow the bank or head straight for
 So the river is the strongest rule on the map for the first 300 m, then it fades. A hill, a wall or another grid takes
 over beyond that. Paris holds on longest, probably because its later avenues were lined up with the river too.
 
-It doesn't happen by itself, though. In Fez the figure is 36% within 300 m, barely above chance: its small stream never set the
-plan, and the lanes follow houses and slopes instead. A river has to be big enough, or useful enough, to be worth facing.
+It doesn't happen by itself, though. In Fez the figure is 36% within 300 m, barely above chance: it has only a small stream,
+and the lanes answer to houses and slopes instead. A river has to be big enough, or useful enough, to be worth facing.
 
 ### The shape of the river
 
@@ -204,7 +204,7 @@ Keep important buildings above the flood line. High-water marks, raised doorstep
 
 - Streets come in three levels: a few through routes lined with shops, quarter streets off them, and private dead ends
   serving a handful of houses.
-- As a guide to widths in a medina: under 3 m for walkers only, 2 to 5 m for carts and small vehicles, over 5 m for
+- As a rough guide to widths in a medina: under 3 m for walkers only, 2 to 5 m for carts and small vehicles, over 5 m for
   traffic.
 - Houses face inward to a courtyard. Street walls are nearly blank, with one plain door, so shops, arches, fountains and
   light do the work of making places recognisable.
@@ -328,8 +328,7 @@ Prefer modular or narrow buildings: a wide model can't follow a curve, while a 6
 - Steep streets: [List of steepest roads and streets](https://en.wikipedia.org/wiki/List_of_steepest_roads_and_streets) and [Steps of Pittsburgh](https://en.wikipedia.org/wiki/Steps_of_Pittsburgh).
 - Rings: [Vienna Ring Road](https://en.wikipedia.org/wiki/Ringstrasse) and its [history](https://www.visitingvienna.com/culture/history-of-the-ringstrassen).
 - Canals: [Amsterdam in UNESCO's Urban Heritage Atlas](https://whc.unesco.org/en/urban-heritage-atlas/Amsterdam/), [Keizersgracht](https://en.wikipedia.org/wiki/Keizersgracht), [Grand Canal](https://en.wikipedia.org/wiki/Grand_Canal_(Venice)) and [Venice in numbers](https://www.casavio.com/en/blog/numbers-of-venice/).
-- Medina lane widths: [medina accessibility guide](https://issuu.com/pnowb/docs/ud4_medinaaccessibility_en).
 - Planned curves: [Riverside, Illinois](https://www.nps.gov/places/riverside.htm).
 
-The spacings, angles and limits with no source beside them (junction clean-up, corner angles, shelf spacing, lane spacing)
+The spacings, angles and limits with no source beside them (junction clean-up, corner angles, shelf spacing, lane widths and spacing)
 are starting points from general practice. Adjust them to the game's scale and speed.

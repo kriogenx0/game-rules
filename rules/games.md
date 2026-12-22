@@ -13,7 +13,7 @@ Rules for AI coding agents (and people) building games and the tools made alongs
 | [Realistic 3D](game-realistic-3d.md): lighting, geometry, materials, textures, environment | No | No | Yes |
 | [Realistic behavior](game-realistic-behavior.md): physics, animation, camera, audio, characters, world | No | Yes | Yes |
 
-The game's own docs say whether it is 2D or 3D and its art style (see [Art style](#art-style)). If they don't say, ask before visual work.
+The game's own docs say whether it is 2D or 3D and its art style (see [Art style](#art-style)). If the art style isn't recorded there, ask for it first: this is required for every game.
 
 ## Guides
 
@@ -21,12 +21,14 @@ The game-rules repo also has longer guides, which a game can copy next to these 
 
 ## Art style
 
-- When these rules are added to a game, ask the person which art style the game has, unless its docs already say. Ask one question with realism first as the suggested answer, since most games aim for it:
+- **Every game must have an art style the person chose, recorded in the game's own docs.** If none is recorded, ask the person before any visual work. This holds for new games, for existing games, and for games that copied these rules earlier; check at the start of each piece of work.
+- Ask one question, with realism first as the suggested answer, since most games aim for it (if the game already has a clear look, suggest that instead):
   - **Realistic** (suggested): looks like the real world.
   - **Stylized**: painterly, toon-shaded or exaggerated shapes, still textured and lit.
   - **Pixel art, hand-drawn or another 2D style**: 2D games only.
   - Something else, in their own words.
-- Write the answer in the game's own docs, not in these files: 2D or 3D, the art style, and any reference games or images they name. Don't assume realism without asking; if the person can't answer yet, work as if it were realistic and ask again before finishing visual work.
+- Write the answer in the game's own docs, not in these files: 2D or 3D, the art style, and any reference games or images they name.
+- Never assume a style, not even realism, and never infer one from the existing assets, the genre or the engine. Until the person answers, do only work that doesn't depend on the look, such as logic, input, saves and tests, and ask again when visual work is next.
 - Once chosen, the art style is strictly followed. Every model, texture, light, effect, animation, sound, font and piece of UI fits it, including placeholders that ship and assets found or bought elsewhere.
   - Don't mix styles or drift toward another one because an asset is easier to find or make. If nothing fits, adapt or make the asset, or ask; never ship one that breaks the style.
   - Check each visual change against the recorded style and its reference images, next to what is already in the game, and fix what doesn't match before calling the work done.

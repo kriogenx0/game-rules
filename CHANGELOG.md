@@ -10,6 +10,10 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+## v1.8.0 (2026-12-22)
+
+- Changed: Games: every game must ask the person for its art style, including games that copied the rules earlier. No visual work starts without a recorded answer, and realism is no longer assumed while waiting for one.
+
 ## v1.7.0 (2026-12-22)
 
 - New: Play and feel: the Controls button in the pause menu shows the controls for the device the player is using, and follows when they switch.

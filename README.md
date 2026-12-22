@@ -9,7 +9,8 @@ Start with [games.md](rules/games.md), which says which rules apply to 2D and 3D
 | Rule | Applies to |
 |---|---|
 | [Games](rules/games.md): which rules apply, art style | Every game |
-| [Play and feel](rules/game-play.md): input, feedback, frame rate, saves, pause, accessibility | Every game |
+| [Play and feel](rules/game-play.md): input, feedback, frame rate, saves, pause menu, accessibility | Every game |
+| [Screen and touch](rules/game-screen.md): full screen, safe areas, controls that don't overlap, no browser gestures | Every game |
 | [Safe spawning](rules/game-spawning.md): nothing can hurt the player where they spawn | Every game |
 | [3D collision](rules/game-collision.md): no clipping, invisible barriers or passing through objects | 3D games |
 | [Realistic 3D](rules/game-realistic-3d.md): lighting, geometry, materials, textures, environment | 3D games |
@@ -21,8 +22,8 @@ Copy a release's `rules/` folder into your game repo, so agents have the rules o
 
 ```sh
 mkdir -p docs/game-rules
-curl -fsSL https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.0.0 \
-  | tar -xz --strip-components=2 -C docs/game-rules game-rules-1.0.0/rules
+curl -fsSL https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.1.0 \
+  | tar -xz --strip-components=2 -C docs/game-rules game-rules-1.1.0/rules
 ```
 
 Then point your agent at them from `AGENTS.md` (or `CLAUDE.md`):
@@ -32,6 +33,7 @@ Follow the game rules in docs/game-rules/, starting with docs/game-rules/games.m
 
 @docs/game-rules/games.md
 @docs/game-rules/game-play.md
+@docs/game-rules/game-screen.md
 @docs/game-rules/game-spawning.md
 @docs/game-rules/game-collision.md
 @docs/game-rules/game-realistic-3d.md

@@ -1,6 +1,6 @@
 {
   "name": "game-rules",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "repository": "https://github.com/kriogenx0/game-rules",
   "rules": [
     {
@@ -141,6 +141,18 @@
       "description": "How rivers, hills, coasts, canals, old walls and footpaths shape a city's streets, measured in real cities, and how to build one for a game: bridges, slopes, seams between districts, fitting buildings to curved streets and wedge blocks, generation steps and checks.",
       "path": "guides/organic-cities.md",
       "kind": "ideas",
+      "applies": [
+        "2d",
+        "2d-realistic",
+        "3d"
+      ]
+    },
+    {
+      "slug": "road-design",
+      "title": "Road design: layout, lines and traffic lights",
+      "description": "How to build roads that look and work like real ones: road types and widths, curves and edges, what each painted line means and its size (US and UK), crosswalks, intersections and roundabouts, where traffic lights stand, how long each light lasts with code to start from, traffic that obeys them, and checks before shipping.",
+      "path": "guides/road-design.md",
+      "kind": "how-to",
       "applies": [
         "2d",
         "2d-realistic",

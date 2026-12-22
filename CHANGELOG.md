@@ -11,6 +11,7 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 ## Unreleased
 
 - New: Realistic 3D in detail: a Ray tracing section on when it is worth using, what each platform supports, what to fall back on for slower devices and how to keep it free of noise. Ray tracing is optional, and the game must meet the guide with it off.
+- New guide: Cities that don't follow a grid (organic-cities.md): how rivers, hills, coasts, canals and old walls shape streets and buildings, with maps and measurements of real cities, and steps to build one.
 
 ## v1.3.0 (2026-12-22)
 

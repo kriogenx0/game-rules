@@ -136,6 +136,18 @@
       ]
     },
     {
+      "slug": "organic-cities",
+      "title": "Cities that don't follow a grid",
+      "description": "How rivers, hills, coasts, canals, old walls and footpaths shape a city's streets, measured in real cities, and how to build one for a game: bridges, slopes, seams between districts, fitting buildings to curved streets and wedge blocks, generation steps and checks.",
+      "path": "guides/organic-cities.md",
+      "kind": "ideas",
+      "applies": [
+        "2d",
+        "2d-realistic",
+        "3d"
+      ]
+    },
+    {
       "slug": "mobile-controls",
       "title": "Mobile and touch controls",
       "description": "Requirements for games played with touch controls on a phone: the browser gestures to turn off (pinch and double-tap zoom, pull-to-refresh, long-press menus, text selection), code to start from, on-screen buttons that prefer icons, and what to check on a real phone.",

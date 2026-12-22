@@ -519,7 +519,8 @@ tourist games.
 
 1. **Start with terrain and water.** Rivers, coasts and hills decide where the old centre, the port and the bridges go.
 2. **Draw the roads.** Highways and rail along the edges and between towns, arterial roads out from the centre, local
-   streets inside each block. Leave the old town's streets irregular and make new districts a grid.
+   streets inside each block. Leave the old town's streets irregular and make new districts on flat land a grid.
+   Near rivers, hills and coasts, bend them as in [Cities that don't follow a grid](organic-cities.md).
 3. **Zone by density.** Downtown and mixed use in the centre; apartments around it; row houses, then suburbs further
    out; farmland and villages beyond the edge of the city.
 4. **Keep incompatible zones apart.** Put industry next to rail, the port, highways or other industry, and buffer it

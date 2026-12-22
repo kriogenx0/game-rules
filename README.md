@@ -38,9 +38,9 @@ Copy a release's `rules/` and `guides/` folders into your game repo, so agents h
 
 ```sh
 mkdir -p docs/game-rules
-curl -fsSL https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.4.0 -o /tmp/game-rules.tgz
-tar -xzf /tmp/game-rules.tgz --strip-components=2 -C docs/game-rules game-rules-1.4.0/rules
-tar -xzf /tmp/game-rules.tgz --strip-components=1 -C docs/game-rules game-rules-1.4.0/guides
+curl -fsSL https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.5.0 -o /tmp/game-rules.tgz
+tar -xzf /tmp/game-rules.tgz --strip-components=2 -C docs/game-rules game-rules-1.5.0/rules
+tar -xzf /tmp/game-rules.tgz --strip-components=1 -C docs/game-rules game-rules-1.5.0/guides
 ```
 
 The rules land in `docs/game-rules/` and the guides in `docs/game-rules/guides/`. Leave out the last line if you only want the rules.
@@ -84,7 +84,7 @@ The latest release is at `https://api.github.com/repos/kriogenx0/game-rules/rele
 A Node project can install a release instead of fetching files, with the tarball as a dependency in `package.json`; the files are then in `node_modules/game-rules/`:
 
 ```json
-"game-rules": "https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.4.0"
+"game-rules": "https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.5.0"
 ```
 
 ## Contributing

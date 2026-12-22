@@ -28,6 +28,7 @@ Longer companions to the rules, in [guides/](guides). The rules win where the tw
 | [Game settings and their components](guides/game-settings.md): about 60 places and what fills each one | Ideas |
 | [Building components](guides/building-components.md): the parts that make a building work | Ideas |
 | [City zones and their models](guides/city-zones.md): laying out a city or regional map | Ideas |
+| [Cities that don't follow a grid](guides/organic-cities.md): streets and buildings shaped by rivers, hills, coasts and old walls | Ideas |
 | [Getting assets into a game](guides/asset-library.md): searching and downloading from Party Assets | How-to |
 
 ## Add them to a game

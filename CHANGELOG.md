@@ -10,6 +10,10 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+## v1.10.0 (2026-12-23)
+
+- New guide: Open world maps that pull the player on (`open-world-maps.md`): landmarks in three sizes, spacing in seconds, roads, districts, night, signs, finding places, and an audit to run on an existing map.
+
 ## v1.9.0 (2026-12-23)
 
 - Changed: Screen and touch: loading is now a strict requirement. A button press never freezes the game without a loader, blocking work draws the loader first, and each button is tested under slow conditions.

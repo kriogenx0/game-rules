@@ -29,6 +29,7 @@ Longer companions to the rules, in [guides/](guides). The rules win where the tw
 | [Building components](guides/building-components.md): the parts that make a building work | Ideas |
 | [City zones and their models](guides/city-zones.md): laying out a city or regional map | Ideas |
 | [Cities that don't follow a grid](guides/organic-cities.md): streets and buildings shaped by rivers, hills, coasts and old walls | Ideas |
+| [Open world maps](guides/open-world-maps.md): landmarks, spacing, roads, districts, night, signs, finding places and a map audit | Ideas |
 | [Road design](guides/road-design.md): road widths and curves, painted lines, intersections, traffic lights | How-to |
 | [Getting assets into a game](guides/asset-library.md): searching and downloading from Party Assets | How-to |
 
@@ -38,9 +39,9 @@ Copy a release's `rules/` and `guides/` folders into your game repo, so agents h
 
 ```sh
 mkdir -p docs/game-rules
-curl -fsSL https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.9.0 -o /tmp/game-rules.tgz
-tar -xzf /tmp/game-rules.tgz --strip-components=2 -C docs/game-rules game-rules-1.9.0/rules
-tar -xzf /tmp/game-rules.tgz --strip-components=1 -C docs/game-rules game-rules-1.9.0/guides
+curl -fsSL https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.10.0 -o /tmp/game-rules.tgz
+tar -xzf /tmp/game-rules.tgz --strip-components=2 -C docs/game-rules game-rules-1.10.0/rules
+tar -xzf /tmp/game-rules.tgz --strip-components=1 -C docs/game-rules game-rules-1.10.0/guides
 ```
 
 The rules land in `docs/game-rules/` and the guides in `docs/game-rules/guides/`. Leave out the last line if you only want the rules.
@@ -84,7 +85,7 @@ The latest release is at `https://api.github.com/repos/kriogenx0/game-rules/rele
 A Node project can install a release instead of fetching files, with the tarball as a dependency in `package.json`; the files are then in `node_modules/game-rules/`:
 
 ```json
-"game-rules": "https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.9.0"
+"game-rules": "https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.10.0"
 ```
 
 ## Contributing

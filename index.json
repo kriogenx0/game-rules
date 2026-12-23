@@ -1,6 +1,6 @@
 {
   "name": "game-rules",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "repository": "https://github.com/kriogenx0/game-rules",
   "rules": [
     {
@@ -140,6 +140,18 @@
       "title": "Cities that don't follow a grid",
       "description": "How rivers, hills, coasts, canals, old walls and footpaths shape a city's streets, measured in real cities, and how to build one for a game: bridges, slopes, seams between districts, fitting buildings to curved streets and wedge blocks, generation steps and checks.",
       "path": "guides/organic-cities.md",
+      "kind": "ideas",
+      "applies": [
+        "2d",
+        "2d-realistic",
+        "3d"
+      ]
+    },
+    {
+      "slug": "open-world-maps",
+      "title": "Open world maps that pull the player on",
+      "description": "How to lay out an open world so something worth reaching is always ahead and players know where they are without the map: landmarks in three sizes, hills that hide and reveal, spacing in seconds, roads, districts, night, signs, finding places, an audit for an existing map, and checks.",
+      "path": "guides/open-world-maps.md",
       "kind": "ideas",
       "applies": [
         "2d",

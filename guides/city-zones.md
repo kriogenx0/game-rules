@@ -529,7 +529,7 @@ tourist games.
 5. **Place civic landmarks.** A town hall on the main square, schools and parks inside residential areas, fire and
    police stations spread so every zone is close to one, a hospital on an arterial road.
 6. **Give every zone a landmark** the player can see from a distance (a tower, a smokestack, a silo, a spire, a stadium)
-   so the map is easy to read.
+   so the map is easy to read. [Open world maps](open-world-maps.md) covers their sizes, spacing and night colors.
 7. **Hide the edges.** End the map with farmland running into forest, hills or water, not an invisible wall.
 
 ## Building a zone's asset list

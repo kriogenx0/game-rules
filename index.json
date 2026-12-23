@@ -1,12 +1,12 @@
 {
   "name": "game-rules",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "repository": "https://github.com/kriogenx0/game-rules",
   "rules": [
     {
       "slug": "games",
       "title": "Games",
-      "description": "Start here: which game rules apply to 2D and 3D games, and the art style every game must ask for and then strictly follow.",
+      "description": "Start here: which game rules apply to 2D and 3D games, the agent-rules every game also applies, and the art style every game must ask for and then strictly follow.",
       "path": "rules/games.md",
       "applies": [
         "2d",

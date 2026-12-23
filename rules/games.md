@@ -15,6 +15,19 @@ Rules for AI coding agents (and people) building games and the tools made alongs
 
 The game's own docs say whether it is 2D or 3D and its art style (see [Art style](#art-style)). If either isn't recorded there, ask before visual work; every game must have an answer.
 
+## Agent rules
+
+**Every game that uses these rules also applies [agent-rules](https://github.com/kriogenx0/agent-rules)**, the general rules for building software: code, tests, git, releases, docs and UI. These game rules add what is particular to games.
+
+- If the game doesn't have agent-rules yet (its `docs/rules/` has no `conventions.md`), install it before other work. The steps are in the game-rules README under "Add them to a game". If you can't install it, tell the person and follow the rules from its repo meanwhile.
+- List the game's platforms in its `docs/project/settings.md`: `game` plus where it runs, such as `frontend` for a browser game, `mac` or `iOS`. Only the rules for those platforms apply.
+- Where the two disagree, the game rules win. These are the known differences:
+  - **Selecting text:** nothing in a game can be selected, though agent-rules keeps headings and messages selectable.
+  - **Zooming:** a browser game turns off the browser's zoom, which web accessibility guidelines ask for. It offers adjustable text size instead.
+  - **Animation length:** the 150 to 300 ms limit is for UI such as menus and buttons. Characters, effects, cameras and cutscenes take the time they need.
+  - **Light and dark mode, and icon color:** the game's art style decides the look, so the UI doesn't need both modes and icons don't have to be monochrome. They still share one style and are never emoji.
+  - **Pointer and hover:** these apply to the UI. Things in the game world show they can be used in whatever way fits the game.
+
 ## Guides
 
 The game-rules repo also has longer guides, which a game can copy next to these rules. Two add detail to a rule above and are requirements where they apply: `realistic-3d.md` for 3D games and `mobile-controls.md` for touch controls in a browser. The rest are ideas and how-tos: game design, settings, building components, city zones and getting assets.

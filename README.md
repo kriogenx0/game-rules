@@ -8,7 +8,7 @@ Start with [games.md](rules/games.md), which says which rules apply to 2D and 3D
 
 | Rule | Applies to |
 |---|---|
-| [Games](rules/games.md): which rules apply, art style | Every game |
+| [Games](rules/games.md): which rules apply, agent-rules, art style | Every game |
 | [Play and feel](rules/game-play.md): input, feedback, frame rate, saves, pause menu, accessibility | Every game |
 | [Screen and touch](rules/game-screen.md): full screen, safe areas, game UI, controls that don't overlap, no browser gestures | Every game |
 | [Safe spawning](rules/game-spawning.md): nothing can hurt the player where they spawn | Every game |
@@ -34,13 +34,28 @@ Longer companions to the rules, in [guides/](guides). The rules win where the tw
 
 ## Add them to a game
 
-Copy a release's `rules/` and `guides/` folders into your game repo, so agents have them offline and pinned to a version:
+Every game that uses these rules also applies [agent-rules](https://github.com/kriogenx0/agent-rules), the general rules for code, tests, git, releases, docs and UI. Where the two disagree, the game rules win.
+
+### With agent-rules (recommended)
+
+agent-rules installs both: its `game` platform includes a release of these rules. List `game` plus where the game runs (`frontend` for a browser, `mac`, `iOS`):
+
+```sh
+git clone https://github.com/kriogenx0/agent-rules /tmp/agent-rules
+make -C /tmp/agent-rules install-repo REPO="$PWD" PLATFORMS="game, frontend"
+```
+
+Run it from the game's folder. Both sets land in `docs/rules/`, and `make rules AGENT_RULES=<path to your agent-rules checkout>` in the game updates them later. If the game already has an `AGENTS.md`, the installer leaves it alone and prints the lines to add to it. The rules it installs can be a release or two behind this repo, and the guides aren't included; to get them, run the first, second and last commands below.
+
+### By copying a release
+
+To choose the exact version yourself, install agent-rules as above but leave `game` out of `PLATFORMS`, so the game doesn't end up with two copies of these rules. Then copy a release's `rules/` and `guides/` folders into your game repo, so agents have them offline and pinned to a version:
 
 ```sh
 mkdir -p docs/game-rules
-curl -fsSL https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.9.0 -o /tmp/game-rules.tgz
-tar -xzf /tmp/game-rules.tgz --strip-components=2 -C docs/game-rules game-rules-1.9.0/rules
-tar -xzf /tmp/game-rules.tgz --strip-components=1 -C docs/game-rules game-rules-1.9.0/guides
+curl -fsSL https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.10.0 -o /tmp/game-rules.tgz
+tar -xzf /tmp/game-rules.tgz --strip-components=2 -C docs/game-rules game-rules-1.10.0/rules
+tar -xzf /tmp/game-rules.tgz --strip-components=1 -C docs/game-rules game-rules-1.10.0/guides
 ```
 
 The rules land in `docs/game-rules/` and the guides in `docs/game-rules/guides/`. Leave out the last line if you only want the rules.
@@ -61,6 +76,8 @@ Read the guides in docs/game-rules/guides/ when the work touches their topic.
 ```
 
 The `@` lines make Claude Code load each file; other agents follow the first two lines. Don't add `@` lines for the guides: they are long, so agents should open them only when needed. A 2D game can leave out the 3D-only files. To update, run the same command with a newer version and review the [changelog](CHANGELOG.md).
+
+### Record the art style
 
 Every game must have a recorded art style. When you add or update the rules, ask the person which one the game has, unless its docs already record their choice. Most games aim for realism, so suggest that first; [games.md](rules/games.md#art-style) lists the other choices. An agent asks this itself, and does no visual work until it has an answer. The chosen style is then strictly followed. Record the answer in the game's own docs, for example:
 
@@ -84,7 +101,7 @@ The latest release is at `https://api.github.com/repos/kriogenx0/game-rules/rele
 A Node project can install a release instead of fetching files, with the tarball as a dependency in `package.json`; the files are then in `node_modules/game-rules/`:
 
 ```json
-"game-rules": "https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.9.0"
+"game-rules": "https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.10.0"
 ```
 
 ## Contributing

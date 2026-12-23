@@ -10,6 +10,11 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+## v1.11.0 (2026-12-23)
+
+- New: Games: every game that uses these rules also applies agent-rules, installed first if missing. The game rules win where the two disagree, and the known differences are listed.
+- Changed: README: installing through agent-rules is now the recommended way to add the rules to a game.
+
 ## v1.10.0 (2026-12-23)
 
 - New guide: Open world maps that pull the player on (`open-world-maps.md`): landmarks in three sizes, spacing in seconds, roads, districts, night, signs, finding places, and an audit to run on an existing map.

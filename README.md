@@ -9,7 +9,7 @@ Start with [games.md](rules/games.md), which says which rules apply to 2D and 3D
 | Rule | Applies to |
 |---|---|
 | [Games](rules/games.md): which rules apply, agent-rules, art style | Every game |
-| [Play and feel](rules/game-play.md): input, feedback, frame rate, saves, pause menu, accessibility | Every game |
+| [Play and feel](rules/game-play.md): input, feedback, frame rate, how units turn, saves, pause menu, accessibility | Every game |
 | [Screen and touch](rules/game-screen.md): full screen, safe areas, game UI, controls that don't overlap, no browser gestures | Every game |
 | [Safe spawning](rules/game-spawning.md): nothing can hurt the player where they spawn | Every game |
 | [3D collision](rules/game-collision.md): no clipping, invisible barriers or passing through objects | 3D games |
@@ -54,9 +54,9 @@ To choose the exact version yourself, install agent-rules as above but leave `ga
 
 ```sh
 mkdir -p docs/game-rules
-curl -fsSL https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.13.0 -o /tmp/game-rules.tgz
-tar -xzf /tmp/game-rules.tgz --strip-components=2 -C docs/game-rules game-rules-1.13.0/rules
-tar -xzf /tmp/game-rules.tgz --strip-components=1 -C docs/game-rules game-rules-1.13.0/guides
+curl -fsSL https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.14.0 -o /tmp/game-rules.tgz
+tar -xzf /tmp/game-rules.tgz --strip-components=2 -C docs/game-rules game-rules-1.14.0/rules
+tar -xzf /tmp/game-rules.tgz --strip-components=1 -C docs/game-rules game-rules-1.14.0/guides
 ```
 
 The rules land in `docs/game-rules/` and the guides in `docs/game-rules/guides/`. Leave out the last line if you only want the rules.
@@ -102,7 +102,7 @@ The latest release is at `https://api.github.com/repos/kriogenx0/game-rules/rele
 A Node project can install a release instead of fetching files, with the tarball as a dependency in `package.json`; the files are then in `node_modules/game-rules/`:
 
 ```json
-"game-rules": "https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.13.0"
+"game-rules": "https://codeload.github.com/kriogenx0/game-rules/tar.gz/refs/tags/v1.14.0"
 ```
 
 ## Contributing

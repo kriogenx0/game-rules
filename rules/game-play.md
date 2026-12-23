@@ -7,6 +7,12 @@ Applies to every game.
 - Controls can be remapped, and the game supports keyboard and mouse, game controllers and touch where its platforms have them. On-screen prompts match the device the player is using.
 - The frame rate stays steady at the target (at least 60 fps on the target hardware, or 30 fps for a deliberately cinematic game) with no stutters during play. Loading, streaming and shader compilation happen out of the player's way.
 - Simulation runs on a fixed timestep, so speed, physics and difficulty don't change with frame rate.
+- **Every unit takes time to turn, even a fast one.** People, monsters, creatures, animals and anything else that moves by itself turn through the angles in between and never snap to a new direction.
+  - Give each kind of unit its own turn speed, in degrees per second, so a bigger turn takes longer. Small and quick units turn fast; big and heavy ones turn slowly.
+  - The turn is visible even at its fastest: several frames, not one. In a 2D game with drawn directions, show the frames in between, or a short turn frame when a sprite flips.
+  - This holds in every state: chasing, aiming, attacking, fleeing, being hit and following a path. A unit doesn't attack toward a side it hasn't turned to yet.
+  - The player's character turns quickly but still turns. The turn starts on the press, so input feels immediate, and in first person the view follows the player's aim directly while the body catches up.
+  - Only spawning, teleporting and cuts in a cutscene may set a direction at once.
 - Progress is never lost: the game saves automatically at sensible points, saves are written so a crash or power loss mid-save can't corrupt them, and quitting keeps the player's place.
 - Every game has a pause menu, opened with Escape on a keyboard, the Start or Menu button on a controller, and an on-screen pause button on touch screens.
   - In a single-player game, pausing stops the game: everything that moves or can hurt the player stops until they resume.

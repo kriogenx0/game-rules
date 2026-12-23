@@ -10,6 +10,10 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+## v1.15.0 (2026-12-23)
+
+- New: Play and feel: leaving a single-player game (switching tab, window or app, or locking the screen) pauses it and shows the pause menu, and it stays paused until the player resumes.
+
 ## v1.14.0 (2026-12-23)
 
 - New: Play and feel: every unit (people, monsters, creatures) takes time to turn, even a fast one, at a turn speed set for its kind. Realistic behavior says how a body turns.

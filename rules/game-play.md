@@ -16,6 +16,7 @@ Applies to every game.
 - Progress is never lost: the game saves automatically at sensible points, saves are written so a crash or power loss mid-save can't corrupt them, and quitting keeps the player's place.
 - Every game has a pause menu, opened with Escape on a keyboard, the Start or Menu button on a controller, and an on-screen pause button on touch screens.
   - In a single-player game, pausing stops the game: everything that moves or can hurt the player stops until they resume.
+  - Leaving a single-player game opens the pause menu by itself: switching tab, window or app, locking the screen, or anything else that takes the game out of focus. Sound stops, held inputs are released and progress is saved, since the game may be closed while away. Coming back shows the pause menu, and play continues only when the player resumes.
   - In a multiplayer game, the pause menu opens but the game keeps running for everyone, including the player who opened it. Make that clear in the menu.
   - The pause menu always lets the player quit the game, in single-player and multiplayer. Quitting saves first; if anything would still be lost, or leaving a match has a penalty, the menu says so and asks to confirm.
   - In a multiplayer game, quitting leaves the match and everyone else keeps playing. If the player is the host and leaving ends the match, the menu says so first.

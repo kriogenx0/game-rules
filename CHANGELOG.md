@@ -10,6 +10,10 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+## v1.12.0 (2026-12-23)
+
+- Changed: Open world maps that pull the player on (`open-world-maps.md`): new parts on joining every road into one network, routes over, under and through, and traffic and street life, with audits for broken roads, simulated traffic and dead ends.
+
 ## v1.11.0 (2026-12-23)
 
 - New: Games: every game that uses these rules also applies agent-rules, installed first if missing. The game rules win where the two disagree, and the known differences are listed.

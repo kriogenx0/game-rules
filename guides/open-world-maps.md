@@ -1,7 +1,7 @@
 # Open world maps that pull the player on
 
 How to lay out an open world so there is always something ahead worth riding to, and a player can tell where they are
-without opening the map. It covers the landscape, landmarks, spacing, roads, districts, night, signs, finding places and
+without opening the map. It covers the landscape, landmarks, spacing, roads, shortcuts, traffic, districts, night, signs, finding places and
 what to build in full, with an audit to run on a map you already have.
 
 It is the layout companion to [City zones and their models](city-zones.md), which says what goes in each part of a
@@ -16,6 +16,9 @@ city, [Cities that don't follow a grid](organic-cities.md), which shapes the str
 - [Hide and reveal](#hide-and-reveal)
 - [How far apart things should be](#how-far-apart-things-should-be)
 - [Roads as the way people see the map](#roads-as-the-way-people-see-the-map)
+- [One road network](#one-road-network)
+- [Up, under and through](#up-under-and-through)
+- [Traffic and street life](#traffic-and-street-life)
 - [Districts a player can name](#districts-a-player-can-name)
 - [Night is a second map](#night-is-a-second-map)
 - [Signs, gates and names](#signs-gates-and-names)
@@ -34,7 +37,9 @@ city, [Cities that don't follow a grid](organic-cities.md), which shapes the str
 3. Give every district one tall thing with an outline and a night colour nothing else has.
 4. Vary the pull: a few huge landmarks, more middling ones, many small rewards close to the road.
 5. Use the land to hide things and reveal them. A map where everything shows from everywhere has no surprises.
-6. Leave quiet ground between the busy parts, on purpose and not by accident.
+6. Join every road into one network, and let a player leave it: over the roofs, under the streets, through a yard.
+7. Put something moving on every road, more at rush hour and in the center than at night and on farm lanes.
+8. Leave quiet ground between the busy parts, on purpose and not by accident.
 
 ## Start with the land
 
@@ -98,6 +103,34 @@ Most players see most of a world from its roads, so design each one as a ride.
 - **Dress the edge.** Poles, fences, barriers, planting, culverts and signs along the road give speed and scale. Let them change with the country.
 - **Give junctions an identity.** A tower, a sign, a statue or a filling station makes a crossroads something people can describe.
 - **Every road ends at something:** a gate, a pier, a yard, a turning circle with a view.
+
+## One road network
+
+- **Feed small roads into larger ones,** the way streams join a river: lane to street, street to avenue, avenue to highway. Major roads never just stop, and they lead back to the center.
+- **Give every highway a way off** near each district it passes, and each slip road a street to land on. A raised highway with no ramps is scenery.
+- **Join the ends exactly.** Where a country road reaches the city, its surface, level and width have to meet the street's. Look closely at ends, because generated land likes to bury them or leave them hanging.
+- **Give several ways between any two places,** each good at something: fast, short, scenic or hidden.
+- **Lay out roads before buildings and freeze that plan.** If the city's blocks are generated from the roads, moving one road later can reshuffle all of them. Keep the course the city was planned with apart from the course that is drawn.
+- **Check land beside bends.** Land graded to the nearest point of a climbing road can step like a cliff inside the bend. Blend the levels of all stretches nearby.
+
+## Up, under and through
+
+- **Treat roofs, bridges, tunnels and yards as routes.** The best shortcuts are ones the player notices alone: a filling station on a corner, an alley behind the market, a dry canal.
+- **Show what can be climbed or crossed** with one consistent sign, such as a color, a worn edge or a ladder shape, and never use that sign on something that can't.
+- **Reward the top.** Reaching the highest point of a landmark should give a view, a mark on the map or a small prize, separate from finding its foot.
+- **Raise the player's reach over time.** A roof that can't be reached at the start and can later makes an old district new again.
+- **Make a fall cost something, and give a way back up** within a short distance.
+
+## Traffic and street life
+
+- **Drive the real network.** Vehicles that follow the same roads as the player prove the map works, and show at once where it doesn't.
+- **Set how many by place and hour:** most in the center, few in the country, a peak morning and evening, little at night. The mix changes too, with more freight near industry and on highways.
+- **Let drivers differ.** Some hurry, some dawdle. In danger one flees, one freezes and one turns back. Identical reactions look like a machine.
+- **Keep it moving.** Give each junction to one vehicle at a time, and let one that has waited too long go first, or a single jam locks a district.
+- **Leave traces.** A wreck stays, streets stay wet after rain, a crowd gathers.
+- **Add life that isn't people or cars:** birds lifting off, a train, a crane turning, washing on a line.
+- **Make useful things work.** If a sign says fuel, fuel is sold or given there. Working places are reasons to stop.
+- **Reuse a small pool.** Take vehicles far behind the player and put them on the road ahead, out of view. Cap the number by quality setting.
 
 ## Districts a player can name
 
@@ -166,8 +199,12 @@ Do this before adding anything. Numbers show gaps that people who know the map n
 4. **Postcards.** Take 20 pictures at random spots. Can someone who knows the map name each place?
 5. **No map.** Cross the world using only what is in view and on signs. Note every spot where you had to stop and check.
 6. **Clock.** Take the same ten views at noon, dusk and midnight.
+7. **One network.** Build a graph of every street and road, joining ends that are close and level, and count the separate pieces. There should be one.
+   Then list each dead end and each road that starts or stops without meeting anything. Large worlds often hide breaks that nobody has driven yet.
+8. **Drive it.** Send a few dozen simulated vehicles round the graph for some minutes and log jumps, jams, sharp turns and overlaps.
+9. **Deepest dead end.** Find the longest ride that must be ridden back the same way, and add a link or a reward at its end.
 
-Then fill the worst gaps, run the numbers again, and keep the first two as automatic tests so later changes can't open new gaps.
+Then fill the worst gaps, run the numbers again, and keep the first two and the network check as automatic tests so later changes can't open new gaps.
 
 ## Common mistakes
 
@@ -175,6 +212,9 @@ Then fill the worst gaps, run the numbers again, and keep the first two as autom
 - Icons doing the work the view should do.
 - Every road the same width and every block the same length.
 - Places copied and pasted, so finding the tenth is like finding the first.
+- A highway that passes over a city with no ramps, or a road that starts in a field short of town.
+- Working-looking places, such as charge points and shops, that do nothing.
+- Streets with nothing moving on them.
 - A bigger map to fix a dull one. Size without variety only makes the trips longer.
 - Detail spread evenly, so the main street looks like the back alley.
 
@@ -185,6 +225,10 @@ Then fill the worst gaps, run the numbers again, and keep the first two as autom
 - [ ] Every district has a landmark, and no two landmarks share an outline or a night color
 - [ ] From most spots one or two attractions are in view, and more appear on the way
 - [ ] Every landmark has something at its foot
+- [ ] All roads and streets form one network, and roads meet streets at the same level
+- [ ] Every highway has a way off near each district it passes
+- [ ] Traffic changes with the place and the hour, and never jams for good
+- [ ] The top of each climbable landmark gives the player something
 - [ ] Main junctions have signs, and every arrow points down the right road
 - [ ] The map reads at noon, at midnight and in bad weather
 - [ ] Places are named on arrival, paid for once and kept on the map
@@ -197,6 +241,10 @@ Then fill the worst gaps, run the numbers again, and keep the first two as autom
 - Something every 40 seconds: [Witcher 3's 40-second rule](https://www.tweaktown.com/news/59420/witcher-3s-40-second-rule-kept-players-engaged/index.html), and [too many points of interest on one map](https://www.nintendolife.com/news/2022/07/witcher-3-dev-admits-he-overcrowded-one-map-with-too-many-points-of-interest).
 - City logic: [A beginner's guide to crafting video game cities](https://gamedeveloper.com/design/a-beginner-s-guide-to-crafting-video-game-cities) and [Building urban playgrounds for video games](https://80.lv/articles/building-urban-playgrounds-for-video-games).
 - Layered ages and hand-built districts: [How a future megacity was built](https://domusweb.it/en/architecture/gallery/2020/12/21/night-city-how-the-cyberpunk-2077s-megalopolis-was-built.html) and [an interview on building it by hand](https://80.lv/articles/interview-how-cyberpunk-2077-s-night-city-was-built-almost-entirely-by-hand/).
+- Road hierarchy, shortcuts, corner filling stations, dead ends and routes over roofs: [Hidden design decisions behind believable open world cities](https://80.lv/articles/hidden-design-decisions-behind-believable-open-world-cities).
+- Several routes between any two points, no dead zones and clear signs of what can be crossed: [How Battlefield devs learned to build an open world for Mirror's Edge Catalyst](https://gamedeveloper.com/design/how-i-battlefield-i-devs-learned-to-build-an-open-world-for-i-mirror-s-edge-catalyst-i-).
+- Roofs as the main route, and higher places opening over time: [Why Dying Light 2's open world is hypnotic to navigate](https://www.gamedeveloper.com/design/here-s-why-dying-light-2-s-open-world-is-hypnotic-to-navigate).
+- Drivers and people who react differently, and streets that differ from country: [How GTA VI became a living world](https://gamesbeat.com/rockstars-rob-nelson-explains-how-gta-vi-became-a-living-world/).
 - Paths, edges, districts, crossing points and landmarks: Kevin Lynch, *The Image of the City* (1960).
 
 The counts, reading times and speeds with no source beside them are starting points from general practice. Adjust them to the game's scale and speed.

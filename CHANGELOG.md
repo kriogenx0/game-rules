@@ -10,6 +10,10 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+## v1.9.0 (2026-12-23)
+
+- Changed: Screen and touch: loading is now a strict requirement. A button press never freezes the game without a loader, blocking work draws the loader first, and each button is tested under slow conditions.
+
 ## v1.8.1 (2026-12-23)
 
 - Changed: Realistic 3D: the rule itself now names the required guide `realistic-3d.md` and says to read it before any visual work, so an agent reading only this rule finds it.

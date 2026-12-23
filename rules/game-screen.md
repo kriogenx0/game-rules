@@ -14,8 +14,16 @@ Applies to every game. The browser rules apply to games that run in a web browse
 - Where they differ from these game rules, the game rules win. For example, text in a game can't be selected, though agent-rules keeps content text selectable.
 - The game's art style decides how the UI looks (see Art style in [Games](games.md)); agent-rules decides how it behaves and how clear it is.
 - Messages to the player use as few words as possible: "Game saved", not "Your game has been saved successfully". Keep the words the player needs to act, such as what went wrong and what to do next. Story and dialogue are not messages.
-- Every button reacts the moment it is pressed. If the result takes longer than about 300 ms (loading, saving, joining a match, buying), show a loader on or next to the button until it is done, and ignore repeat presses meanwhile.
-- The game never looks frozen. Loaders keep moving while work runs, long loads show real progress where it is known, and a wait that gets stuck times out with a short message and a way to retry or go back.
+
+### Loading (strict)
+
+These are required in every game, with no exceptions:
+
+- **A button press never freezes the game.** If pressing a button makes the game load, pause or wait for anything, the game shows a loader. A frozen screen with no loader is a bug, however short the freeze looks on a fast device.
+- Every button reacts the moment it is pressed. If the result takes longer than about 300 ms (loading, saving, joining a match, buying), a loader appears on or next to the button, or full screen when the whole game is waiting. It stays until the result is ready, and repeat presses are ignored meanwhile.
+- Load in the background, or in small steps between frames, so the loader keeps moving. If some work can't avoid blocking, draw the loader first and only then start the work.
+- Long loads show real progress where it is known. A wait that gets stuck times out with a short message and a way to retry or go back.
+- Before calling a button done, test it with a slow device, a slow connection and nothing cached, and fix any press that freezes without a loader.
 
 ## Controls
 

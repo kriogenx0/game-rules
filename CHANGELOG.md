@@ -10,6 +10,8 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+- New: Play and feel: later levels give the player much less time than early ones, step by step, and stay beatable.
+
 ## v1.14.0 (2026-12-23)
 
 - New: Play and feel: every unit (people, monsters, creatures) takes time to turn, even a fast one, at a turn speed set for its kind. Realistic behavior says how a body turns.

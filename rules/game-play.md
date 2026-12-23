@@ -13,6 +13,11 @@ Applies to every game.
   - This holds in every state: chasing, aiming, attacking, fleeing, being hit and following a path. A unit doesn't attack toward a side it hasn't turned to yet.
   - The player's character turns quickly but still turns. The turn starts on the press, so input feels immediate, and in first person the view follows the player's aim directly while the body catches up.
   - Only spawning, teleporting and cuts in a cutscene may set a direction at once.
+- **Later levels give the player much less time.** In a game with levels, waves or rounds, the time to act shrinks clearly from early levels to late ones: shorter time limits, less warning before an attack, shorter gaps between waves.
+  - The drop is big enough to feel, not a few percent. The last levels allow a fraction of what the first ones do.
+  - Early levels leave room to learn. Shorten the time step by step, and never cut it in the same level that introduces something new.
+  - Every level can still be finished: a skilled player has beaten it at its real speed, on each input device the game supports.
+  - Keep the times in one table per game, so the curve is easy to see and adjust. Assist options can give time back.
 - Progress is never lost: the game saves automatically at sensible points, saves are written so a crash or power loss mid-save can't corrupt them, and quitting keeps the player's place.
 - Every game has a pause menu, opened with Escape on a keyboard, the Start or Menu button on a controller, and an on-screen pause button on touch screens.
   - In a single-player game, pausing stops the game: everything that moves or can hurt the player stops until they resume.

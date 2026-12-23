@@ -10,6 +10,10 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+## v1.14.0 (2026-12-23)
+
+- New: Play and feel: every unit (people, monsters, creatures) takes time to turn, even a fast one, at a turn speed set for its kind. Realistic behavior says how a body turns.
+
 ## v1.13.0 (2026-12-23)
 
 - Changed: Open world maps that pull the player on (`open-world-maps.md`): new parts on things to do between goals, hidden places without markers and what places sound like, a rule for traffic lights, and two more audits.

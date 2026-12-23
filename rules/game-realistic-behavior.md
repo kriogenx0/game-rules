@@ -19,7 +19,7 @@ Applies to every 3D game and to 2D games that aim for a realistic look, alongsid
 - Movement speed matches the animation: stride length and footfalls line up with ground speed.
 - Avoid perfectly repeated cycles. Idle motion includes breathing, weight shifts and small variations, and repeated actions vary slightly each time.
 - Faces show emotion with believable eye movement, blinking and lip sync matched to speech.
-- Turning, starting and stopping follow the body's limits rather than rotating on the spot.
+- Turning, starting and stopping follow the body's limits rather than rotating on the spot: the head and eyes lead, then the shoulders, then the feet step around. Turn speeds follow the turning rule in [Play and feel](game-play.md).
 
 ## Camera
 

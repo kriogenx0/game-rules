@@ -19,7 +19,7 @@ Applies to every game. The browser rules apply to games that run in a web browse
 
 These are required in every game, with no exceptions:
 
-- **A button press never freezes the game.** If pressing a button makes the game load, pause or wait for anything, the game shows a loader. A frozen screen with no loader is a bug, however short the freeze looks on a fast device.
+- **A button press never freezes the game.** If the game stops or freezes after a press because something is loading, it must show a loader. A frozen screen with no loader is a bug, even if a fast device hides it.
 - Every button reacts the moment it is pressed. If the result takes longer than about 300 ms (loading, saving, joining a match, buying), a loader appears on or next to the button, or full screen when the whole game is waiting. It stays until the result is ready, and repeat presses are ignored meanwhile.
 - Load in the background, or in small steps between frames, so the loader keeps moving. If some work can't avoid blocking, draw the loader first and only then start the work.
 - Long loads show real progress where it is known. A wait that gets stuck times out with a short message and a way to retry or go back.

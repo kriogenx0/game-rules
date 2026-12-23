@@ -1,8 +1,8 @@
 # Open world maps that pull the player on
 
 How to lay out an open world so there is always something ahead worth riding to, and a player can tell where they are
-without opening the map. It covers the landscape, landmarks, spacing, roads, shortcuts, traffic, districts, night, signs, finding places and
-what to build in full, with an audit to run on a map you already have.
+without opening the map. It covers the landscape, landmarks, spacing, roads, shortcuts, traffic, districts, night, signs, finding
+and hiding places, things to do on the way, sound and what to build in full, with an audit to run on a map you already have.
 
 It is the layout companion to [City zones and their models](city-zones.md), which says what goes in each part of a
 city, [Cities that don't follow a grid](organic-cities.md), which shapes the streets, and
@@ -23,6 +23,9 @@ city, [Cities that don't follow a grid](organic-cities.md), which shapes the str
 - [Night is a second map](#night-is-a-second-map)
 - [Signs, gates and names](#signs-gates-and-names)
 - [Finding places](#finding-places)
+- [Something to do on the way](#something-to-do-on-the-way)
+- [Hidden places](#hidden-places)
+- [What places sound like](#what-places-sound-like)
 - [Quiet ground](#quiet-ground)
 - [What to build in full](#what-to-build-in-full)
 - [Audit an existing map](#audit-an-existing-map)
@@ -39,7 +42,8 @@ city, [Cities that don't follow a grid](organic-cities.md), which shapes the str
 5. Use the land to hide things and reveal them. A map where everything shows from everywhere has no surprises.
 6. Join every road into one network, and let a player leave it: over the roofs, under the streets, through a yard.
 7. Put something moving on every road, more at rush hour and in the center than at night and on farm lanes.
-8. Leave quiet ground between the busy parts, on purpose and not by accident.
+8. Put small things to do on the way between goals, and hide a few places that no marker shows.
+9. Leave quiet ground between the busy parts, on purpose and not by accident.
 
 ## Start with the land
 
@@ -127,6 +131,7 @@ Most players see most of a world from its roads, so design each one as a ride.
 - **Set how many by place and hour:** most in the center, few in the country, a peak morning and evening, little at night. The mix changes too, with more freight near industry and on highways.
 - **Let drivers differ.** Some hurry, some dawdle. In danger one flees, one freezes and one turns back. Identical reactions look like a machine.
 - **Keep it moving.** Give each junction to one vehicle at a time, and let one that has waited too long go first, or a single jam locks a district.
+- **Let lights run junctions.** Give each a cycle with an all-red gap, and keep vehicles waiting at red apart from vehicles that are stuck, or a rule for clearing jams will push the queue through the light.
 - **Leave traces.** A wreck stays, streets stay wet after rain, a crowd gathers.
 - **Add life that isn't people or cars:** birds lifting off, a train, a crane turning, washing on a line.
 - **Make useful things work.** If a sign says fuel, fuel is sold or given there. Working places are reasons to stop.
@@ -175,6 +180,38 @@ Five things help people hold a city in their heads: paths, edges, districts, cro
 - Show how many are found of how many there are.
 - Let high viewpoints draw in the map around them. What the player sees from there should do more to guide them than a cloud of icons.
 
+## Something to do on the way
+
+- **Start with moving.** If crossing the map isn't fun with nothing on it, no amount of content fixes it.
+- **Fill the straight line first.** Many players ride from one main goal to the next and nowhere else. Draw a line from where each
+  mission ends to where the next starts, and put the best small things along it.
+- **Keep it short and say what it pays.** Show the reward, the length and the distance before the player commits. A minute or two is enough.
+- **Offer few at once.** Two or three choices in view get picked. Twenty get ignored.
+- **Teach it inside a mission.** An activity the player has done once in the story is one they will stop for later.
+- **Let the world ask for help.** Now and then someone nearby has a problem: a hold-up, a blocked road, a runaway truck.
+  Leave a few minutes between calls, never call during a fight or another activity, let it be ignored at no cost, and stop paying after several so
+  nobody farms it.
+- **Use the clock.** Something that happens only at night, or only in rain, makes a known place worth a second visit.
+
+## Hidden places
+
+- **Keep them off the main routes and unmarked.** No icon, no counter that gives a hint. The find belongs to the player who looked.
+- **Lead there by the world:** a sound that gets quicker, a light at night, circling birds, a trail, a name someone mentions.
+- **Let the story be the prize.** A small reward and a good short story beat a big reward and an empty room.
+  Tell it with what lies there: who was here, what they wanted, what went wrong.
+- **Vary the ending.** Not every wreck is a tragedy. Some got away, some were fools, one is a joke.
+- **Chain a few.** One find that hints at the next, using names that stand on signs, turns a find into a hunt.
+- **Leave something where players will get to.** If a clever player can climb it, put a small thing there before you think of blocking it.
+- **Mark it only once it is found.**
+
+## What places sound like
+
+- **Give each kind of place a quiet bed:** traffic, plant, surf, birds, crickets, wind. Fade between them by position over a few seconds.
+- **Drive it with what is really there.** Tie the traffic bed to the number of cars about, and the birds to daylight and dry weather.
+- **Change it with height.** Up a tower the street fades and dulls and the wind takes over.
+- **Add single sounds from one side,** some seconds apart: a gull, a dog, a horn. They give a place its size.
+- **Keep it under everything the player does,** and cap the number of voices.
+
 ## Quiet ground
 
 - Leave calm stretches between busy ones. They make the next place feel like an arrival, and give the eyes a rest.
@@ -204,6 +241,9 @@ Do this before adding anything. Numbers show gaps that people who know the map n
 8. **Drive it.** Send a few dozen simulated vehicles round the graph for some minutes and log jumps, jams, sharp turns and overlaps.
 9. **Deepest dead end.** Find the longest ride that must be ridden back the same way, and add a link or a reward at its end.
 
+10. **Between goals.** For each pair of missions in order, ride the shortest way and note what there is to do or see. An empty one matters more than an empty corner of the map.
+11. **Eyes shut.** Listen at ten spots. Can you tell which district it is?
+
 Then fill the worst gaps, run the numbers again, and keep the first two and the network check as automatic tests so later changes can't open new gaps.
 
 ## Common mistakes
@@ -215,6 +255,7 @@ Then fill the worst gaps, run the numbers again, and keep the first two and the 
 - A highway that passes over a city with no ramps, or a road that starts in a field short of town.
 - Working-looking places, such as charge points and shops, that do nothing.
 - Streets with nothing moving on them.
+- Hidden places with an icon on them.
 - A bigger map to fix a dull one. Size without variety only makes the trips longer.
 - Detail spread evenly, so the main street looks like the back alley.
 
@@ -231,6 +272,10 @@ Then fill the worst gaps, run the numbers again, and keep the first two and the 
 - [ ] The top of each climbable landmark gives the player something
 - [ ] Main junctions have signs, and every arrow points down the right road
 - [ ] The map reads at noon, at midnight and in bad weather
+- [ ] There is something short to do between each main goal and the next, with its reward shown first
+- [ ] Calls for help are minutes apart, can be ignored, and never come during a fight
+- [ ] Some places are hidden, unmarked, and led to by something in the world
+- [ ] Each kind of place has its own background sound
 - [ ] Places are named on arrival, paid for once and kept on the map
 - [ ] Landmarks don't pop in, and small places load without a stutter
 
@@ -245,6 +290,10 @@ Then fill the worst gaps, run the numbers again, and keep the first two and the 
 - Several routes between any two points, no dead zones and clear signs of what can be crossed: [How Battlefield devs learned to build an open world for Mirror's Edge Catalyst](https://gamedeveloper.com/design/how-i-battlefield-i-devs-learned-to-build-an-open-world-for-i-mirror-s-edge-catalyst-i-).
 - Roofs as the main route, and higher places opening over time: [Why Dying Light 2's open world is hypnotic to navigate](https://www.gamedeveloper.com/design/here-s-why-dying-light-2-s-open-world-is-hypnotic-to-navigate).
 - Drivers and people who react differently, and streets that differ from country: [How GTA VI became a living world](https://gamesbeat.com/rockstars-rob-nelson-explains-how-gta-vi-became-a-living-world/).
+- Few choices, clear payoffs, and content on the path of players who stick to the story: [Players don't explore](https://pcgamer.com/games/action/players-dont-explore-former-grand-theft-auto-6-and-red-dead-online-designer-lays-out-the-perils-of-open-world-fatigue).
+- Filling the way between two quests, and moving that is fun by itself: [More than just dots on a map](https://www.gameinformer.com/2021/05/20/more-than-just-dots-on-a-map-the-challenges-behind-open-world-game-creation).
+- Hidden places with a story as the prize: [an interview on Cyberpunk 2077's hidden gems](https://store.epicgames.com/news/cyberpunk-2077-hidden-gems-interview-cdpr).
+- Layered city sound that changes with crowds and height: [Bringing Prototype's New York City to life](https://www.gamedeveloper.com/audio/dynamic-game-audio-ambience-bringing-i-prototype-i-s-new-york-city-to-life).
 - Paths, edges, districts, crossing points and landmarks: Kevin Lynch, *The Image of the City* (1960).
 
 The counts, reading times and speeds with no source beside them are starting points from general practice. Adjust them to the game's scale and speed.

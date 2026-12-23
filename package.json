@@ -1,6 +1,6 @@
 {
   "name": "game-rules",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "description": "Rules and guides for AI agents building games, as plain Markdown",
   "repository": "github:kriogenx0/game-rules",
   "license": "MIT",

@@ -10,6 +10,10 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+## v1.13.0 (2026-12-23)
+
+- Changed: Open world maps that pull the player on (`open-world-maps.md`): new parts on things to do between goals, hidden places without markers and what places sound like, a rule for traffic lights, and two more audits.
+
 ## v1.12.0 (2026-12-23)
 
 - Changed: Open world maps that pull the player on (`open-world-maps.md`): new parts on joining every road into one network, routes over, under and through, and traffic and street life, with audits for broken roads, simulated traffic and dead ends.

@@ -10,6 +10,10 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+## v1.8.1 (2026-12-23)
+
+- Changed: Realistic 3D: the rule itself now names the required guide `realistic-3d.md` and says to read it before any visual work, so an agent reading only this rule finds it.
+
 ## v1.8.0 (2026-12-22)
 
 - Changed: Games: every game must ask the person for its art style, including games that copied the rules earlier. No visual work starts without a recorded answer, and realism is no longer assumed while waiting for one.

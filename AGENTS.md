@@ -7,5 +7,6 @@ This repo publishes general rules for agents building games. Keep them free of a
 - Adding, renaming or removing a rule also updates `index.json`, the tables in `rules/games.md` and `README.md`. For a guide, update `index.json` and the README table.
 - Rules link to each other by bare file name (`game-play.md`), and so do guides, so links work on GitHub, in a game repo's copy and on sites that render them.
 - Guides and rules name each other in plain text instead of linking, because games copy the two folders to different places.
+- Games apply these rules together with [agent-rules](https://github.com/kriogenx0/agent-rules). Don't repeat its rules here, and when a game rule has to differ from it, add the difference to the list under Agent rules in `rules/games.md`.
 - Every change adds a line under **Unreleased** in `CHANGELOG.md`. A release renames it to the new version and sets the same version in `index.json` and `package.json`.
 - Run `python3 scripts/check.py` before committing.

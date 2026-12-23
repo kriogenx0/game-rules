@@ -11,7 +11,7 @@ Applies to every game. The browser rules apply to games that run in a web browse
 ## Game UI
 
 - Menus, HUD, settings, inventory and every other piece of game UI follow the UI rules in [agent-rules](https://github.com/kriogenx0/agent-rules): its design principles (`design-principles.md`) for every game, and its frontend rules (`frontend.md`) for UI built with web technology.
-- Where they differ from these game rules, the game rules win. For example, text in a game can't be selected, though agent-rules keeps content text selectable.
+- Where they differ from these game rules, the game rules win; the differences are listed under Agent rules in [Games](games.md).
 - The game's art style decides how the UI looks (see Art style in [Games](games.md)); agent-rules decides how it behaves and how clear it is.
 - Messages to the player use as few words as possible: "Game saved", not "Your game has been saved successfully". Keep the words the player needs to act, such as what went wrong and what to do next. Story and dialogue are not messages.
 

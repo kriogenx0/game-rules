@@ -12,8 +12,10 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## v1.16.0 (2026-12-26)
 
-- New: Realistic 3D: what to do when the frame rate drops, in order: low polygon versions of low priority models such as grass and trees, a smaller high polygon area, then lower polygon versions of distant models. The Realistic 3D guide follows the same order before its quality tiers.
-- Changed: Play and feel: every game stays above 60 fps on the slowest device it supports. The 30 fps exception for cinematic games is gone.
+- New rule: Frame rate (`game-frame-rate.md`), for every game: stay above 60 fps on the slowest supported device, measure first, build for speed, what to simplify when it drops (low priority models such as grass and trees, then a smaller high polygon area, then distant models, then resolution, shadows and effects), and step quality down and up automatically. Games that load each rule file by name add this one to their list.
+- Changed: Play and feel: the 30 fps exception for cinematic games is gone.
+- Changed: Games: "no 3D game is low poly" is about style, so simpler versions of background and distant models are allowed.
+- Changed: Realistic 3D in detail: models are simplified before the quality tiers, and the tiers follow the Frame rate rule's order.
 
 ## v1.15.0 (2026-12-23)
 

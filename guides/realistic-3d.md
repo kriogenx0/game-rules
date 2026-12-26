@@ -325,17 +325,18 @@ its name, and let the player change it:
 
 Performance limits are real, but the fix is never to drop textures or switch to flat colors.
 
-- **When the frame rate drops, simplify models first,** in the order the Realistic 3D rule gives: low polygon versions of
-  low priority models (grass, trees), then a smaller high polygon area, then lower polygon versions of distant models.
-  Use the quality tiers below only if that isn't enough.
+- **When the frame rate drops, follow the Frame rate rule** (`game-frame-rate.md`): low polygon versions of low priority
+  models (grass, trees), then a smaller high polygon area, then lower polygon versions of distant models, then the
+  quality tiers below.
 - **Compressed textures:** KTX2 / Basis Universal for the web (three.js `KTX2Loader`), BC or ASTC natively. They are
   four to eight times smaller in GPU memory than PNG or JPEG.
 - **Meshes:** compressed glTF (meshopt or Draco), instancing for repeated objects, merged static geometry.
 - **Level of detail:** at least two LODs for anything that is seen from far away; distant buildings can become
   textured impostors.
 - **Atlases and trim sheets** for building details, so a whole street shares a few materials.
-- **Quality tiers** turn off ray tracing first (see [Ray tracing](#ray-tracing)), then lower texture resolution, shadow
-  resolution, draw distance, AO quality and vegetation density, in that order. Every tier still meets [2](#2-never-ship-these).
+- **Quality tiers** turn off ray tracing first (see [Ray tracing](#ray-tracing)), then lower render resolution,
+  shadow resolution and distance, see-through effects, and screen effects such as blur, reflections and AO, in that
+  order. The sun's shadow and the AO in the materials stay. Every tier still meets [2](#2-never-ship-these).
 - **Target frame rate:** above 60 fps, or higher if the game's own docs say so; measure on the slowest device it supports.
 
 ## 13. Where assets come from

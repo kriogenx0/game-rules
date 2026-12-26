@@ -10,6 +10,11 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+## v1.16.0 (2026-12-26)
+
+- New: Realistic 3D: what to do when the frame rate drops, in order: low polygon versions of low priority models such as grass and trees, a smaller high polygon area, then lower polygon versions of distant models. The Realistic 3D guide follows the same order before its quality tiers.
+- Changed: Play and feel: every game stays above 60 fps on the slowest device it supports. The 30 fps exception for cinematic games is gone.
+
 ## v1.15.0 (2026-12-23)
 
 - New: Play and feel: leaving a single-player game (switching tab, window or app, or locking the screen) pauses it and shows the pause menu, and it stays paused until the player resumes.

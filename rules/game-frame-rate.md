@@ -1,0 +1,50 @@
+# Frame rate
+
+Applies to every game. The parts about models, polygons and shadows are for 3D games; the rest holds for 2D games too.
+
+**The game stays above 60 fps**, with no stutters during play, on the slowest device it supports. On a screen that caps the rate at 60, each frame takes less than 16 ms to make.
+
+## Measure first
+
+- Find out what is slow before changing anything: the graphics card, the game code or memory. Use the engine's or browser's profiler rather than guessing.
+- Measure on the weakest device the game supports, in the busiest scenes, after a few minutes of play. Measure again after adding models, effects or units.
+- Change one thing at a time and measure after each. Undo a change that costs looks and gains nothing.
+
+## Build for speed from the start
+
+These cost little or nothing in looks, so every game does them where they apply, before the frame rate drops.
+
+- **Draw repeats together.** Grass, trees, rocks and other repeated objects are drawn as instances (sprites in a batch), so thousands cost about as much as a few.
+- **Skip what can't be seen.** Don't draw objects that are off screen, behind walls or fully hidden by distance fog. Nothing visibly pops in or out, and an object just off screen still casts the shadow the player can see.
+- **Shrink textures.** Compress them for the graphics card, use mipmaps, and use smaller sizes for small or distant objects.
+- **Avoid stutters.** Reuse bullets, effects and other short-lived objects instead of creating new ones during play. Load areas in the background before the player reaches them.
+- **Update distant things less often.** Animation, physics and AI of faraway units run at a lower rate, and return to the full rate before the player could notice. Anything that can affect the player keeps the full rate, and results don't change with frame rate.
+
+## When the frame rate drops
+
+In a 3D game, start with the models, in this order, and stop once the frame rate holds:
+
+1. **Make low polygon versions of low priority models.** These are the ones the player rarely looks at closely and that appear in large numbers: usually grass, trees, bushes, rocks and small clutter.
+2. **Shrink the high polygon area.** Bring in the distance around the camera within which models use their full detail.
+3. **Make lower polygon versions of distant models**, with fewer polygons the farther away they are. The most distant trees and buildings become flat images of themselves.
+
+If that isn't enough, or measuring shows polygons aren't the main cost, continue with these, starting with the one that matches what is slow:
+
+4. **Lower the render resolution** slightly, and cap it on phones with very sharp screens. Text and UI stay at full resolution.
+5. **Cut shadows.** Only nearby objects cast real-time shadows, shadow maps get smaller, and things that never move use baked shadows. Objects still look like they rest on the ground.
+6. **Limit see-through effects.** Smoke, particles and layered leaves use fewer, smaller layers, especially on phones.
+7. **Reduce screen effects.** Turn off blur, reflections and ambient shading before touching the main characters.
+
+If the game code is the slow part, none of these help: fix the code, and update distant things less often.
+
+## Keep the look
+
+- Keep full detail on what the player looks at most: their own character and what they hold, nearby characters, and anything they aim at or use.
+- A simpler version keeps the model's outline, textures and colors, and the switch between versions isn't noticeable. These versions keep a detailed game fast; they don't make low poly an art style.
+- Lower quality never changes how the game plays. Enemies, hazards and cover are as visible, and collisions the same, at every setting.
+
+## Adjust automatically
+
+- When the frame rate stays low for a few seconds, the game steps quality down one level by itself, following the order above.
+- It steps back up slowly, only after the frame rate has held with room to spare, so quality doesn't flicker between two levels.
+- The player can choose the quality in the settings, and the game doesn't override that choice.

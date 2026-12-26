@@ -12,7 +12,9 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## v1.17.0 (2026-12-26)
 
-- Changed: Frame rate: turning off screen effects is now the first step when the frame rate drops, before simplifying models, in this order: blur, film grain and lens effects, screen-space reflections, volumetric fog and light shafts, ambient occlusion, then bloom. Next, smoke, fire, water and reflections are rendered less often, with fewer layers and at a lower resolution, before any is removed. The Realistic 3D guide follows the same order.
+- Changed: Frame rate: rewritten as one ordered list of what to cut when the frame rate drops: screen effects (blur first), then fewer renders of smoke, fire, water and reflections, low priority models, a smaller high polygon area, distant models, shadows and lights, and last the render resolution.
+- New: Frame rate: a time budget for each frame, checking the slowest frames and a warm phone, fewer draw calls, baked light, simple physics, limits on what is active at once, no rendering beyond the screen's refresh rate, and a list of what is never cut.
+- Changed: Realistic 3D in detail: follows the same order.
 
 ## v1.16.0 (2026-12-26)
 

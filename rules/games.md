@@ -7,7 +7,7 @@ Rules for AI coding agents (and people) building games and the tools made alongs
 | Rule | 2D game | 2D game with a realistic look | 3D game |
 |---|---|---|---|
 | [Play and feel](game-play.md): input, feedback, how units turn, saves, pause menu, accessibility | Yes | Yes | Yes |
-| [Frame rate](game-frame-rate.md): above 60 fps, measuring, what to simplify first, automatic quality | Yes | Yes | Yes |
+| [Frame rate](game-frame-rate.md): above 60 fps, measuring, what to cut first and never, automatic quality | Yes | Yes | Yes |
 | [Screen and touch](game-screen.md): full screen, safe areas, game UI, controls that don't overlap, no browser gestures | Yes | Yes | Yes |
 | [Safe spawning](game-spawning.md): nothing can hurt the player where they spawn | Yes | Yes | Yes |
 | [3D collision](game-collision.md): no clipping, invisible barriers or passing through objects | No | No | Yes |

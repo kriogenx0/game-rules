@@ -335,8 +335,9 @@ Performance limits are real, but the fix is never to drop textures or switch to 
 - **Level of detail:** at least two LODs for anything that is seen from far away; distant buildings can become
   textured impostors.
 - **Atlases and trim sheets** for building details, so a whole street shares a few materials.
-- **Quality tiers** turn off ray tracing first (see [Ray tracing](#ray-tracing)), then lower render resolution, then
-  shadow resolution and distance. Reflection probes, the sun's shadow and the AO in the materials stay. Every tier still meets [2](#2-never-ship-these).
+- **Quality tiers** turn off ray tracing first (see [Ray tracing](#ray-tracing)), then lower shadow resolution
+  and distance, then render resolution. Reflection probes, the sun's shadow and the AO in the materials stay. Every
+  tier still meets [2](#2-never-ship-these).
 - **Target frame rate:** above 60 fps, or higher if the game's own docs say so; measure on the slowest device it supports.
 
 ## 13. Where assets come from

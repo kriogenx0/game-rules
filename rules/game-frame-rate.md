@@ -22,24 +22,28 @@ These cost little or nothing in looks, so every game does them where they apply,
 
 ## When the frame rate drops
 
-Take these steps in order, and stop once the frame rate holds. Steps 2 to 4 are for 3D games.
+Take these steps in order, and stop once the frame rate holds. Steps 3 to 5 are for 3D games.
 
 1. **Turn off screen effects**, one at a time, in this order. They are quick to turn off and missed less than anything in the world itself:
    1. Blur: motion blur, depth of field and blurred backgrounds behind menus.
    2. Film grain, lens flare, color fringing (chromatic aberration) and darkened corners (vignette).
-   3. Screen-space reflections. Shiny surfaces and water keep a simpler reflection, such as an environment map.
+   3. Screen-space reflections. Render them at a lower resolution first, then turn them off. Shiny surfaces and water keep a simpler reflection, such as an environment map.
    4. Volumetric fog and light shafts. Plain distance fog stays, so depth still reads and the edge of the world stays hidden.
    5. Real-time ambient occlusion. The shading baked into materials and levels stays.
    6. Glow around bright lights (bloom): lower its resolution first, and turn it off last.
-2. **Make low polygon versions of low priority models.** These are the ones the player rarely looks at closely and that appear in large numbers: usually grass, trees, bushes, rocks and small clutter.
-3. **Shrink the high polygon area.** Bring in the distance around the camera within which models use their full detail.
-4. **Make lower polygon versions of distant models**, with fewer polygons the farther away they are. The most distant trees and buildings become flat images of themselves.
+2. **Render smoke, fire, water and reflections less.** Reduce them before removing any:
+   - Render them less often. Mirror and water reflections, and the animation of smoke, fire and waves, can update every second to fourth frame, less often when far away. Spread the updates out so they don't all land on the same frame.
+   - Use fewer, smaller see-through layers and fewer particles, especially on phones. Layered leaves count too.
+   - Render them at a lower resolution, and leave small or distant objects out of reflections.
+   - They still move smoothly and stay in place as the camera turns. If one visibly stutters or lags, update it more often and cut its layers or resolution instead.
+3. **Make low polygon versions of low priority models.** These are the ones the player rarely looks at closely and that appear in large numbers: usually grass, trees, bushes, rocks and small clutter.
+4. **Shrink the high polygon area.** Bring in the distance around the camera within which models use their full detail.
+5. **Make lower polygon versions of distant models**, with fewer polygons the farther away they are. The most distant trees and buildings become flat images of themselves.
 
 If that isn't enough, or measuring shows polygons aren't the main cost, continue with these, starting with the one that matches what is slow:
 
-5. **Lower the render resolution** slightly, and cap it on phones with very sharp screens. Text and UI stay at full resolution.
-6. **Cut shadows.** Only nearby objects cast real-time shadows, shadow maps get smaller, and things that never move use baked shadows. Objects still look like they rest on the ground.
-7. **Limit see-through effects.** Smoke, particles and layered leaves use fewer, smaller layers, especially on phones.
+6. **Lower the render resolution** slightly, and cap it on phones with very sharp screens. Text and UI stay at full resolution.
+7. **Cut shadows.** Only nearby objects cast real-time shadows, shadow maps get smaller, and things that never move use baked shadows. Objects still look like they rest on the ground.
 
 If the game code is the slow part, none of these help: fix the code, and update distant things less often.
 

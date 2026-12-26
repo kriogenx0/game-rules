@@ -5,7 +5,9 @@ Applies to every game.
 - Input feels immediate. The game responds to an input on the next frame it can, and input-to-screen latency stays under 100ms. Never drop or queue inputs so the player acts late.
 - Every action gives feedback the player can see or hear: a hit, a pickup, damage, a blocked move, a failed action.
 - Controls can be remapped, and the game supports keyboard and mouse, game controllers and touch where its platforms have them. On-screen prompts match the device the player is using.
-- The frame rate stays steady at the target (at least 60 fps on the target hardware, or 30 fps for a deliberately cinematic game) with no stutters during play. Loading, streaming and shader compilation happen out of the player's way.
+- **The game stays above 60 fps**, with no stutters during play, on the slowest device it supports. Loading, streaming and shader compilation happen out of the player's way.
+  - Measure it in the busiest scenes, not an empty one, and check again after adding models, effects or units. On a screen that caps the rate at 60, check that each frame takes less than 16 ms to make.
+  - If it drops in a 3D game, simplify models in the order given in [Realistic 3D](game-realistic-3d.md#frame-rate).
 - Simulation runs on a fixed timestep, so speed, physics and difficulty don't change with frame rate.
 - **Every unit takes time to turn, even a fast one.** People, monsters, creatures, animals and anything else that moves by itself turn through the angles in between and never snap to a new direction.
   - Give each kind of unit its own turn speed, in degrees per second, so a bigger turn takes longer. Small and quick units turn fast; big and heavy ones turn slowly.

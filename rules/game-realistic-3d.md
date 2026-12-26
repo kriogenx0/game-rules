@@ -21,6 +21,18 @@ The guide `realistic-3d.md` (Realistic 3D in detail) is required for every 3D ga
 - Humans are anatomically correct and proportionate.
 - Preserve the intended proportions and structural integrity of objects while eliminating the artificial look of primitive 3D geometry.
 
+## Frame rate
+
+The game stays above 60 fps (see [Play and feel](game-play.md)). If it drops, take these steps in order, measure after each one, and stop once it holds:
+
+1. **Make low polygon versions of low priority models.** These are the ones the player rarely looks at closely and that appear in large numbers: usually grass, trees, bushes, rocks and small clutter.
+2. **Shrink the high polygon area.** Bring in the distance around the camera within which models use their full detail.
+3. **Make lower polygon versions of distant models**, with fewer polygons the farther away they are, down to a flat image of the model at the far end.
+
+- Keep full detail on what the player looks at most: their own character and what they hold, nearby characters, and anything they aim at or use.
+- A simpler version keeps the model's outline, textures and colors, and the switch between versions isn't noticeable. These versions are how a detailed game stays fast; they don't make low poly an art style.
+- If a step barely helps, polygons aren't the main cost. Find what is, such as shadows, transparent layers, the number of draw calls or game code, and fix that.
+
 ## Textures and materials
 
 - Replace flat colors and uniform materials with detailed, physically based textures, with nuanced variation in color, roughness, reflectivity and surface depth.

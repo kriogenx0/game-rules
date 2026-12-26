@@ -1,6 +1,6 @@
 {
   "name": "game-rules",
-  "version": "1.15.0",
+  "version": "1.16.0",
   "repository": "https://github.com/kriogenx0/game-rules",
   "rules": [
     {
@@ -17,7 +17,7 @@
     {
       "slug": "game-play",
       "title": "Play and feel",
-      "description": "Immediate input, feedback for every action, remappable controls, steady frame rate on a fixed timestep, units that take time to turn, safe saves, a pause menu, settings and accessibility.",
+      "description": "Immediate input, feedback for every action, remappable controls, a frame rate above 60 fps on a fixed timestep, units that take time to turn, safe saves, a pause menu, settings and accessibility.",
       "path": "rules/game-play.md",
       "applies": [
         "2d",
@@ -59,7 +59,7 @@
     {
       "slug": "game-realistic-3d",
       "title": "Realistic 3D",
-      "description": "Physically based lighting, refined geometry, detailed materials at real-world scale with no visible tiling, subtle imperfections and a continuous environment.",
+      "description": "Physically based lighting, refined geometry, detailed materials at real-world scale with no visible tiling, subtle imperfections, a continuous environment, and which models to simplify first when the frame rate drops.",
       "path": "rules/game-realistic-3d.md",
       "applies": [
         "3d"

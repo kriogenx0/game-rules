@@ -260,7 +260,7 @@ its name, and let the player change it:
 
 - Every tier shows the same scene: the same light sources, direction, color and overall brightness. A room that is
   readable with ray tracing isn't black without it, so light and check each level on the low tier too.
-- If the frame rate still drops after the model steps in [12](#12-performance-without-losing-realism), lower the
+- If the frame rate still drops after the blur and model steps in [12](#12-performance-without-losing-realism), lower the
   ray-traced resolution and ray distance first, then turn off shadows, reflections and GI in that order. Never drop textures or the sun's shadows to pay for rays.
 - Turn off what ray tracing replaces. Baked bounce light plus ray-traced GI, or screen-space AO on top of it, counts the
   same light or shade twice.
@@ -325,9 +325,9 @@ its name, and let the player change it:
 
 Performance limits are real, but the fix is never to drop textures or switch to flat colors.
 
-- **When the frame rate drops, follow the Frame rate rule** (`game-frame-rate.md`): low polygon versions of low priority
-  models (grass, trees), then a smaller high polygon area, then lower polygon versions of distant models, then the
-  quality tiers below.
+- **When the frame rate drops, follow the Frame rate rule** (`game-frame-rate.md`): turn off blur, then low polygon
+  versions of low priority models (grass, trees), then a smaller high polygon area, then lower polygon versions of
+  distant models, then the quality tiers below.
 - **Compressed textures:** KTX2 / Basis Universal for the web (three.js `KTX2Loader`), BC or ASTC natively. They are
   four to eight times smaller in GPU memory than PNG or JPEG.
 - **Meshes:** compressed glTF (meshopt or Draco), instancing for repeated objects, merged static geometry.
@@ -335,7 +335,7 @@ Performance limits are real, but the fix is never to drop textures or switch to 
   textured impostors.
 - **Atlases and trim sheets** for building details, so a whole street shares a few materials.
 - **Quality tiers** turn off ray tracing first (see [Ray tracing](#ray-tracing)), then lower render resolution,
-  shadow resolution and distance, see-through effects, and screen effects such as blur, reflections and AO, in that
+  shadow resolution and distance, see-through effects, and screen effects such as reflections and AO, in that
   order. The sun's shadow and the AO in the materials stay. Every tier still meets [2](#2-never-ship-these).
 - **Target frame rate:** above 60 fps, or higher if the game's own docs say so; measure on the slowest device it supports.
 

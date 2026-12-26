@@ -22,18 +22,19 @@ These cost little or nothing in looks, so every game does them where they apply,
 
 ## When the frame rate drops
 
-In a 3D game, start with the models, in this order, and stop once the frame rate holds:
+Take these steps in order, and stop once the frame rate holds. Steps 2 to 4 are for 3D games.
 
-1. **Make low polygon versions of low priority models.** These are the ones the player rarely looks at closely and that appear in large numbers: usually grass, trees, bushes, rocks and small clutter.
-2. **Shrink the high polygon area.** Bring in the distance around the camera within which models use their full detail.
-3. **Make lower polygon versions of distant models**, with fewer polygons the farther away they are. The most distant trees and buildings become flat images of themselves.
+1. **Turn off blur.** Motion blur, depth of field, blurred glow and blurred backgrounds behind menus cost a lot and are missed the least.
+2. **Make low polygon versions of low priority models.** These are the ones the player rarely looks at closely and that appear in large numbers: usually grass, trees, bushes, rocks and small clutter.
+3. **Shrink the high polygon area.** Bring in the distance around the camera within which models use their full detail.
+4. **Make lower polygon versions of distant models**, with fewer polygons the farther away they are. The most distant trees and buildings become flat images of themselves.
 
 If that isn't enough, or measuring shows polygons aren't the main cost, continue with these, starting with the one that matches what is slow:
 
-4. **Lower the render resolution** slightly, and cap it on phones with very sharp screens. Text and UI stay at full resolution.
-5. **Cut shadows.** Only nearby objects cast real-time shadows, shadow maps get smaller, and things that never move use baked shadows. Objects still look like they rest on the ground.
-6. **Limit see-through effects.** Smoke, particles and layered leaves use fewer, smaller layers, especially on phones.
-7. **Reduce screen effects.** Turn off blur, reflections and ambient shading before touching the main characters.
+5. **Lower the render resolution** slightly, and cap it on phones with very sharp screens. Text and UI stay at full resolution.
+6. **Cut shadows.** Only nearby objects cast real-time shadows, shadow maps get smaller, and things that never move use baked shadows. Objects still look like they rest on the ground.
+7. **Limit see-through effects.** Smoke, particles and layered leaves use fewer, smaller layers, especially on phones.
+8. **Reduce the other screen effects.** Turn off reflections and ambient shading before touching the main characters.
 
 If the game code is the slow part, none of these help: fix the code, and update distant things less often.
 

@@ -10,6 +10,10 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+## v1.17.0 (2026-12-26)
+
+- Changed: Frame rate: turning off blur (motion blur, depth of field, blurred glow and menu backgrounds) is now the first step when the frame rate drops, before simplifying models. The Realistic 3D guide follows the same order.
+
 ## v1.16.0 (2026-12-26)
 
 - New rule: Frame rate (`game-frame-rate.md`), for every game: stay above 60 fps on the slowest supported device, measure first, build for speed, what to simplify when it drops (low priority models such as grass and trees, then a smaller high polygon area, then distant models, then resolution, shadows and effects), and step quality down and up automatically. Games that load each rule file by name add this one to their list.

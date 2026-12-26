@@ -28,7 +28,7 @@
     {
       "slug": "game-frame-rate",
       "title": "Frame rate",
-      "description": "Stay above 60 fps on the slowest supported device: measure first, build for speed, turn off blur, then simplify low priority and distant models when it drops, and adjust quality automatically.",
+      "description": "Stay above 60 fps on the slowest supported device: measure first, build for speed, turn off blur and other screen effects, then simplify low priority and distant models when it drops, and adjust quality automatically.",
       "path": "rules/game-frame-rate.md",
       "applies": [
         "2d",

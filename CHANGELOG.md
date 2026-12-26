@@ -12,7 +12,7 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## v1.17.0 (2026-12-26)
 
-- Changed: Frame rate: turning off blur (motion blur, depth of field, blurred glow and menu backgrounds) is now the first step when the frame rate drops, before simplifying models. The Realistic 3D guide follows the same order.
+- Changed: Frame rate: turning off screen effects is now the first step when the frame rate drops, before simplifying models, in this order: blur, film grain and lens effects, screen-space reflections, volumetric fog and light shafts, ambient occlusion, then bloom. The Realistic 3D guide follows the same order.
 
 ## v1.16.0 (2026-12-26)
 

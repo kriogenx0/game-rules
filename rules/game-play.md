@@ -5,7 +5,7 @@ Applies to every game.
 - Input feels immediate. The game responds to an input on the next frame it can, and input-to-screen latency stays under 100ms. Never drop or queue inputs so the player acts late.
 - Every action gives feedback the player can see or hear: a hit, a pickup, damage, a blocked move, a failed action.
 - Controls can be remapped, and the game supports keyboard and mouse, game controllers and touch where its platforms have them. On-screen prompts match the device the player is using.
-- The game stays above 60 fps with no stutters during play. [Frame rate](game-frame-rate.md) says how, and what to simplify first when it drops. Loading, streaming and shader compilation happen out of the player's way.
+- The game stays above 60 fps with no stutters during play. [Frame rate](game-frame-rate.md) says how, and what to cut first when it drops. Loading, streaming and shader compilation happen out of the player's way.
 - Simulation runs on a fixed timestep, so speed, physics and difficulty don't change with frame rate.
 - **Every unit takes time to turn, even a fast one.** People, monsters, creatures, animals and anything else that moves by itself turn through the angles in between and never snap to a new direction.
   - Give each kind of unit its own turn speed, in degrees per second, so a bigger turn takes longer. Small and quick units turn fast; big and heavy ones turn slowly.

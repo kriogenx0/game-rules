@@ -77,6 +77,16 @@
       ]
     },
     {
+      "slug": "game-realism-techniques",
+      "title": "Realism techniques",
+      "description": "For games with a realistic art style: noise (white paper becomes snow), normal maps (tire tracks pressed in), roughness maps (ice shines, rubber doesn't), subsurface scattering, ambient occlusion, HDRI sky, soft shadows, planar reflections, volumetric light, particles, motion blur and color grade, and which of them go first when the frame rate drops.",
+      "path": "rules/game-realism-techniques.md",
+      "applies": [
+        "2d-realistic",
+        "3d"
+      ]
+    },
+    {
       "slug": "game-realistic-behavior",
       "title": "Realistic behavior",
       "description": "Physics, animation, camera, audio, characters and the world move, sound and behave the way the visuals look.",

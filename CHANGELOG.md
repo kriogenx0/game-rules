@@ -10,6 +10,9 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+- New rule: Realism techniques (`game-realism-techniques.md`), for games with a realistic art style: noise (white paper becomes snow), normal maps (tire tracks pressed in), roughness maps (ice shines, rubber doesn't), subsurface scattering (skin, snow and leaves glow softly), ambient occlusion (shade under trees), HDRI sky, soft shadows, planar reflections, volumetric light, particles, motion blur and color grade. Games that load each rule file by name add this one to their list.
+- Changed: Realistic 3D in detail: snow and ice are in the material reference.
+
 ## v1.17.0 (2026-12-26)
 
 - Changed: Frame rate: rewritten as one ordered list of what to cut when the frame rate drops: screen effects (blur first), then fewer renders of smoke, fire, water and reflections, low priority models, a smaller high polygon area, distant models, shadows and lights, and last the render resolution.

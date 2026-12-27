@@ -66,7 +66,7 @@ other exception in the game's docs with the reason.
 |---|---|---|
 | Base color (albedo) | Always | sRGB. No baked shadows or highlights. |
 | Normal | Always | Linear (non-color). OpenGL (Y+) for three.js and Godot, DirectX (Y-) for Unreal; flip the green channel to match. |
-| Roughness | Always | Linear. Never one value across a whole object. |
+| Roughness | Always | Linear. Never one value across a whole object. Ice shines, rubber doesn't (see the Realism techniques rule, `game-realism-techniques.md`). |
 | Ambient occlusion | Almost always | Linear. Use the model's own baked AO, or the texture's AO for tiled surfaces. |
 | Metalness | Metal parts | Linear. Metals are 1, everything else 0; only rust, dirt and paint edges fall between. |
 | Height / displacement | Close-up rough surfaces | Brick, cobblestones, rock, bark: parallax or real displacement where the engine allows. |
@@ -122,8 +122,10 @@ listed, find a photo of the real thing and list its features the same way in the
 | **Roof tiles and shingles** | Overlapping rows with real depth, moss and dirt in the lower rows, ridge caps | Tiles about 0.3 × 0.4 m; shingles 0.3 × 1 m |
 | **Metal roofing** | Corrugation or standing seams in the geometry or normal map, rust at fasteners and edges | Corrugation pitch 76 mm |
 | **Grass and soil** | Blades or clumps in 3D near the camera, mixed greens and browns, bare patches, worn paths | |
+| **Snow** | Soft drifts, wind ripples, fine grain, off-white with bluer hollows, tracks and footprints pressed in (see the Realism techniques rule, `game-realism-techniques.md`) | Ripples 5 to 20 cm apart, under 1 cm high |
 | **Sand, gravel, rock** | Grain at real size, larger stones scattered as meshes, wet darker band at water | |
 | **Fabric and canvas** | Weave in the normal map, folds in the geometry, fraying and stains | |
+| **Ice** | Clear reflections of the sky and surroundings, broken by duller scratches, frost and patches of snow; cracks and bubbles below the surface | |
 | **Rubber** (tires, seals) | Tread in the geometry, dull with dust, lettering on sidewalls | |
 | **Plastic** | Fine texture or gloss as appropriate, scratches, sun fading on outdoor plastic | |
 
@@ -203,6 +205,9 @@ Movement speeds are real (walk 1.4 m/s, run 5 to 7 m/s, tanks 40 to 70 km/h) unl
 
 ## 8. Lighting, shadows and sky
 
+For a realistic art style, the Realism techniques rule (`game-realism-techniques.md`) covers ambient occlusion, HDRI
+skies, soft shadows, reflections and volumetric light; this section adds the details.
+
 - **Physically based lighting.** Use the engine's physical light units (three.js r155 and later does this by default;
   don't use legacy lighting).
 - **The sun or real sources light the scene.** Outdoors: one directional sun plus image-based lighting from an HDR
@@ -217,7 +222,8 @@ Movement speeds are real (walk 1.4 m/s, run 5 to 7 m/s, tanks 40 to 70 km/h) unl
   play area at high enough resolution that a person's shadow is recognizable (2048 px at least, cascaded or fitted to
   the camera for large maps), with soft edges (PCF soft or VSM) and no acne or peter-panning gaps.
 - **Contact shadows and ambient occlusion.** Corners, crevices and where objects meet the ground are darker: baked AO in
-  the materials plus screen-space AO (SSAO, GTAO or N8AO).
+  the materials plus screen-space AO (SSAO, GTAO or N8AO). The shade under trees is baked or a soft dark patch on the
+  ground, so it stays when screen-space AO is off.
 - **Night and interiors.** Lit windows are emissive with some variation (not every window lit), street lights are
   actual lights with falloff, muzzle flashes and explosions light their surroundings for a moment.
 

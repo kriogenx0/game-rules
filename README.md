@@ -15,6 +15,7 @@ Start with [games.md](rules/games.md), which says which rules apply to 2D and 3D
 | [Safe spawning](rules/game-spawning.md): nothing can hurt the player where they spawn | Every game |
 | [3D collision](rules/game-collision.md): no clipping, invisible barriers or passing through objects | 3D games |
 | [Realistic 3D](rules/game-realistic-3d.md): lighting, geometry, materials, textures, environment | 3D games |
+| [Realism techniques](rules/game-realism-techniques.md): noise, normal and roughness maps, subsurface scattering, ambient occlusion, HDRI sky, soft shadows, reflections, volumetric light, particles, motion blur, color grade | 3D and 2D games with a realistic look |
 | [Realistic behavior](rules/game-realistic-behavior.md): physics, animation, camera, audio, characters, world | 3D games and realistic 2D games |
 
 ## The guides
@@ -75,6 +76,7 @@ Read the guides in docs/game-rules/guides/ when the work touches their topic.
 @docs/game-rules/game-spawning.md
 @docs/game-rules/game-collision.md
 @docs/game-rules/game-realistic-3d.md
+@docs/game-rules/game-realism-techniques.md
 @docs/game-rules/game-realistic-behavior.md
 ```
 

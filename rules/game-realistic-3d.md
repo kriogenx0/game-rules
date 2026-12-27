@@ -26,6 +26,7 @@ The guide `realistic-3d.md` (Realistic 3D in detail) is required for every 3D ga
 - Replace flat colors and uniform materials with detailed, physically based textures, with nuanced variation in color, roughness, reflectivity and surface depth.
 - Use high-resolution, multiscale textures with fine grain, microgeometry, normal mapping and displacement mapping where appropriate. Materials respond differently to light according to their physical properties.
 - Add material-specific characteristics such as wood grain, fabric fibers, skin pores, paint irregularities, metal imperfections and subtle surface abrasions.
+- When the art style is realistic, [Realism techniques](game-realism-techniques.md) says how to build and light this.
 - Avoid visibly repetitive texture patterns, stretched textures and unnaturally smooth surfaces.
 
 ## Texture scale, repetition and surface variation

@@ -10,7 +10,8 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
-- New rule: Realism techniques (`game-realism-techniques.md`), for games with a realistic art style: noise (white paper becomes snow), normal maps (tire tracks pressed in), roughness maps (ice shines, rubber doesn't), subsurface scattering (skin, snow and leaves glow softly), ambient occlusion (shade under trees), HDRI sky, soft shadows, planar reflections, volumetric light, particles, motion blur and color grade. Games that load each rule file by name add this one to their list.
+- New rule: Realism techniques (`game-realism-techniques.md`), for games with a realistic art style: noise (white paper becomes snow), normal maps (tire tracks pressed in), roughness maps (ice shines, rubber doesn't), subsurface scattering (skin, snow and leaves glow softly), ambient occlusion (shade under trees), HDRI sky, soft shadows, planar reflections, volumetric lighting, particles, motion blur, color grade, high poly geometry, procedural generation, PBR materials, global illumination, FFT ocean, ray-traced water, fluid simulation and ray-marched clouds. Games that load each rule file by name add this one to their list.
+- Changed: Frame rate: ray-traced effects are swapped for simpler ones before anything is drawn less often, live bounced light falls back to baked light, and clouds are drawn less often along with smoke, fire and water.
 - Changed: Realistic 3D in detail: snow and ice are in the material reference.
 
 ## v1.17.0 (2026-12-26)

@@ -333,8 +333,9 @@ its name, and let the player change it:
 Performance limits are real, but the fix is never to drop textures or switch to flat colors.
 
 - **When the frame rate drops, follow the Frame rate rule** (`game-frame-rate.md`): turn off screen effects, blur
-  first, then render smoke, fire, water and reflections less, then low polygon versions of low priority models (grass,
-  trees), then a smaller high polygon area, then lower polygon versions of distant models, then the quality tiers below.
+  first, then ray tracing, then render smoke, fire, water, clouds and reflections less, then low polygon versions of
+  low priority models (grass, trees), then a smaller high polygon area, then lower polygon versions of distant models,
+  then the quality tiers below.
 - **Compressed textures:** KTX2 / Basis Universal for the web (three.js `KTX2Loader`), BC or ASTC natively. They are
   four to eight times smaller in GPU memory than PNG or JPEG.
 - **Meshes:** compressed glTF (meshopt or Draco), instancing for repeated objects, merged static geometry.

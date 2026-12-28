@@ -37,11 +37,11 @@ Work down this list and stop once the frame rate holds. What players miss least 
    4. Volumetric fog and light shafts. Plain distance fog stays.
    5. Real-time ambient occlusion. Baked shading stays.
    6. Bloom: lower its resolution before turning it off.
-2. **Render smoke, fire, water and reflections less**, before removing any. Update them every second to fourth frame, not all on the same one, with fewer particles and see-through layers and at a lower resolution. They still look smooth and stay in place as the camera turns.
+2. **Render smoke, fire, water, clouds and reflections less**, before removing any. First swap ray-traced water, reflections and shadows for the simpler kind. Then update them every second to fourth frame, not all on the same one, with fewer particles and see-through layers and at a lower resolution. They still look smooth and stay in place as the camera turns.
 3. **Use low polygon versions of low priority models:** grass, trees, bushes, rocks and small clutter.
 4. **Shrink the high polygon area:** bring in the distance around the camera within which models have full detail.
 5. **Use lower polygon versions of distant models**, simpler the farther away they are. The farthest trees and buildings become flat images.
-6. **Cut shadows and lights:** fewer real-time lights, smaller shadow maps, and shadows only from nearby objects. The sun's shadow stays, and objects still look like they rest on the ground.
+6. **Cut shadows and lights:** baked bounced light instead of live, fewer real-time lights, smaller shadow maps, and shadows only from nearby objects. The sun's shadow stays, and objects still look like they rest on the ground.
 7. **Lower the render resolution** a little at a time. Text and UI stay sharp. On phones with very sharp screens, cap it from the start.
 
 ## 4. Never cut

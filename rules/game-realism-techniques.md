@@ -1,27 +1,68 @@
 # Realism techniques
 
-Applies to games whose recorded art style is realistic, 3D or 2D. Other styles use only what fits their look. The HDRI sky, planar reflections and volumetric light are for 3D games.
+Applies to games whose recorded art style is realistic, 3D or 2D. Other styles use only what fits their look. In a 2D game, skip what needs a 3D scene.
 
 **A plain surface never ships, and nothing looks pasted onto the scene.** A flat white plane looks like a sheet of paper. Add noise and it becomes snow.
 
 | Technique | What it does |
 |---|---|
-| 1. Noise | Turns a flat color into a material: white paper becomes snow |
-| 2. Normal maps | Give flat surfaces depth: tire tracks look pressed in |
-| 3. Roughness maps | Decide what shines: ice does, rubber doesn't |
-| 4. Subsurface scattering | Lets light into skin, snow, leaves and wax, so they glow softly instead of looking like plastic |
-| 5. Ambient occlusion | Darkens what the open sky can't reach: shade under trees |
-| 6. HDRI sky | Lights the scene and gives shiny things something to reflect |
-| 7. Soft shadows | Blur with distance, the way real ones do |
-| 8. Planar reflections | Show the scene in still water, ice and mirrors |
-| 9. Volumetric light | Makes light visible in mist, dust and smoke |
-| 10. Particles | Fill the air and answer what happens: dust, snow, sparks |
-| 11. Motion blur | Smooths fast movement |
-| 12. Color grade | Ties the whole picture together |
+| 1. High poly geometry | Gives real shapes and smooth outlines |
+| 2. Procedural generation | Fills a world with natural variety |
+| 3. PBR materials | React to light the way real ones do |
+| 4. Noise | Turns a flat color into a material: white paper becomes snow |
+| 5. Normal maps | Give flat surfaces depth: tire tracks look pressed in |
+| 6. Roughness maps | Decide what shines: ice does, rubber doesn't |
+| 7. Subsurface scattering | Lets light into skin, snow, leaves and wax, so they glow softly instead of looking like plastic |
+| 8. HDRI sky | Lights the scene and gives shiny things something to reflect |
+| 9. Global illumination | Bounces light, so one window lights a room |
+| 10. Ambient occlusion | Darkens what the open sky can't reach: shade under trees |
+| 11. Soft shadows | Blur with distance, the way real ones do |
+| 12. Planar reflections | Show the scene in still water, ice and mirrors |
+| 13. Volumetric lighting | Makes light visible in mist, dust and smoke |
+| 14. FFT ocean | Makes a sea of real waves |
+| 15. Ray-traced water | Reflects and bends light exactly, on fast hardware |
+| 16. Fluid simulation | Lets water, smoke and fire flow and react |
+| 17. Ray-marched clouds | Gives clouds real depth and light |
+| 18. Particles | Fill the air and answer what happens: dust, snow, sparks |
+| 19. Motion blur | Smooths fast movement |
+| 20. Color grade | Ties the whole picture together |
 
 Get them right in this order. Later ones can't hide what earlier ones lack.
 
-## 1. Noise turns a color into a material
+**Not every game needs all of them.** Shapes, materials, noise and light (1 and 3 to 11) are for every realistic game. Use the rest where the game has something for them to do: no ocean without a sea, no simulated fluid nobody touches. The most expensive are live global illumination, the FFT ocean, ray-traced water, fluid simulation and ray-marched clouds. Add those one at a time, measure each, and have a cheaper version ready.
+
+## 1. High poly geometry gives real shapes
+
+- **Spend polygons where the player looks:** outlines, curves and anything close, such as faces, hands, weapons, vehicles and rocks. A flat wall needs few.
+- **No visible corners on round things,** and no perfectly sharp edges. Edges are slightly rounded so they catch the light.
+- **Model what changes the outline,** use normal maps for the rest. Make a very detailed model first and bake its fine detail into the one the game uses.
+- **Simpler with distance.** Every detailed model has simpler versions, or an engine system that does it by itself. The player never sees the switch.
+- **Small triangles are waste.** Detail smaller than a pixel costs time and flickers.
+- Collision uses simple shapes that still match what is visible.
+
+## 2. Procedural generation makes variety
+
+Rules place and shape things, such as terrain, forests, rocks, buildings and clutter, instead of a person placing each one.
+
+- **Follow the causes.** Water cuts valleys, trees thin out up a slope and stop at rock, moss grows on the damp side, paths go where people walk. Random scatter looks fake.
+- **Vary each copy:** size, turn, shape, color and age. Things grow in groups, with gaps between them.
+- **People finish it.** Landmarks, goals and the main route are placed on purpose, and generation fills in around them.
+- **The same seed gives the same world,** on every device and for every player in it. Save the seed and what the player changed.
+- **Check every result by code:** the goal can be reached, nothing floats, overlaps or blocks the way, and no one spawns inside anything. If a result fails, make another.
+- **Generate ahead of time** or while loading, or in the background far from the player. Play never stutters and nothing pops in.
+
+## 3. PBR materials react to light like real ones
+
+Physically based rendering (PBR) describes what a surface is, and the engine works out how it looks in any light.
+
+- **Every surface uses it,** with the same set of maps: base color, normal, roughness, metalness and ambient occlusion. One surface without it stands out.
+- **Metal or not.** Metalness is 1 for bare metal and 0 for everything else. Rust, paint and dirt aren't metal.
+- **Base color is only color.** No shadows or highlights painted in, never pure black or pure white.
+- **Use real values.** Take them from measured charts or scans, not by eye under one light.
+- **One material works everywhere.** It looks right at noon, at night and indoors. If it needs a change for one place, fix the light instead.
+- Some materials need an extra layer: car paint and wet surfaces a clear coat, velvet a soft edge, brushed metal a stretched highlight.
+
+## 4. Noise turns a color into a material
 
 - **Start from the real material.** Look at a photo, list what varies and at what size, then choose noise to match. The same noise on everything looks fake.
 - **Layer at least three sizes:** large shapes, medium marks and fine grain. One size alone looks like clouds or static.
@@ -42,7 +83,7 @@ Get them right in this order. Later ones can't hide what earlier ones lack.
 
 The same steps make other materials: sand from flat yellow, asphalt from flat gray, plaster from a flat wall.
 
-## 2. Normal maps give it depth
+## 5. Normal maps give it depth
 
 - Use them for detail too small to model: treads, seams, scratches, cracks, pores, weave, shallow prints.
 - **Marks go the right way.** Tire tracks, footprints and engraving look pressed in; rivets and welds look raised. If they look reversed, flip the map's green channel, which engines read in opposite ways. Check with light from one side.
@@ -62,7 +103,7 @@ The same steps make other materials: sand from flat yellow, asphalt from flat gr
 
 Footprints, sled marks and drag marks work the same way.
 
-## 3. Roughness maps decide what shines
+## 6. Roughness maps decide what shines
 
 Roughness runs from 0 (mirror smooth) to 1 (fully dull). It tells the player what something is made of as much as its color does.
 
@@ -85,7 +126,7 @@ Starting points, to adjust next to a photo under the game's own light:
 | Rubber | 0.7 to 0.95 | Dark and dull, a wide faint highlight at most, a little smoother where it is worn |
 | Fresh snow, dry soil | 0.8 to 1 | No shine; the snow's sparkle is separate points |
 
-## 4. Subsurface scattering lets light in
+## 7. Subsurface scattering lets light in
 
 Light goes a little way into some materials, spreads, and comes out again nearby.
 
@@ -96,18 +137,7 @@ Light goes a little way into some materials, spreads, and comes out again nearby
 - **It needs light.** Nothing glows in the dark or in full shadow.
 - **Pay for it where it shows.** Faces and hands close to the camera get the full version. Leaves, snow and distant characters get a cheap one: a softer light falloff and a glow from behind. When the frame rate drops, use the cheap one everywhere before turning it off.
 
-## 5. Ambient occlusion shades what is covered
-
-Light comes from the whole sky, not only the sun. Where something blocks the sky, it is darker, even on a cloudy day.
-
-- **Shade under trees.** The ground is darkest around the trunk and under the thickest leaves, and fades out softly past the edge of the branches. Leaves deep inside the tree are darker than the outer ones.
-- **Shade where things meet.** Under bushes, rocks, cars and eaves, in corners, and where a wall meets the ground. Without it, things look like they float.
-- **It isn't the shadow.** The sun's shadow points away from the sun and has a shape. This shade stays under the object and has no clear edge. A tree in sunlight has both.
-- **It darkens sky and bounced light only,** not direct sunlight or things that glow. Don't paint it into the color texture.
-- **Keep it soft.** No black outlines or dark halos around objects.
-- **Build it in.** Bake it for things that don't move, and into each tree's own model. Put a soft dark patch on the ground under trees and moving objects. These cost almost nothing, so they stay when real-time ambient occlusion is turned off for the frame rate, and the shade under trees never disappears.
-
-## 6. An HDRI sky lights the scene
+## 8. An HDRI sky lights the scene
 
 An HDRI is a photo of a whole sky that keeps how bright each part really is.
 
@@ -120,7 +150,29 @@ An HDRI is a photo of a whole sky that keeps how bright each part really is.
 - **Change it with the world.** If time or weather changes, blend between skies, or use a computed sky, and move the sun with it.
 - **Indoors** the sky lights only through openings. Rooms use their own reflection probes, so a closed room never reflects open sky.
 
-## 7. Soft shadows
+## 9. Global illumination bounces light
+
+Light hits one surface and lights the next. A red wall tints the floor beside it, and one window lights a whole room.
+
+- **Rooms, caves, forests and narrow streets need it most.** Without it, they are black or evenly gray.
+- **Bake it when the lights and walls don't move.** It costs almost nothing in play. Light probes carry it to characters and moving things, so they match the room they are in.
+- **Do it live only when light really changes,** such as a moving sun, a lamp the player carries or walls that break, and the slowest device has room for it. Otherwise blend between a few baked versions.
+- **No leaks.** Light never comes through walls, under floors or around closed doors.
+- **No flicker, blotches or lag.** When a lamp goes out, its bounced light goes with it.
+- **Don't add it twice.** Remove the flat fill light that stood in for it.
+
+## 10. Ambient occlusion shades what is covered
+
+Light comes from the whole sky, not only the sun. Where something blocks the sky, it is darker, even on a cloudy day.
+
+- **Shade under trees.** The ground is darkest around the trunk and under the thickest leaves, and fades out softly past the edge of the branches. Leaves deep inside the tree are darker than the outer ones.
+- **Shade where things meet.** Under bushes, rocks, cars and eaves, in corners, and where a wall meets the ground. Without it, things look like they float.
+- **It isn't the shadow.** The sun's shadow points away from the sun and has a shape. This shade stays under the object and has no clear edge. A tree in sunlight has both.
+- **It darkens sky and bounced light only,** not direct sunlight or things that glow. Don't paint it into the color texture.
+- **Keep it soft.** No black outlines or dark halos around objects.
+- **Build it in.** Bake it for things that don't move, and into each tree's own model. Put a soft dark patch on the ground under trees and moving objects. These cost almost nothing, so they stay when real-time ambient occlusion is turned off for the frame rate, and the shade under trees never disappears.
+
+## 11. Soft shadows
 
 - **Sharp where they touch, softer farther away.** A trunk's shadow is crisp at its base, and the shadow of high branches is blurred. In clear sun the blurred edge grows about 1 cm for each metre between the object and the ground.
 - **The light sets the softness.** Clear sun gives fairly sharp shadows, a hazy sun or a large lamp softer ones, and an overcast sky almost none, only ambient occlusion.
@@ -129,7 +181,7 @@ An HDRI is a photo of a whole sky that keeps how bright each part really is.
 - **No flaws:** no jagged or crawling edges, stripes on lit surfaces, gaps between an object and its shadow, or visible line where shadow quality changes.
 - **When only one softness is affordable,** use a small, even blur and keep the dark patch where things touch the ground.
 
-## 8. Planar reflections
+## 12. Planar reflections
 
 A planar reflection draws the scene again, mirrored, so a flat surface shows exactly what is above it.
 
@@ -142,7 +194,7 @@ A planar reflection draws the scene again, mirrored, so a flat surface shows exa
 - **Draw less in it:** a lower resolution, simpler models, and no small clutter, screen effects or other reflections. Draw nothing when the surface is out of view.
 - **When the frame rate drops,** update it every second to fourth frame at a lower resolution before removing it, as the Frame rate rule says. Then fall back to a probe or the sky, never to a surface with no reflection. A mirror that matters to play always works.
 
-## 9. Volumetric light
+## 13. Volumetric lighting
 
 Beams through trees, windows and doors, and the glow around a street light in fog.
 
@@ -153,7 +205,59 @@ Beams through trees, windows and doors, and the glow around a street light in fo
 - **Uneven and moving.** Noise varies the mist, which drifts slowly. No stripes, blocks or flicker.
 - It is an early cut when the frame rate drops. Plain distance fog stays.
 
-## 10. Particles
+## 14. An FFT ocean makes real waves
+
+A fast Fourier transform (FFT) adds up thousands of waves of every size, as in a real sea. Use it for open sea and large lakes. Ponds, puddles and rivers use normal maps or a fluid simulation.
+
+- **The wind decides.** Wind speed and direction set the height, length and direction of the waves, and match the clouds, trees and flags.
+- **Hide the repeat.** Layer two to four wave patches of different sizes that don't divide evenly into each other, so no pattern shows from high up.
+- **Sharp crests, wide troughs.** Push the waves sideways as well as up, but never so far that they fold through themselves.
+- **Foam where waves break:** it appears on folding crests, stretches and fades slowly. Add more at shores, rocks and hulls.
+- **Calmer near land.** Waves get lower and turn toward the beach in shallow water.
+- **Boats float on the same waves the player sees.** Wave height is the same at every quality level and, in multiplayer, for everyone.
+- **Detail near the camera only.** Far water keeps the shine and color and drops the shape, with no shimmer at the horizon.
+
+## 15. Ray-traced water
+
+Ray tracing follows light as it bounces off the water and bends into it, including things off the screen.
+
+- **An extra for fast hardware, never required.** The water looks right without it, using the fallback below.
+- **Use it where water is a main part of the view:** a clear pool, a harbor, a flooded street at night.
+- **Reflections and what is below.** At low angles the water mirrors the scene. Looking down, the player sees the bottom, bent and shifted.
+- **Water colors with depth.** It takes away red first, so deep water turns blue or green, and mud or algae cloud it.
+- **Light patterns on the bottom** (caustics) move with the waves, only in shallow, sunlit water.
+- **No noise or trails** while the water or the camera moves.
+- **Fall back in order:** a planar reflection for flat water, then screen reflections, then a probe or the sky. Use one method per surface, never two at once.
+
+## 16. Fluid simulation
+
+Water, smoke, fire and mud that flow and react, instead of playing the same animation.
+
+- **Simulate only what the player touches or watches closely.** For the rest, record a simulation ahead of time and play it back.
+- **Use the cheapest kind that works:**
+  - Ripples, wakes and flooding: a flat grid of water heights.
+  - Splashes and pouring: particles, or particles on top of the grid.
+  - Smoke and fire up close: a small 3D grid around the source.
+- **It reacts.** Water parts around legs and hulls and pushes light things along. Smoke swirls behind a moving car and blows with the wind.
+- **It weighs what it should.** Water falls fast and splashes, mud and lava ooze. Big water moves slower than small water.
+- **It keeps its amount.** Water doesn't vanish or grow, and doesn't leak through walls or the floor.
+- **Keep it in a small area** near the player, with a fixed limit, and blend its edges into the simple water or smoke around it.
+- **It never explodes.** It stays steady at low frame rates and with fast objects.
+- If the flow affects play, everyone gets the same result at every quality level.
+
+## 17. Ray-marched clouds
+
+The engine steps through the sky and adds up how thick the cloud is, so clouds have real depth.
+
+- **Use them when the sky changes or the player gets close:** flying, high mountains, moving weather or time of day. Otherwise the HDRI sky already has clouds.
+- **Real shapes.** Flat bases, puffy tops and wispy edges, from large noise with finer noise eating into it. Clouds of the same kind sit at the same height.
+- **Lit by the sun.** Bright edges when the sun is behind them, darker bases, red and orange at sunset.
+- **They change the ground.** Their shadows move over the land, and an overcast sky dims the sun and softens shadows.
+- **They drift and slowly change shape** with the same wind as the trees and waves.
+- **Make them cheap.** Draw them at a half or a quarter of the resolution, spread the work over several frames, and take long steps through empty air. They still show no noise, stripes, or trails when the camera turns.
+- On devices that can't hold the frame rate, use an HDRI sky or flat cloud layers with the same weather.
+
+## 18. Particles
 
 - **Everything has a cause.** Wheels throw up snow or dust, bullets chip stone, feet splash, fires send up embers, cold air shows breath. A few drift on their own, such as dust, pollen and falling snow.
 - **Match the material:** splinters from wood, sparks from metal, powder from snow, clumps from mud.
@@ -163,7 +267,7 @@ Beams through trees, windows and doors, and the glow around a street light in fo
 - **Soft edges.** No hard line where smoke meets the ground or a wall, and no visible flat squares.
 - **Limit them.** Set a maximum, reuse them, and avoid many large see-through layers over each other, which cost the most. Fewer good ones beat many.
 
-## 11. Motion blur
+## 19. Motion blur
 
 - **Like a camera's,** and short: about half a frame of movement, so 1/120 of a second at 60 fps.
 - **Per object.** A spinning wheel or a passing car blurs along its own path. What the player follows or aims at stays sharp.
@@ -172,7 +276,7 @@ Beams through trees, windows and doors, and the glow around a street light in fo
 - **The player can turn it off** in settings, since it makes some people sick.
 - **First to go.** When the frame rate drops, blur is turned off before anything else. It never hides a low frame rate.
 
-## 12. Color grade
+## 20. Color grade
 
 - **Last.** Get light, materials and exposure right first, then grade the whole picture. A grade can't fix bad lighting.
 - **Tone map first,** so bright skies and lamps keep detail instead of turning flat white.
@@ -181,9 +285,9 @@ Beams through trees, windows and doors, and the glow around a street light in fo
 - **Play comes first.** Enemies, hazards and team colors stay easy to tell apart, also for colorblind players. The UI isn't graded.
 - **It stays at every quality level.** A grade kept in one small lookup texture costs almost nothing.
 
-## 13. Keep it fast
+## 21. Keep it fast
 
-All of this still holds the frame rate in [Frame rate](game-frame-rate.md), which sets what is cut first: motion blur, then volumetric light and real-time ambient occlusion, then how often particles and reflections are drawn. Noise, normal and roughness maps, baked shade, the sky, the sun's shadow and the color grade stay.
+All of this still holds the frame rate in [Frame rate](game-frame-rate.md), which sets what is cut first: motion blur, then volumetric lighting and real-time ambient occlusion, then ray tracing, then how often particles, fluids, clouds, the ocean and reflections are updated. Noise, normal and roughness maps, baked light and shade, the sky, the sun's shadow and the color grade stay.
 
 - **Bake noise that never changes** into textures ahead of time or while loading. Compute it every frame only for what moves or changes, and measure it on the slowest device.
 - **Fade fine detail with distance.** Grain, sparkle and fine normals are gone before they get smaller than a pixel, where they would flicker. Large shapes stay.
@@ -191,9 +295,10 @@ All of this still holds the frame rate in [Frame rate](game-frame-rate.md), whic
 - **Smooth far-off shine.** Shiny surfaces with fine normals sparkle and flicker in the distance, so raise their roughness as the normals fade.
 - **Pack maps together:** roughness, metalness and ambient occlusion fit in one texture.
 - **Limit tracks.** Set a maximum number, reuse the oldest and join them into long strips instead of many separate stamps.
+- **Never several heavy effects at full quality at once.** Set a time budget for each, and lower the others when one fills the view.
 - Tracks that matter to play, such as ones the player follows, show at every quality level.
 
-## 14. Check
+## 22. Check
 
 - Turn off the color textures and look at the surface in plain gray with a low light from one side. Snow still reads as snow, and tracks still read as pressed in.
 - Move the light to the other side. The dents still look like dents.
@@ -202,6 +307,11 @@ All of this still holds the frame rate in [Frame rate](game-frame-rate.md), whic
 - Turn off the sun. Trees, rocks and walls still have soft shade where they meet the ground.
 - Put a chrome ball and a plain gray ball in the scene. The chrome one shows the same sky as the background, and the gray one is brightest on the sun's side.
 - Compare an object's shadow near its base and far from it, and its reflection where it touches the surface.
-- Turn off motion blur, volumetric light and the color grade. The scene still looks real without them.
+- Turn off motion blur, volumetric lighting and the color grade. The scene still looks real without them.
+- Look at the outlines of the nearest models against the sky. No corners show on round things.
+- Close a door on a lit room. The room beyond goes dark, with no light through the walls.
+- Look at the sea from high up and along the horizon: no repeats and no shimmer. A floating object sits on the waves.
+- Generate many worlds by code and check that each can be finished.
+- Run the heaviest scene on the slowest device with the cheaper versions on. It still looks real.
 - Look at it up close, at normal play distance and from far above: no plain areas, repeats or flicker.
 - Put it next to a photo of the real material.

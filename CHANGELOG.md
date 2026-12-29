@@ -10,6 +10,10 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+## v1.19.0 (2026-12-29)
+
+- Changed: Screen and touch: loading adds a hard limit. No button press may go 1 second without a loader, on any device or connection (`game-screen.md`).
+
 ## v1.18.0 (2026-12-29)
 
 - New rule: Realism techniques (`game-realism-techniques.md`), for games with a realistic art style: noise (white paper becomes snow), normal maps (tire tracks pressed in), roughness maps (ice shines, rubber doesn't), subsurface scattering (skin, snow and leaves glow softly), ambient occlusion (shade under trees), HDRI sky, soft shadows, planar reflections, volumetric lighting, particles, motion blur, color grade, high poly geometry, procedural generation, PBR materials, global illumination, FFT ocean, ray-traced water, fluid simulation and ray-marched clouds. Games that load each rule file by name add this one to their list.

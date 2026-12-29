@@ -10,6 +10,8 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+- Changed: Screen and touch: the strict loading rules cover anything the player does and expects a reaction to, not only button presses (`game-screen.md`).
+
 ## v1.19.0 (2026-12-29)
 
 - Changed: Screen and touch: loading adds a hard limit. No button press may go 1 second without a loader, on any device or connection (`game-screen.md`).

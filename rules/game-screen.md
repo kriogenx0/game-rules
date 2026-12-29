@@ -19,12 +19,12 @@ Applies to every game. The browser rules apply to games that run in a web browse
 
 These are required in every game, with no exceptions:
 
-- **A button press never freezes the game.** If the game stops or freezes after a press because something is loading, it must show a loader. A frozen screen with no loader is a bug, even if a fast device hides it.
-- **No press goes 1 second without a loader.** If nothing visible happens within a second of a press, that is a bug, whatever the device or connection.
-- Every button reacts the moment it is pressed. If the result takes longer than about 300 ms (loading, saving, joining a match, buying), a loader appears on or next to the button, or full screen when the whole game is waiting. It stays until the result is ready, and repeat presses are ignored meanwhile.
+- **Nothing the player does freezes the game.** If the game stops or freezes after an action because something is loading, it must show a loader. A frozen screen with no loader is a bug, even if a fast device hides it.
+- **No one waits 1 second for a reaction without a loader.** When the player does something and expects a reaction (pressing a button, picking a menu item, confirming a choice), and nothing visible happens within a second, that is a bug, whatever the device or connection.
+- Everything the player does gets a reaction right away. If the result takes longer than about 300 ms (loading, saving, joining a match, buying), a loader appears on or next to what they acted on, or full screen when the whole game is waiting. It stays until the result is ready, and the same action can't be started again meanwhile.
 - Load in the background, or in small steps between frames, so the loader keeps moving. If some work can't avoid blocking, draw the loader first and only then start the work.
 - Long loads show real progress where it is known. A wait that gets stuck times out with a short message and a way to retry or go back.
-- Before calling a button done, test it with a slow device, a slow connection and nothing cached, and fix any press that freezes without a loader.
+- Before calling a feature done, test every action with a slow device, a slow connection and nothing cached, and fix any that freezes or waits without a loader.
 
 ## Controls
 

@@ -48,6 +48,17 @@
       ]
     },
     {
+      "slug": "game-offline",
+      "title": "Offline play",
+      "description": "Single-player games can be downloaded and played with no connection wherever possible: when it isn't, what must work offline, downloads that show size and progress, safe updates, browser storage, and how to test it.",
+      "path": "rules/game-offline.md",
+      "applies": [
+        "2d",
+        "2d-realistic",
+        "3d"
+      ]
+    },
+    {
       "slug": "game-spawning",
       "title": "Safe spawning",
       "description": "Nothing that can hurt the player is in range when they spawn, respawn, load or teleport, and enemies never spawn in range or in plain view.",

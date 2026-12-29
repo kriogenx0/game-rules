@@ -10,6 +10,7 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+- New rule: Offline play (`game-offline.md`), for every game with a single-player mode: wherever possible, the player can download the game and play it with no connection. Covers when it isn't possible, what must work offline, downloads, updates, browser storage and the checks before shipping. Games that load each rule file by name add this one to their list.
 - Changed: Screen and touch: the strict loading rules cover anything the player does and expects a reaction to, not only button presses (`game-screen.md`).
 
 ## v1.19.0 (2026-12-29)

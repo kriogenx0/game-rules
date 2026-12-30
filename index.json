@@ -15,6 +15,17 @@
       ]
     },
     {
+      "slug": "game-backstory",
+      "title": "Backstory",
+      "description": "Every game has a recorded backstory that explains why its levels or maps are the way they are: what it must answer, a reason for every level's layout, obstacles and enemies, showing it through the place instead of text, and how to check it.",
+      "path": "rules/game-backstory.md",
+      "applies": [
+        "2d",
+        "2d-realistic",
+        "3d"
+      ]
+    },
+    {
       "slug": "game-play",
       "title": "Play and feel",
       "description": "Immediate input, feedback for every action, remappable controls, a fixed timestep, units that take time to turn, safe saves, a pause menu, settings and accessibility.",

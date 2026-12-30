@@ -10,6 +10,8 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+- New rule: Backstory (`game-backstory.md`), for every game: a recorded backstory explains why the levels or maps are the way they are, and is agreed with the person before new levels are laid out. Covers what it must answer, giving every level a reason, showing it through the place instead of text, existing games, and the checks before shipping. Games that load each rule file by name add this one to their list.
+
 ## v1.20.0 (2026-12-30)
 
 - New rule: Offline play (`game-offline.md`), for every game with a single-player mode: wherever possible, the player can download the game and play it with no connection. Covers when it isn't possible, what must work offline, downloads, updates, browser storage and the checks before shipping. Games that load each rule file by name add this one to their list.

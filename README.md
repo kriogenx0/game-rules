@@ -9,6 +9,7 @@ Start with [games.md](rules/games.md), which says which rules apply to 2D and 3D
 | Rule | Applies to |
 |---|---|
 | [Games](rules/games.md): which rules apply, agent-rules, art style | Every game |
+| [Backstory](rules/game-backstory.md): why the levels or maps are the way they are, written before they are laid out | Every game |
 | [Play and feel](rules/game-play.md): input, feedback, how units turn, saves, pause menu, accessibility | Every game |
 | [Frame rate](rules/game-frame-rate.md): above 60 fps, measuring, what to cut first and never, automatic quality | Every game |
 | [Screen and touch](rules/game-screen.md): full screen, safe areas, game UI, controls that don't overlap, no browser gestures | Every game |
@@ -71,6 +72,7 @@ Follow the game rules in docs/game-rules/, starting with docs/game-rules/games.m
 Read the guides in docs/game-rules/guides/ when the work touches their topic.
 
 @docs/game-rules/games.md
+@docs/game-rules/game-backstory.md
 @docs/game-rules/game-play.md
 @docs/game-rules/game-frame-rate.md
 @docs/game-rules/game-screen.md

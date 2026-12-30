@@ -6,6 +6,7 @@ Rules for AI coding agents (and people) building games and the tools made alongs
 
 | Rule | 2D game | 2D game with a realistic look | 3D game |
 |---|---|---|---|
+| [Backstory](game-backstory.md): why the levels or maps are the way they are, written before they are laid out | Yes | Yes | Yes |
 | [Play and feel](game-play.md): input, feedback, how units turn, saves, pause menu, accessibility | Yes | Yes | Yes |
 | [Frame rate](game-frame-rate.md): above 60 fps, measuring, what to cut first and never, automatic quality | Yes | Yes | Yes |
 | [Screen and touch](game-screen.md): full screen, safe areas, game UI, controls that don't overlap, no browser gestures | Yes | Yes | Yes |

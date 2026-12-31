@@ -4,6 +4,28 @@ Applies to games whose recorded art style is realistic, 3D or 2D. Other styles u
 
 **A plain surface never ships, and nothing looks pasted onto the scene.** A flat white plane looks like a sheet of paper. Add noise and it becomes snow.
 
+## No visible polygons, ever
+
+**In a realistic game, the player never sees a polygonal shape in the game world. There are no exceptions:** not in an explosion, not for a single frame, not in the distance and not at the lowest quality level.
+
+A polygonal shape is anything that shows the mesh it is made of: flat facets on something that should be curved or rough, corners along a round outline, or a plain triangle, cube, low poly ball or flat card standing in for a real thing. Things that really have flat sides, such as a wall, a crate or a cut gem, look like the real one, with worn or rounded edges and real material.
+
+| Where it slips in | What to do instead |
+|---|---|
+| Explosions, fire and smoke | Soft, lit volumes, simulated or recorded flames and smoke, or soft particles with detailed textures. Never balls, cubes, shards or shells of flat color |
+| Debris, rubble, chips and broken parts | Irregular pieces with rough broken faces, in the material they came from. Never triangles, cubes or plain wedges |
+| Sparks, blood, splashes, dust, snow, leaves | Soft or properly shaped particles with no visible card edges |
+| Shockwaves, beams, muzzle flashes, trails | Smooth curves and soft edges, with no segments or straight-sided rings |
+| Water, terrain, snow, cloth, hair | Enough detail that waves, hills, folds and strands curve smoothly |
+| Shadows and reflections | Drawn from a model smooth enough that their outline shows no corners |
+| Simpler versions for distance or frame rate | Used only where their corners can't be seen. If they can, use a more detailed version or switch farther away |
+| Placeholders, loading and spawning | Nothing blocky is shown while the real model loads. Load it first, or keep it out of view |
+
+- **Smooth shading isn't enough.** It hides facets on the surface, but the outline still shows corners. Add geometry until both are smooth from as close as the camera can get, including zoom, scopes and cutscenes.
+- **If an effect or object can't be made without visible polygons, leave it out** until it can.
+
+## The techniques
+
 | Technique | What it does |
 |---|---|
 | 1. High poly geometry | Gives real shapes and smooth outlines |
@@ -34,7 +56,7 @@ Get them right in this order. Later ones can't hide what earlier ones lack.
 ## 1. High poly geometry gives real shapes
 
 - **Spend polygons where the player looks:** outlines, curves and anything close, such as faces, hands, weapons, vehicles and rocks. A flat wall needs few.
-- **No visible corners on round things,** and no perfectly sharp edges. Edges are slightly rounded so they catch the light.
+- **No visible corners on round things,** at any distance or quality level, and no perfectly sharp edges. Edges are slightly rounded so they catch the light.
 - **Model what changes the outline,** use normal maps for the rest. Make a very detailed model first and bake its fine detail into the one the game uses.
 - **Simpler with distance.** Every detailed model has simpler versions, or an engine system that does it by itself. The player never sees the switch.
 - **Small triangles are waste.** Detail smaller than a pixel costs time and flickers.
@@ -264,7 +286,7 @@ The engine steps through the sky and adds up how thick the cloud is, so clouds h
 - **Lit like the scene.** Smoke and dust get the scene's light and shadow. Only hot things glow.
 - **They move like the real thing.** Sparks fall and bounce, smoke rises and spreads, snow drifts, and all of it follows the wind.
 - **No two alike.** Vary size, turn, speed and lifetime. They fade in and out and never pop.
-- **Soft edges.** No hard line where smoke meets the ground or a wall, and no visible flat squares.
+- **Soft edges.** No hard line where smoke meets the ground or a wall, and no visible flat squares, triangles or other polygons, also when an explosion fills the view.
 - **Limit them.** Set a maximum, reuse them, and avoid many large see-through layers over each other, which cost the most. Fewer good ones beat many.
 
 ## 19. Motion blur
@@ -309,6 +331,7 @@ All of this still holds the frame rate in [Frame rate](game-frame-rate.md), whic
 - Compare an object's shadow near its base and far from it, and its reflection where it touches the surface.
 - Turn off motion blur, volumetric lighting and the color grade. The scene still looks real without them.
 - Look at the outlines of the nearest models against the sky. No corners show on round things.
+- Record every explosion, impact and breaking object, and step through it frame by frame, up close and at the lowest quality level. No frame shows a polygonal shape.
 - Close a door on a lit room. The room beyond goes dark, with no light through the walls.
 - Look at the sea from high up and along the horizon: no repeats and no shimmer. A floating object sits on the waves.
 - Generate many worlds by code and check that each can be finished.

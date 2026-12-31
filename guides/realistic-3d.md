@@ -43,6 +43,7 @@ Each of these is a failure on its own. Search for them before calling any visual
 | A mesh with a plain color and no texture maps (the "gray box" or "red box") | A PBR material with at least base color, normal and roughness maps (see [3](#3-materials-and-textures)) |
 | A raw primitive (box, cylinder, sphere, plane) as a finished object | A modeled object with bevels, parts and real proportions; primitives only as blockout that is replaced |
 | Anything blocky: walls meeting walls at 90 degrees outside a building (cliffs, caves, canyons, tunnels, rock faces, riverbanks), stair-stepped terrain, box-shaped rocks, hedges or bushes | Irregular, organic shapes with varied angles; square wall-to-wall corners only on buildings and other built structures (see [7](#7-geometry-and-models)) |
+| In a realistic game, any visible polygonal shape: facets, corners on a round outline, or triangles, cubes and low poly balls in explosions, smoke, debris or any other effect | Smooth outlines, soft lit effects and irregular debris (see [11](#11-effects-and-destruction) and the Realism techniques rule, `game-realism-techniques.md`) |
 | Unlit or legacy shading for world objects (`MeshBasicMaterial`, `MeshLambertMaterial`, `MeshPhongMaterial`, unlit shaders) | Physically based materials (`MeshStandardMaterial` or `MeshPhysicalMaterial`, Unreal's default lit) |
 | Light mostly from an ambient or hemisphere light, so everything is evenly lit | A sun or real light sources plus image-based lighting from an environment map (see [8](#8-lighting-shadows-and-sky)) |
 | Objects with no shadows, or floating objects with no contact shadow | Shadows from the sun on every object that should cast them, plus ambient occlusion |
@@ -56,7 +57,7 @@ Each of these is a failure on its own. Search for them before calling any visual
 
 **Exceptions** (the only meshes that may be untextured): glass and clear plastic (they still reflect the environment),
 emissive light sources (bulbs, screens, muzzle flashes), particles, UI and HUD, and invisible collision meshes. List any
-other exception in the game's docs with the reason.
+other exception in the game's docs with the reason. In a realistic game, effects and light sources still never show a polygonal shape.
 
 ## 3. Materials and textures
 
@@ -192,7 +193,8 @@ Movement speeds are real (walk 1.4 m/s, run 5 to 7 m/s, tanks 40 to 70 km/h) unl
 - **Depth.** Windows are recessed 0.1 to 0.3 m with frames and glass; doors sit in frames; balconies stick out;
   roofs overhang.
 - **Silhouettes are smooth.** Round things (wheels, barrels, tree trunks, domes) have enough segments that no facets
-  show at the closest normal view distance: wheels at least 24 to 32 sides, barrels and pipes at least 16.
+  or corners show from as close as the camera can get. Start at 32 sides for wheels and 16 for barrels and pipes, and
+  add more until none show.
 - **Modeled from reference.** Every hero model (vehicles, weapons, landmark buildings, characters) is built or chosen
   against real reference photos of the real thing, and its proportions are checked side by side with them.
 - **Anatomy.** People are anatomically correct and proportionate (about 7.5 heads tall), with rigged, natural poses.
@@ -319,6 +321,8 @@ its name, and let the player change it:
 
 ## 11. Effects and destruction
 
+- **No visible polygons** in a realistic game, in any effect or on any frame. Explosions, fire and smoke are soft and
+  lit, never made of balls, cubes or triangles, and debris is irregular with rough broken faces.
 - **Smoke and dust** are lit by the scene (soft particles, lit sprites or volumes), drift with the wind and fade, never
   flat grey cards.
 - **Fire and explosions** are emissive, light their surroundings, throw debris and leave scorch decals and smoke.
@@ -421,6 +425,8 @@ For each screenshot, answer every question with yes, or fix it:
 - Could this pass for a photo, or a frame of a modern realistic game, at a glance?
 - Is every surface textured, with its material recognizable (concrete reads as concrete, brick as brick)?
 - Is nothing a plain colored box or an obvious primitive?
+- In a realistic game, is no polygonal shape visible anywhere, including in explosions, smoke and debris stepped through
+  frame by frame?
 - Is nothing blocky, with no 90-degree wall-to-wall corners outside buildings?
 - Do textures look the right size next to doors, people and vehicles, with no visible repeats?
 - Does light come from a clear source, with darker shaded sides, soft shadows and darker corners?

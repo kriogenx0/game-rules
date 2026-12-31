@@ -15,7 +15,7 @@ The guide `realistic-3d.md` (Realistic 3D in detail) is required for every 3D ga
 
 ## Geometry and shapes
 
-- Eliminate visibly polygonal, blocky, overly square or geometrically simplistic forms. Increase geometric resolution where necessary and add smooth curvature, refined silhouettes, rounded transitions and subtle edge beveling.
+- Eliminate visibly polygonal, blocky, overly square or geometrically simplistic forms. When the art style is realistic, no polygonal shape is ever visible, explosions and debris included (see [Realism techniques](game-realism-techniques.md)). Increase geometric resolution where necessary and add smooth curvature, refined silhouettes, rounded transitions and subtle edge beveling.
 - Avoid perfectly sharp 90-degree edges unless physically appropriate. Add realistic edge radii, minor geometric irregularities, organic asymmetry and subtle surface deformation.
 - Even manufactured objects show realistic construction details, seams, joints and material thickness.
 - Humans are anatomically correct and proportionate.

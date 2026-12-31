@@ -10,6 +10,7 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+- Changed: Realism techniques: in a realistic game, no polygonal shape is ever visible, with no exceptions: explosions, smoke, debris, shadows, distant models, placeholders and the lowest quality level included. Says what to use instead and how to check it. Realistic 3D, Frame rate, Games and the Realistic 3D in detail guide follow it.
 - New rule: Backstory (`game-backstory.md`), for every game: a recorded backstory explains why the levels or maps are the way they are, and is agreed with the person before new levels are laid out. Covers what it must answer, giving every level a reason, showing it through the place instead of text, existing games, and the checks before shipping. Games that load each rule file by name add this one to their list.
 
 ## v1.20.0 (2026-12-30)

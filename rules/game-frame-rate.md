@@ -48,7 +48,7 @@ Work down this list and stop once the frame rate holds. What players miss least 
 
 - **Anything that affects play.** Enemies, hazards, cover, hit feedback and collisions are the same at every quality level.
 - **What the player looks at most:** their own character, what they hold, characters nearby and anything they aim at or use.
-- **The look.** A simpler model keeps its outline, textures and colors, and the player doesn't notice the switch. Low polygon versions are for speed; they aren't an art style.
+- **The look.** A simpler model keeps its outline, textures and colors, and the player doesn't notice the switch. Low polygon versions are for speed; they aren't an art style. In a realistic game, no version ever shows visible polygons, at any quality level (see [Realism techniques](game-realism-techniques.md)); if one would, cut something else.
 
 ## 5. Adjust automatically
 

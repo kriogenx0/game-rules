@@ -4,6 +4,26 @@ Applies to games whose recorded art style is realistic, 3D or 2D. Other styles u
 
 **A plain surface never ships, and nothing looks pasted onto the scene.** A flat white plane looks like a sheet of paper. Add noise and it becomes snow.
 
+## The expected level
+
+**This is the level every realistic game is expected to reach, on every platform, in a browser too.** It is the standard for finished work, not an extra for later.
+
+Picture a walk through a jungle, in first person:
+
+- **Close up, things hold.** A leaf an arm's length away has veins, holes, a curved edge and a stem. The ground is soil, roots and single fallen leaves.
+- **Light makes the scene.** Sun breaks through the treetops in patches, leaves glow when lit from behind, beams show in the mist, and deep shade still holds bounced light.
+- **It is full, and no two parts look alike.** Many kinds of plants in several heights, grown where they would really grow, from the ground to the treetops.
+- **Depth goes all the way back.** Layer after layer fades into haze, and something real always stands behind the last one.
+- **Water belongs there.** It shows its bed in the shallows, darkens with depth, ripples, and mirrors what is above it.
+- **The world answers.** Plants press aside, leaves stir underfoot, and everything that grows moves a little in the wind.
+- **It stays steady.** Shadows, leaves and distant things don't shimmer, pop or change when the player turns their head.
+
+A street, a room or a racetrack reaches the same level with its own details: close-up surfaces, light, fullness, depth and response.
+
+- **Reach it in one small place first,** then build the rest of the game to match.
+- **If the person names a game or picture as their standard,** record it in the game's docs and compare with it side by side. New work that looks worse isn't finished.
+- **Frame rate still counts.** Get there by drawing only what can be seen and simplifying what is far away (see [Frame rate](game-frame-rate.md)), not by settling for a plainer look.
+
 ## No visible polygons, ever
 
 **In a realistic game, the player never sees a polygonal shape in the game world. There are no exceptions:** not in an explosion, not for a single frame, not in the distance and not at the lowest quality level.
@@ -338,3 +358,4 @@ All of this still holds the frame rate in [Frame rate](game-frame-rate.md), whic
 - Run the heaviest scene on the slowest device with the cheaper versions on. It still looks real.
 - Look at it up close, at normal play distance and from far above: no plain areas, repeats or flicker.
 - Put it next to a photo of the real material.
+- Hold it against [The expected level](#the-expected-level), point by point, and against any game or picture the person named as their standard.

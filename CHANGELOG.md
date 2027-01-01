@@ -10,6 +10,8 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+- Changed: Realism techniques: a new section, "The expected level", says how good every realistic game must look, in a browser too: detail that holds up close, light that makes the scene, full and varied places, depth, water, a world that answers and a steady picture. Games reach it in one small place first, and compare with any game or picture the person names as their standard.
+
 ## v1.23.0 (2027-01-01)
 
 - New rule: Background loading (`game-loading.md`), for every game: what the player will probably need next loads out of sight while they are busy, such as the map while they pick other options. Covers when to load, what to load first, keeping it unnoticed, wrong guesses, smaller loads, browser techniques and the checks before shipping. Screen and touch and Frame rate link to it. Games that load each rule file by name add this one to their list.

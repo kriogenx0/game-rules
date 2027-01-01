@@ -41,7 +41,7 @@ The game-rules repo also has longer guides, which a game can copy next to these 
 
 - **Every game must have an art style the person chose, recorded in the game's own docs.** If none is recorded, ask the person before any visual work. This holds for new games, for existing games, and for games that copied these rules earlier; check at the start of each piece of work.
 - Ask one question, with realism first as the suggested answer, since most games aim for it (if the game already has a clear look, suggest that instead):
-  - **Realistic** (suggested): looks like the real world.
+  - **Realistic** (suggested): looks like the real world, at the level set in [Realism techniques](game-realism-techniques.md) under "The expected level".
   - **Stylized**: painterly, toon-shaded or exaggerated shapes, still textured and lit.
   - **Pixel art, hand-drawn or another 2D style**: 2D games only.
   - Something else, in their own words.

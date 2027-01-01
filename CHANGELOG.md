@@ -10,6 +10,8 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+## v1.24.0 (2027-01-01)
+
 - Changed: Realism techniques: a new section, "The expected level", says how good every realistic game must look, in a browser too: detail that holds up close, light that makes the scene, full and varied places, depth, water, a world that answers and a steady picture. Games reach it in one small place first, and compare with any game or picture the person names as their standard.
 
 ## v1.23.0 (2027-01-01)

@@ -12,10 +12,13 @@ Applies to every 3D game, realistic or stylized.
 
 ## No invisible barriers
 
-- Anything that blocks movement looks like it would: a wall, fence, cliff, railing, deep water, dense foliage or a closed door.
-- A region the player can see but can't enter is bounded by something visible and believable, not an invisible wall in open space.
-- Collision covers what's visible and nothing more. A small rock, a low step or a gap that looks passable is passable; a doorway that looks open is open.
-- Level edges are hidden by the world itself (terrain, buildings, water), never by an unexplained stop.
+**No invisible borders, walls or barriers, with no exceptions.** [Play and feel](game-play.md) has the full rule; in 3D it also means:
+
+- Anything that blocks movement looks like it would: a wall, fence, cliff, tall rocks, railing, a closed door, or foliage too dense to push through.
+- A region the player can see but can't enter is bounded by something visible and believable, such as tall rocks or a cliff, never an invisible wall in open space.
+- Collision covers what's visible and nothing more. A small rock, a low step or a gap that looks passable is passable; a doorway that looks open is open. A simplified collision shape stays within what it stands for and never blocks the space around or above it.
+- Level edges are hidden by the world itself (terrain, buildings, water), never by an unexplained stop. Water is an edge only if something visible in it stops the player, such as a current that sweeps them back or cliffs on the far side.
+- Before shipping, walk, jump, climb, swim and drive along the whole edge of every level, and into every gap. Every place the player is stopped shows what stopped them.
 
 ## No traveling through objects
 

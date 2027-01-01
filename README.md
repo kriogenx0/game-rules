@@ -10,7 +10,7 @@ Start with [games.md](rules/games.md), which says which rules apply to 2D and 3D
 |---|---|
 | [Games](rules/games.md): which rules apply, agent-rules, art style | Every game |
 | [Backstory](rules/game-backstory.md): why the levels or maps are the way they are, written before they are laid out | Every game |
-| [Play and feel](rules/game-play.md): input, feedback, how units turn, saves, pause menu, accessibility | Every game |
+| [Play and feel](rules/game-play.md): input, feedback, how units turn, no invisible borders, saves, pause menu, accessibility | Every game |
 | [Frame rate](rules/game-frame-rate.md): above 60 fps, measuring, what to cut first and never, automatic quality | Every game |
 | [Screen and touch](rules/game-screen.md): full screen, safe areas, game UI, controls that don't overlap, no browser gestures | Every game |
 | [Offline play](rules/game-offline.md): single-player games can be downloaded and played with no connection, wherever possible | Every game with a single-player mode |

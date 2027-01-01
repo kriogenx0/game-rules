@@ -28,7 +28,7 @@
     {
       "slug": "game-play",
       "title": "Play and feel",
-      "description": "Immediate input, feedback for every action, remappable controls, a fixed timestep, units that take time to turn, safe saves, a pause menu, settings and accessibility.",
+      "description": "Immediate input, feedback for every action, remappable controls, a fixed timestep, units that take time to turn, no invisible borders, safe saves, a pause menu, settings and accessibility.",
       "path": "rules/game-play.md",
       "applies": [
         "2d",

@@ -13,6 +13,11 @@ Applies to every game.
   - This holds in every state: chasing, aiming, attacking, fleeing, being hit and following a path. A unit doesn't attack toward a side it hasn't turned to yet.
   - The player's character turns quickly but still turns. The turn starts on the press, so input feels immediate, and in first person the view follows the player's aim directly while the body catches up.
   - Only spawning, teleporting and cuts in a cutscene may set a direction at once.
+- **There are no invisible borders. None, in any game, with no exceptions.** Nothing stops, slows, pushes back, turns around, teleports, hurts or kills the player at a line they can't see.
+  - Whatever limits where the player can go is a visible thing in the world that would really stop them: a cliff, tall rocks, a wall, a fence too high to climb, a locked door. If it looks like they could get past it, they can.
+  - This holds everywhere: the edge of the map, unfinished areas, mission areas, boss fights, areas that open later, vehicles and flying. A message, a fade to black or a countdown to turn back doesn't make an invisible border allowed.
+  - A level that ends in open ground isn't finished. Build the barrier, or let the player keep going.
+  - In a 2D game, the edge of the screen is not a border by itself. Draw what stops the player there, or let them go on or wrap around.
 - Progress is never lost: the game saves automatically at sensible points, saves are written so a crash or power loss mid-save can't corrupt them, and quitting keeps the player's place.
 - Every game has a pause menu, opened with Escape on a keyboard, the Start or Menu button on a controller, and an on-screen pause button on touch screens.
   - In a single-player game, pausing stops the game: everything that moves or can hurt the player stops until they resume.

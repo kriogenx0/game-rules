@@ -56,7 +56,7 @@ Each of these is a failure on its own. Search for them before calling any visual
 | A quality setting that swaps textures for flat colors | Lower-resolution textures, never no textures (see [12](#12-performance-without-losing-realism)) |
 
 **Exceptions** (the only meshes that may be untextured): glass and clear plastic (they still reflect the environment),
-emissive light sources (bulbs, screens, muzzle flashes), particles, UI and HUD, and invisible collision meshes. List any
+emissive light sources (bulbs, screens, muzzle flashes), particles, UI and HUD, and the unseen collision meshes of visible objects (never an invisible wall). List any
 other exception in the game's docs with the reason. In a realistic game, effects and light sources still never show a polygonal shape.
 
 ## 3. Materials and textures

@@ -22,6 +22,7 @@ These are required in every game, with no exceptions:
 - **Nothing the player does freezes the game.** If the game stops or freezes after an action because something is loading, it must show a loader. A frozen screen with no loader is a bug, even if a fast device hides it.
 - **No one waits 1 second for a reaction without a loader.** When the player does something and expects a reaction (pressing a button, picking a menu item, confirming a choice), and nothing visible happens within a second, that is a bug, whatever the device or connection.
 - Everything the player does gets a reaction right away. If the result takes longer than about 300 ms (loading, saving, joining a match, buying), a loader appears on or next to what they acted on, or full screen when the whole game is waiting. It stays until the result is ready, and the same action can't be started again meanwhile.
+- Start loading before the player has to wait, as [Background loading](game-loading.md) says. A loader is for what couldn't be ready in time.
 - Load in the background, or in small steps between frames, so the loader keeps moving. If some work can't avoid blocking, draw the loader first and only then start the work.
 - Long loads show real progress where it is known. A wait that gets stuck times out with a short message and a way to retry or go back.
 - Before calling a feature done, test every action with a slow device, a slow connection and nothing cached, and fix any that freezes or waits without a loader.

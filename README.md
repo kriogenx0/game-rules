@@ -13,6 +13,7 @@ Start with [games.md](rules/games.md), which says which rules apply to 2D and 3D
 | [Play and feel](rules/game-play.md): input, feedback, how units turn, no invisible borders, saves, pause menu, accessibility | Every game |
 | [Frame rate](rules/game-frame-rate.md): above 60 fps, measuring, what to cut first and never, automatic quality | Every game |
 | [Screen and touch](rules/game-screen.md): full screen, safe areas, game UI, controls that don't overlap, no browser gestures | Every game |
+| [Background loading](rules/game-loading.md): what comes next loads out of sight while the player chooses, reads or watches | Every game |
 | [Offline play](rules/game-offline.md): single-player games can be downloaded and played with no connection, wherever possible | Every game with a single-player mode |
 | [Safe spawning](rules/game-spawning.md): nothing can hurt the player where they spawn | Every game |
 | [3D collision](rules/game-collision.md): no clipping, invisible barriers or passing through objects | 3D games |
@@ -76,6 +77,7 @@ Read the guides in docs/game-rules/guides/ when the work touches their topic.
 @docs/game-rules/game-play.md
 @docs/game-rules/game-frame-rate.md
 @docs/game-rules/game-screen.md
+@docs/game-rules/game-loading.md
 @docs/game-rules/game-offline.md
 @docs/game-rules/game-spawning.md
 @docs/game-rules/game-collision.md

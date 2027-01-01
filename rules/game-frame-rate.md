@@ -22,7 +22,7 @@ Every game does these from the start, because the player can't see a difference.
 - **Bake light:** lights and shadows that never change are baked. Only a few lights near the player are real-time.
 - **Keep physics simple:** collide with simple shapes that still match what is visible, and let objects at rest sleep.
 - **Update distant things less often:** animation, physics and AI of faraway units, except anything that can affect the player.
-- **Avoid stutters:** reuse bullets and effects instead of creating them during play, and load areas in the background.
+- **Avoid stutters:** reuse bullets and effects instead of creating them during play, and load areas in the background (see [Background loading](game-loading.md)).
 - **Cap what is active at once:** set a limit on units, loose objects and effects that the slowest device can hold. The limit on units is the same at every quality level.
 - **Don't draw more than the screen shows:** never render faster than its refresh rate, and render less in menus and while paused. This saves heat and battery.
 

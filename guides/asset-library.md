@@ -129,6 +129,35 @@ A web game can skip copying altogether: read `/library/assets.json` (it allows c
 `files["characters/survivor/Survivor.glb"].url`. Each URL names one version of a file and is cached for a year, so
 read the manifest at build or start time to pick up updates.
 
+## Give a character or computer a voice
+
+The library has voices that can say any line a game needs, in `audio/voices/<name>/`. The first is `terminal`, a calm,
+deep male computer voice, for a ship's computer, an announcer or a narrator. `sample.mp3` lets you hear it. It comes with
+`garble-1` to `garble-12` (the voice breaking up into gibberish, for scrambled text or a failing link) and `static-1` to
+`static-12` (bursts of radio static), which play as they are.
+
+To record your own lines, pull the voice and the script that speaks with it:
+
+```sh
+node scripts/party-assets.mjs pull --dest public/assets/party audio/voices/terminal
+curl -fsSL https://partyassets.dancepartygames.com/library/speak.py -o scripts/speak.py
+```
+
+Put the lines in a JSON file, clip name to words, and record them:
+
+```sh
+echo '{"door-locked": "This door is locked. Find another way."}' > lines.json
+python3 scripts/speak.py lines.json public/voice --voice public/assets/party/audio/voices/terminal/voice.wav
+```
+
+- It writes one clip per line, and `clips.json` with each clip's length and text. Show the text as a caption.
+- Run it again after changing lines: only new and changed ones are recorded.
+- `--names names.json` (`{"Xylth": "Zilth"}`) says how to pronounce made-up names. `--dry-run` shows what would be recorded.
+- It records on your computer, not in the game: it needs Python 3.11, ffmpeg and the packages named at the top of the
+  script. Commit the finished clips, since players only download those.
+- Listen to every clip before shipping, above all the ones it lists under "check by ear".
+- Keep one voice per character, and don't give two characters in a game the same one.
+
 ## Formats and conventions
 
 - `.glb` (or self-contained `.gltf`) for web, three.js and Swift/Metal games; `.fbx` for Unreal. Metres, Y-up.

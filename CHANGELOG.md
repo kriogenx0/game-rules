@@ -10,6 +10,8 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+## v1.22.0 (2027-01-01)
+
 - Changed: Play and feel: no invisible borders in any game, 2D or 3D, with no exceptions. Covers map edges, mission areas, turn-back countdowns and the edge of a 2D screen. 3D collision follows it, no longer counts deep water as a barrier by itself, and adds a check along every level edge.
 
 ## v1.21.0 (2026-12-31)

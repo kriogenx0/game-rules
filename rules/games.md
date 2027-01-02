@@ -15,7 +15,7 @@ Rules for AI coding agents (and people) building games and the tools made alongs
 | [Safe spawning](game-spawning.md): nothing can hurt the player where they spawn | Yes | Yes | Yes |
 | [3D collision](game-collision.md): no clipping, invisible barriers or passing through objects | No | No | Yes |
 | [Realistic 3D](game-realistic-3d.md): lighting, geometry, materials, textures, environment | No | No | Yes |
-| [Realism techniques](game-realism-techniques.md): no visible polygons, meshes, procedural generation and modeling, PBR materials, noise and maps, light, bounced light and shadows, reflections, ocean, water, fluids, clouds, smoke, particles, motion and aperture blur, color grade | No | Yes | Only if the art style is realistic |
+| [Realism techniques](game-realism-techniques.md): no visible polygons, meshes, procedural generation and modeling, PBR materials, noise, normal, parallax and roughness maps, light, bounced light and shadows, reflections, ocean, water, fluids, clouds, smoke, particles, motion and aperture blur, color grade | No | Yes | Only if the art style is realistic |
 | [Realistic behavior](game-realistic-behavior.md): physics, animation, camera, audio, characters, world | No | Yes | Yes |
 
 The game's own docs say whether it is 2D or 3D and its art style (see [Art style](#art-style)). If either isn't recorded there, ask before visual work; every game must have an answer.

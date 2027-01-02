@@ -52,7 +52,7 @@ A polygonal shape is anything that shows the mesh it is made of: flat facets on 
 | 2. Procedural generation and modeling | Fills a world with natural variety, and builds objects from rules |
 | 3. PBR materials | React to light the way real ones do |
 | 4. Noise | Turns a flat color into a material: white paper becomes snow |
-| 5. Normal maps | Give flat surfaces depth: tire tracks look pressed in |
+| 5. Normal maps and parallax | Give flat surfaces depth: tire tracks look pressed in, and bricks stand out from the mortar |
 | 6. Roughness maps | Decide what shines: ice does, rubber doesn't |
 | 7. Subsurface scattering | Lets light into skin, snow, leaves and wax, so they glow softly instead of looking like plastic |
 | 8. HDRI sky | Lights the scene and gives shiny things something to reflect |
@@ -147,7 +147,7 @@ Physically based rendering (PBR) describes what a surface is, and the engine wor
 
 The same steps make other materials: sand from flat yellow, asphalt from flat gray, plaster from a flat wall.
 
-## 5. Normal maps give it depth
+## 5. Normal maps and parallax give it depth
 
 - Use them for detail too small to model: treads, seams, scratches, cracks, pores, weave, shallow prints.
 - **Marks go the right way.** Tire tracks, footprints and engraving look pressed in; rivets and welds look raised. If they look reversed, flip the map's green channel, which engines read in opposite ways. Check with light from one side.
@@ -166,6 +166,20 @@ The same steps make other materials: sand from flat yellow, asphalt from flat gr
 - **They last, then fade.** Tracks stay while the player could notice, and fill in slowly with snow, rain or wind. None vanishes in view.
 
 Footprints, sled marks and drag marks work the same way.
+
+### Parallax occlusion mapping makes the depth move
+
+A normal map only changes the light. Parallax occlusion mapping follows the eye's line into a height map, so high parts hide low parts and the gaps shift as the player walks past.
+
+- **Use it on** surfaces with real depth seen from nearby: brick, cobblestones, gravel, cracked mud, tree bark, roof tiles, tire tracks and footprints. Depth of about 1 to 5 cm works best.
+- **Not for** smooth surfaces, tiny detail (a normal map is enough), or anything deep, such as a ditch or a window recess. Those are modeled.
+- **The outline stays flat.** It doesn't change the edge of a wall or the top of a step. Where the edge shows, use real geometry or displacement, or cover it with trim.
+- **The maps match.** Height, normal, color and roughness come from the same source, so the mortar is low in all of them. Load height as data, not color.
+- **Real depth.** Set it in centimeters from the real material. Too much makes the surface swim and stretch.
+- **Shade the gaps.** Let high parts shadow the low ones from the main light, or the depth looks painted on.
+- **No layers or steps.** Use more samples at low angles, where slices show first, and blend between the last two.
+- **Things rest on top.** Feet, wheels and objects sit at the surface's high points, and don't float over it or sink in.
+- **Fade it out with distance** into the plain normal map, so gradually that the player doesn't see it. It costs the most when it fills the screen, so near surfaces only, and fewer samples when the frame rate drops.
 
 ## 6. Roughness maps decide what shines
 
@@ -439,6 +453,7 @@ All of this still holds the frame rate in [Frame rate](game-frame-rate.md), whic
 
 - Turn off the color textures and look at the surface in plain gray with a low light from one side. Snow still reads as snow, and tracks still read as pressed in.
 - Move the light to the other side. The dents still look like dents.
+- Walk along a brick wall and a cobbled street, looking at a low angle. The gaps shift and hide behind the high parts, with no slices, swimming or visible line where the effect ends.
 - Make every color the same gray and move the light. Ice, rubber and snow can still be told apart by how they shine.
 - Put the sun behind a leaf, an ear and a snow edge. They glow, and a rock beside them doesn't.
 - Turn off the sun. Trees, rocks and walls still have soft shade where they meet the ground.

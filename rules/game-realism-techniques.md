@@ -58,7 +58,7 @@ A polygonal shape is anything that shows the mesh it is made of: flat facets on 
 | 8. HDRI sky | Lights the scene and gives shiny things something to reflect |
 | 9. Bounced light (global illumination) | Lights what no lamp or sun reaches, so one window lights a room |
 | 10. Ambient occlusion | Darkens what the open sky can't reach: shade under trees |
-| 11. Soft shadows | Blur with distance, the way real ones do |
+| 11. Soft shadows and cascades | Blur with distance, the way real ones do, and stay sharp from the player's feet to the far hills |
 | 12. Reflections | Show the world around in water, glass, metal, wet ground and mirrors |
 | 13. Volumetric lighting | Makes light visible in mist, dust and smoke |
 | 14. FFT ocean | Makes a sea of real waves |
@@ -213,7 +213,7 @@ Light goes a little way into some materials, spreads, and comes out again nearby
 - **It softens the light, not the surface.** The line between light and shade blurs, with a hint of red on skin. Pores, grain and highlights stay sharp.
 - **Real distances.** Light spreads millimetres in skin and centimetres in snow and ice. Too far and everything looks like wax.
 - **It needs light.** Nothing glows in the dark or in full shadow.
-- **Pay for it where it shows.** Faces and hands close to the camera get the full version. Leaves, snow and distant characters get a cheap one: a softer light falloff and a glow from behind. When the frame rate drops, use the cheap one everywhere before turning it off.
+- **Pay for it where it shows.** Faces and hands close to the camera get the full version. Leaves, snow and distant characters get a cheap one: a softer light falloff and a glow from behind. When the frame rate drops, use the cheap one everywhere before turning it off. Leaves always keep theirs.
 
 ### Leaf translucency lights up plants
 
@@ -279,6 +279,21 @@ Light comes from the whole sky, not only the sun. Where something blocks the sky
 - **Leaves let light through.** Shadows under trees have gaps and patches of sun, and move with the branches.
 - **No flaws:** no jagged or crawling edges, stripes on lit surfaces, gaps between an object and its shadow, or visible line where shadow quality changes.
 - **When only one softness is affordable,** use a small, even blur and keep the dark patch where things touch the ground.
+
+### Cascaded shadow maps cover the whole view
+
+One shadow map stretched over a large world gives blocky shadows up close. Cascades split the view into zones by distance, each with its own map, so shadows near the player get the most detail.
+
+- **Use them for the sun and moon** in any large outdoor place. Lamps and small rooms don't need them.
+- **Three or four zones** on a strong device, two on a weak one. Make the nearest small, about 5 to 15 m, and each next one two to four times longer.
+- **The switch never shows.** Blend neighboring zones over about a tenth of their length, and keep the softness the same in meters on both sides. No line runs across the ground ahead of the player.
+- **Shadows hold still.** Keep each zone a fixed size and move it only in whole shadow-map pixels, so edges don't crawl as the camera moves or turns. A moving sun moves them smoothly.
+- **Nothing is missing.** Tall things behind the camera or off screen still cast shadows into view.
+- **Attached and clean.** Tune the bias for each zone: too little gives stripes, too much makes shadows come loose from feet and walls.
+- **Shadows don't just stop.** Past the last zone, fade into baked shadows, a simple far shadow or ambient occlusion. Distant forests and hills still look shaded.
+- **Save time in the far zones.** Update them every second to fourth frame, with simpler models and no small clutter. The nearest updates every frame. Things that never move can be kept from frame to frame.
+- **When the frame rate drops,** lower the far zones' detail first, then the number of zones, then the distance. The nearest zone keeps its quality longest.
+- An engine system that does the same job, such as virtual shadow maps, can replace them if it meets these points.
 
 ## 12. Reflections show the world around
 
@@ -473,6 +488,7 @@ All of this still holds the frame rate in [Frame rate](game-frame-rate.md), whic
 - Put the sun behind a leaf, an ear and a snow edge. They glow, and a rock beside them doesn't.
 - Turn off the sun. Trees, rocks and walls still have soft shade where they meet the ground.
 - Put a chrome ball and a plain gray ball in the scene. The chrome one shows the same sky as the background, and the gray one is brightest on the sun's side.
+- Walk and turn slowly in low sun with long shadows, then color each shadow zone to see where they meet. With the colors off, no line, crawling edge or sudden change shows, and a character's shadow touches their feet.
 - Compare an object's shadow near its base and far from it, and its reflection where it touches the surface.
 - Turn off motion blur, aperture blur, volumetric lighting and the color grade. The scene still looks real without them.
 - Walk past water, glass, a wet street and a car while turning the camera. Reflections stay in place, don't cut off at the screen edge, and show the room or street they are in.

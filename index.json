@@ -112,7 +112,7 @@
     {
       "slug": "game-realism-techniques",
       "title": "Realism techniques",
-      "description": "For games with a realistic art style: the level of realism expected of every one, and no polygonal shape is ever visible, not even in an explosion. Plus 22 techniques: high poly geometry, procedural generation and modeling, PBR materials, noise, normal maps and parallax occlusion mapping, roughness maps, subsurface scattering and leaf translucency, HDRI sky, bounced light (global illumination), ambient occlusion, soft shadows, reflections, volumetric lighting, FFT ocean, ray-traced water, fluid simulation, ray-marched clouds, smoke, particles, motion blur, camera aperture blur and color grade. When to use each, what makes it look right, and which go first when the frame rate drops.",
+      "description": "For games with a realistic art style: the level of realism expected of every one, and no polygonal shape is ever visible, not even in an explosion. Plus 22 techniques: high poly geometry, procedural generation and modeling, PBR materials, noise, normal maps and parallax occlusion mapping, roughness maps, subsurface scattering and leaf translucency, HDRI sky, bounced light (global illumination), ambient occlusion, soft shadows and cascaded shadow maps, reflections, volumetric lighting, FFT ocean, ray-traced water, fluid simulation, ray-marched clouds, smoke, particles, motion blur, camera aperture blur and color grade. When to use each, what makes it look right, and which go first when the frame rate drops.",
       "path": "rules/game-realism-techniques.md",
       "applies": [
         "2d-realistic",

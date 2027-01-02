@@ -10,6 +10,9 @@ To release, rename **Unreleased** to `## vX.Y.Z (YYYY-MM-DD)`, set the same vers
 
 ## Unreleased
 
+- Changed: Realism techniques: two new techniques, smoke (color by source, how it moves, light inside it, filling rooms) and camera aperture blur (when to use it, focus, round lights, clean edges, a setting to turn it off). Planar reflections becomes Reflections, which covers every kind and when to use each. Meshes and particles say more: real parts and thickness, clean shading, joined to the ground; particles that hit things, leave marks and come in layers. Bounced light says more: needed outdoors too, its color, how it fades, glowing things, and light on moving characters. Later techniques are renumbered.
+- Changed: Realistic behavior: depth of field is slight or off in normal play, and used fully for aiming, cutscenes and photo mode.
+
 ## v1.24.0 (2027-01-01)
 
 - Changed: Realism techniques: a new section, "The expected level", says how good every realistic game must look, in a browser too: detail that holds up close, light that makes the scene, full and varied places, depth, water, a world that answers and a steady picture. Games reach it in one small place first, and compare with any game or picture the person names as their standard.

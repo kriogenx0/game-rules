@@ -23,7 +23,7 @@ Applies to every 3D game and to 2D games that aim for a realistic look, alongsid
 
 ## Camera
 
-- The camera behaves like a real camera or a real person's view: plausible lens focal length, depth of field, exposure that adapts to bright and dark areas, and motion blur at natural shutter speeds.
+- The camera behaves like a real camera or a real person's view: plausible lens focal length, depth of field, exposure that adapts to bright and dark areas, and motion blur at natural shutter speeds. In normal play, depth of field is slight or off; aiming, cutscenes and photo mode use it fully.
 - Camera movement has weight and smoothing. It never snaps, jitters or clips into geometry.
 - Lens effects (flare, chromatic aberration, grain, vignetting) stay subtle and physically motivated, and can be turned down in settings.
 

@@ -297,9 +297,9 @@ its name, and let the player change it:
   linear.
 - **Exposure** is set so that midday grass and concrete look like a well-exposed photo, not washed out or crushed.
 - **Anti-aliasing:** MSAA, SMAA or TAA. No shimmering edges on fences, wires or distant buildings.
-- **Subtle effects only:** a little bloom on bright lights and the sun, gentle color grading, depth of field only for
-  cutscenes or aiming, motion blur optional. No heavy vignettes, chromatic aberration, lens dirt or film grain that
-  makes it look like a filter.
+- **Subtle effects only:** a little bloom on bright lights and the sun, gentle color grading, depth of field mainly for
+  cutscenes, photo mode and aiming (see the Realism techniques rule), motion blur optional. No heavy vignettes,
+  chromatic aberration, lens dirt or film grain that makes it look like a filter.
 - **Aerial perspective:** distant objects fade toward the sky color with height-aware fog or atmospheric scattering, so
   depth reads like a real landscape.
 
@@ -324,7 +324,7 @@ its name, and let the player change it:
 - **No visible polygons** in a realistic game, in any effect or on any frame. Explosions, fire and smoke are soft and
   lit, never made of balls, cubes or triangles, and debris is irregular with rough broken faces.
 - **Smoke and dust** are lit by the scene (soft particles, lit sprites or volumes), drift with the wind and fade, never
-  flat grey cards.
+  flat grey cards. The Realism techniques rule covers both in full.
 - **Fire and explosions** are emissive, light their surroundings, throw debris and leave scorch decals and smoke.
 - **Impacts** leave material-specific marks and particles: chips and dust on concrete, splinters on wood, sparks and
   dents on metal, splashes on water.

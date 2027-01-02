@@ -63,7 +63,7 @@ A polygonal shape is anything that shows the mesh it is made of: flat facets on 
 | 13. Volumetric lighting | Makes light visible in mist, dust and smoke |
 | 14. FFT ocean | Makes a sea of real waves |
 | 15. Ray-traced water | Reflects and bends light exactly, on fast hardware |
-| 16. Fluid simulation | Lets water, smoke and fire flow and react |
+| 16. Fluid and ripple simulation | Lets water, smoke and fire flow and react, and water ripple when touched |
 | 17. Ray-marched clouds | Gives clouds real depth and light |
 | 18. Smoke | Rolls, thins and takes the light, like a real cloud |
 | 19. Particles | Fill the air and answer what happens: dust, snow, sparks |
@@ -366,7 +366,7 @@ Ray tracing follows light as it bounces off the water and bends into it, includi
 - **No noise or trails** while the water or the camera moves.
 - **Fall back in order:** a planar reflection for flat water, then screen reflections, then a probe or the sky. Use one method per surface, never two at once.
 
-## 16. Fluid simulation
+## 16. Fluid and ripple simulation
 
 Water, smoke, fire and mud that flow and react, instead of playing the same animation.
 
@@ -381,6 +381,21 @@ Water, smoke, fire and mud that flow and react, instead of playing the same anim
 - **Keep it in a small area** near the player, with a fixed limit, and blend its edges into the simple water or smoke around it.
 - **It never explodes.** It stays steady at low frame rates and with fast objects.
 - If the flow affects play, everyone gets the same result at every quality level.
+
+### Ripples answer every touch
+
+Anything that touches water sends out rings. It is the cheapest simulation here, and still water looks like glass without it.
+
+- **Everything makes them:** feet, hands, wheels, boats, bullets, thrown things, falling leaves, fish and rain. Nothing enters, leaves or moves through water without a ripple.
+- **The cause sets the size.** A raindrop makes small, quick rings. A heavy object makes a splash and a few tall waves. Something moving leaves a V-shaped wake, and something still makes none.
+- **Simulate them on a flat grid of heights** that follows the player, 10 to 30 m across. Each frame, every point is pulled toward its neighbors and loses a little height, so rings spread, cross and fade by themselves.
+- **They spread, cross and bounce.** Rings pass through each other, come back from walls, rocks and the shore, and go around what stands in the water.
+- **They fade naturally,** within a few seconds in a puddle and longer in a calm pond. None stops at the edge of the grid: fade them out before it.
+- **They bend what is seen.** Ripples change the reflection, the view of the bottom and the light patterns on it. Close up, they move the surface itself and wet the edge.
+- **On top of the water's own waves.** Add them to the wind waves or current. In a stream they drift with the flow, and in rough water small ones disappear.
+- **Same speed at every frame rate.** Step the simulation at a fixed rate, and limit its strength so it never grows out of control.
+- **Rain and distant water** use a repeating ripple texture with varied timing. Only what the player is near is simulated.
+- **When the frame rate drops,** use a coarser grid, then expanding ring textures where things touch. Water never stops reacting.
 
 ## 17. Ray-marched clouds
 
@@ -493,6 +508,7 @@ All of this still holds the frame rate in [Frame rate](game-frame-rate.md), whic
 - Turn off motion blur, aperture blur, volumetric lighting and the color grade. The scene still looks real without them.
 - Walk past water, glass, a wet street and a car while turning the camera. Reflections stay in place, don't cut off at the screen edge, and show the room or street they are in.
 - Stand by a mirror, a puddle and a car. Walk past, drive a vehicle by, switch a lamp off and change the time of day. Every change shows in all three.
+- Wade, run, stop, throw a stone and fire into still water, next to a wall. Rings match each cause, bounce, bend the reflection and fade, with no square edge.
 - Watch smoke from its start until it is gone, with the sun in front and behind, and walk through it. It has a bright and a dark side, no flat cards and no visible loop.
 - Pull focus from near to far on a scene with lights and hair. Edges stay clean, lights are round, and text stays sharp.
 - Circle the nearest models with the light low. No gaps, paper-thin parts, shading smears or clean lines where they meet the ground.

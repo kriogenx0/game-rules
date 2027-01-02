@@ -60,7 +60,7 @@ A polygonal shape is anything that shows the mesh it is made of: flat facets on 
 | 10. Ambient occlusion | Darkens what the open sky can't reach: shade under trees |
 | 11. Soft shadows and cascades | Blur with distance, the way real ones do, and stay sharp from the player's feet to the far hills |
 | 12. Reflections | Show the world around in water, glass, metal, wet ground and mirrors |
-| 13. Volumetric lighting | Makes light visible in mist, dust and smoke |
+| 13. Volumetric lighting and god rays | Makes light visible in mist, dust and smoke, in shafts where something blocks part of it |
 | 14. FFT ocean | Makes a sea of real waves |
 | 15. Ray-traced water | Reflects and bends light exactly, on fast hardware |
 | 16. Fluid and ripple simulation | Lets water, smoke and fire flow and react, and water ripple when touched |
@@ -331,7 +331,7 @@ For a planar reflection:
 - **Draw less in it:** a lower resolution, simpler models, and no small clutter, screen effects or other reflections. Draw nothing when the surface is out of view.
 - **When the frame rate drops,** update it every second to fourth frame at a lower resolution before removing it, as the Frame rate rule says. Then fall back to a probe or the sky, never to a surface with no reflection. A mirror that matters to play always works.
 
-## 13. Volumetric lighting
+## 13. Volumetric lighting and god rays
 
 Beams through trees, windows and doors, and the glow around a street light in fog.
 
@@ -341,6 +341,20 @@ Beams through trees, windows and doors, and the glow around a street light in fo
 - **Keep it subtle.** The player still sees enemies, hazards and the path through it.
 - **Uneven and moving.** Noise varies the mist, which drifts slowly. No stripes, blocks or flicker.
 - It is an early cut when the frame rate drops. Plain distance fog stays.
+
+### God rays are the gaps between shadows
+
+Shafts of sunlight show when something blocks part of the light: treetops, clouds, a window frame, a broken roof, the surface of the sea.
+
+- **Shaped by what blocks the light.** Each shaft comes through a real gap, matches its shape, and lands on a real patch of light on the ground.
+- **Parallel, but they seem to spread.** Shafts from the sun run side by side and only appear to fan out from it because of perspective. Shafts from a lamp really do spread.
+- **They move with the cause.** Leaves sway and the shafts flicker softly, clouds pass and they fade, someone walks through and cuts them.
+- **Soft edges,** blurrier farther from the gap, and fainter as they go down through the air.
+- **The time and the air decide.** Strongest with a low sun, morning mist, a dusty room or after rain. Most of the day there are few or none, so they stay special.
+- **The sun's color:** warm when it is low, pale at noon, blue-green underwater, where they sway with the waves.
+- **Use the sun's shadow maps** to find where the air is lit, so shafts are right from every direction, also when the sun is off screen.
+- **The cheap version** smears bright sky outward from the sun on the screen. It works only while the sun is in view, so fade it out before the sun reaches the edge, and never let it shine through walls or objects in front.
+- **Draw at half resolution or less,** with a little noise smoothed over several frames, and keep edges clean against trees and walls.
 
 ## 14. An FFT ocean makes real waves
 
@@ -516,6 +530,7 @@ All of this still holds the frame rate in [Frame rate](game-frame-rate.md), whic
 - Record every explosion, impact and breaking object, and step through it frame by frame, up close and at the lowest quality level. No frame shows a polygonal shape.
 - Turn off every direct light's own contribution and look at the bounced light alone. It is brightest near sunlit surfaces, carries their color, and fades into the corners.
 - Walk a character from sun into a room and past a colored wall. The light on them changes smoothly to match.
+- Look through trees at a low sun in mist, then turn until the sun is off screen. Shafts stay lined up with the gaps and the patches of light below, with no stripes, and disappear when the mist does.
 - Close a door on a lit room. The room beyond goes dark, with no light through the walls.
 - Look at the sea from high up and along the horizon: no repeats and no shimmer. A floating object sits on the waves.
 - Generate many worlds by code and check that each can be finished.

@@ -35,7 +35,7 @@ The game's own docs say whether it is 2D or 3D and its art style (see [Art style
 
 ## Guides
 
-The game-rules repo also has longer guides, which a game can copy next to these rules. Two add detail to a rule above and are requirements where they apply: `realistic-3d.md` for 3D games and `mobile-controls.md` for touch controls in a browser. The rest are ideas and how-tos: game design, settings, building components, city zones and getting assets.
+The game-rules repo also has longer guides, which a game can copy next to these rules. Three add detail to a rule above and are requirements where they apply: `realistic-3d.md` for 3D games, `realism-techniques.md` for games with a realistic art style and `mobile-controls.md` for touch controls in a browser. The rest are ideas and how-tos: game design, settings, building components, city zones and getting assets.
 
 ## Art style
 

@@ -67,7 +67,7 @@ other exception in the game's docs with the reason. In a realistic game, effects
 |---|---|---|
 | Base color (albedo) | Always | sRGB. No baked shadows or highlights. |
 | Normal | Always | Linear (non-color). OpenGL (Y+) for three.js and Godot, DirectX (Y-) for Unreal; flip the green channel to match. |
-| Roughness | Always | Linear. Never one value across a whole object. Ice shines, rubber doesn't (see the Realism techniques rule, `game-realism-techniques.md`). |
+| Roughness | Always | Linear. Never one value across a whole object. Ice shines, rubber doesn't (see [Realism techniques in detail](realism-techniques.md)). |
 | Ambient occlusion | Almost always | Linear. Use the model's own baked AO, or the texture's AO for tiled surfaces. |
 | Metalness | Metal parts | Linear. Metals are 1, everything else 0; only rust, dirt and paint edges fall between. |
 | Height / displacement | Close-up rough surfaces | Brick, cobblestones, rock, bark: parallax or real displacement where the engine allows. |
@@ -123,7 +123,7 @@ listed, find a photo of the real thing and list its features the same way in the
 | **Roof tiles and shingles** | Overlapping rows with real depth, moss and dirt in the lower rows, ridge caps | Tiles about 0.3 × 0.4 m; shingles 0.3 × 1 m |
 | **Metal roofing** | Corrugation or standing seams in the geometry or normal map, rust at fasteners and edges | Corrugation pitch 76 mm |
 | **Grass and soil** | Blades or clumps in 3D near the camera, mixed greens and browns, bare patches, worn paths | |
-| **Snow** | Soft drifts, wind ripples, fine grain, off-white with bluer hollows, tracks and footprints pressed in (see the Realism techniques rule, `game-realism-techniques.md`) | Ripples 5 to 20 cm apart, under 1 cm high |
+| **Snow** | Soft drifts, wind ripples, fine grain, off-white with bluer hollows, tracks and footprints pressed in (see [Realism techniques in detail](realism-techniques.md)) | Ripples 5 to 20 cm apart, under 1 cm high |
 | **Sand, gravel, rock** | Grain at real size, larger stones scattered as meshes, wet darker band at water | |
 | **Fabric and canvas** | Weave in the normal map, folds in the geometry, fraying and stains | |
 | **Ice** | Clear reflections of the sky and surroundings, broken by duller scratches, frost and patches of snow; cracks and bubbles below the surface | |
@@ -207,7 +207,7 @@ Movement speeds are real (walk 1.4 m/s, run 5 to 7 m/s, tanks 40 to 70 km/h) unl
 
 ## 8. Lighting, shadows and sky
 
-For a realistic art style, the Realism techniques rule (`game-realism-techniques.md`) covers ambient occlusion, HDRI
+For a realistic art style, [Realism techniques in detail](realism-techniques.md) covers ambient occlusion, HDRI
 skies, soft shadows, reflections and volumetric light; this section adds the details.
 
 - **Physically based lighting.** Use the engine's physical light units (three.js r155 and later does this by default;
@@ -298,7 +298,7 @@ its name, and let the player change it:
 - **Exposure** is set so that midday grass and concrete look like a well-exposed photo, not washed out or crushed.
 - **Anti-aliasing:** MSAA, SMAA or TAA. No shimmering edges on fences, wires or distant buildings.
 - **Subtle effects only:** a little bloom on bright lights and the sun, gentle color grading, depth of field mainly for
-  cutscenes, photo mode and aiming (see the Realism techniques rule), motion blur optional. No heavy vignettes,
+  cutscenes, photo mode and aiming (see [Realism techniques in detail](realism-techniques.md)), motion blur optional. No heavy vignettes,
   chromatic aberration, lens dirt or film grain that makes it look like a filter.
 - **Aerial perspective:** distant objects fade toward the sky color with height-aware fog or atmospheric scattering, so
   depth reads like a real landscape.
@@ -324,7 +324,7 @@ its name, and let the player change it:
 - **No visible polygons** in a realistic game, in any effect or on any frame. Explosions, fire and smoke are soft and
   lit, never made of balls, cubes or triangles, and debris is irregular with rough broken faces.
 - **Smoke and dust** are lit by the scene (soft particles, lit sprites or volumes), drift with the wind and fade, never
-  flat grey cards. The Realism techniques rule covers both in full.
+  flat grey cards. See [Realism techniques in detail](realism-techniques.md).
 - **Fire and explosions** are emissive, light their surroundings, throw debris and leave scorch decals and smoke.
 - **Impacts** leave material-specific marks and particles: chips and dust on concrete, splinters on wood, sparks and
   dents on metal, splashes on water.

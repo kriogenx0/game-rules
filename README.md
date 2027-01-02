@@ -27,6 +27,7 @@ Longer companions to the rules, in [guides/](guides). The rules win where the tw
 
 | Guide | Kind |
 |---|---|
+| [Realism techniques in detail](guides/realism-techniques.md): how to do each realism technique, from meshes and bounced light to smoke, ripples and god rays, what goes wrong and how to check it | Requirements for games with a realistic look |
 | [Realistic 3D in detail](guides/realistic-3d.md): textures, real sizes, lighting, ray tracing, a scene audit and a screenshot review | Requirements for 3D games |
 | [Mobile and touch controls](guides/mobile-controls.md): browser gestures to turn off, code, icon buttons, phone checks | Requirements for touch games |
 | [Game design inspiration](guides/game-design.md): weapons, maps, styles, movement, mechanics, damage, weather | Ideas |

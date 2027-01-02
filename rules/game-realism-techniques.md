@@ -49,7 +49,7 @@ A polygonal shape is anything that shows the mesh it is made of: flat facets on 
 | Technique | What it does |
 |---|---|
 | 1. High poly geometry | Gives real shapes and smooth outlines |
-| 2. Procedural generation | Fills a world with natural variety |
+| 2. Procedural generation and modeling | Fills a world with natural variety, and builds objects from rules |
 | 3. PBR materials | React to light the way real ones do |
 | 4. Noise | Turns a flat color into a material: white paper becomes snow |
 | 5. Normal maps | Give flat surfaces depth: tire tracks look pressed in |
@@ -89,7 +89,7 @@ Get them right in this order. Later ones can't hide what earlier ones lack.
 - **Small triangles are waste.** Detail smaller than a pixel costs time and flickers.
 - Collision uses simple shapes that still match what is visible.
 
-## 2. Procedural generation makes variety
+## 2. Procedural generation and modeling make variety
 
 Rules place and shape things, such as terrain, forests, rocks, buildings and clutter, instead of a person placing each one.
 
@@ -99,6 +99,21 @@ Rules place and shape things, such as terrain, forests, rocks, buildings and clu
 - **The same seed gives the same world,** on every device and for every player in it. Save the seed and what the player changed.
 - **Check every result by code:** the goal can be reached, nothing floats, overlaps or blocks the way, and no one spawns inside anything. If a result fails, make another.
 - **Generate ahead of time** or while loading, or in the background far from the player. Play never stutters and nothing pops in.
+
+### Procedural modeling builds the objects
+
+Rules build the model itself, so one set of rules gives a hundred different trees, rocks, buildings, fences or pipes.
+
+- **Good for** things that grow, repeat or follow a path: plants, rocks, cliffs, buildings, roads, walls, cables, stairs. Faces, hero vehicles and weapons are modeled by hand or scanned.
+- **Build it the way the real thing is made.** A tree grows from trunk to branch to twig, thinner at each fork and reaching for light. A wall is laid brick by brick, a roof sits on beams, a cable sags under its own weight.
+- **Start from photos.** Measure real sizes, angles and spacing, and set limits from them, so no setting gives an impossible object.
+- **Few, clear settings,** such as height, age, width, damage and seed. Changing one keeps the rest believable: an older tree is thicker, more crooked and has dead branches.
+- **Change the structure, not only the size.** Stretched copies of one shape still look like copies.
+- **Finish it like any other model:** rounded edges, real thickness, clean joins with no gaps or parts cutting through each other, even texture scale with no stretching, normals, a collision shape and simpler versions for distance.
+- **Never leave raw shapes.** Boxes, cylinders and smooth noise blobs are where the rules start, not what the player sees.
+- **Add wear last,** where it would really happen: chipped corners, moss on the damp side, sag in the middle.
+- **Build ahead of time** when you can, and save the result. What is built during play is built in the background and reused.
+- **Look at many.** Lay out 20 or more results side by side with different seeds, next to photos. Fix the rules until none looks wrong and no two look the same.
 
 ## 3. PBR materials react to light like real ones
 
@@ -209,11 +224,10 @@ Light hits one surface and lights the next (global illumination, or indirect lig
 - **Bright surfaces bounce more.** A white room fills with light and a dark one stays moody with the same lamp. Base colors have to be realistic for this to work.
 - **It is soft.** Bounced light has no sharp shadows, only gentle shade where things meet.
 - **Glowing things count:** screens, neon, fire and lit windows light what is near them.
-
 - **Rooms, caves, forests and narrow streets need it most.** Without it, they are black or evenly gray.
-- **Bake it when the lights and walls don't move.** It costs almost nothing in play. Light probes carry it to characters and moving things, so they match the room they are in.
+- **Bake it when the lights and walls don't move.** It costs almost nothing in play.
 - **Do it live only when light really changes,** such as a moving sun, a lamp the player carries or walls that break, and the slowest device has room for it. Otherwise blend between a few baked versions.
-- **Characters and moving things get it too.** They pick up the light and color of where they stand, and it changes smoothly as they move, with no jump between probes.
+- **Characters and moving things get it too.** Light probes give them the light and color of where they stand, which changes smoothly as they move, with no jump between probes.
 - **No leaks.** Light never comes through walls, under floors or around closed doors.
 - **No flicker, blotches or lag.** When a lamp goes out, its bounced light goes with it.
 - **Don't add it twice.** Remove the flat fill light that stood in for it.

@@ -62,10 +62,10 @@ The guide `realism-techniques.md` (Realism techniques in detail) is required too
 | 10. Ambient occlusion | Soft shade where things meet and under trees, baked in so it never disappears. |
 | 11. Soft shadows and cascaded shadow maps | Shadows are crisp where things touch and softer farther away. Outdoors, cascades keep them sharp near the player, with no visible line, crawling edge or sudden end. |
 | 12. Dynamic reflections | Every shiny surface reflects its real surroundings. Moving things, lights, time and weather show in it, and nothing cuts off at the screen edge. |
-| 13. Volumetric lighting and god rays | Light shows in mist, dust and smoke. Shafts line up with real gaps and with the light they cast, and clear air has none. |
+| 13. Volumetric lighting and god rays | Sunlight, lamps, headlights and fires all show in mist, dust and smoke, in their own color, and objects cut the beams. Shafts line up with real gaps and with the light they cast, and clear air has none. |
 | 14. FFT water | Seas and large lakes have waves of every size that fit the wind, with foam, light through the crests and no repeat. Boats float on the waves the player sees, and ripples and wakes show on top. |
 | 15. Ray-traced water | An extra for fast hardware. The water looks right without it. |
-| 16. Fluid and ripple simulation | Whatever touches water makes ripples that spread, bounce, bend the reflection and fade. Simulate other fluids only where the player touches or watches them closely. |
+| 16. Fluid and ripple simulation | Whatever touches water makes ripples that spread, bounce, bend the reflection and fade. Liquids pour, splash, run downhill and wet what they touch, each with its own thickness, and never look like blobs. Simulate them only where the player touches or watches them closely. |
 | 17. Ray-marched clouds | Clouds have real depth, fit the weather, glow at the edges near the sun, drift with the wind and shade the land. Where the sky never changes and the player stays on the ground, the sky picture can hold them. |
 | 18. Smoke | Smoke has thickness, a bright and a dark side and a color from its source. It rolls, thins, follows the wind and fills rooms. Never flat cards or a visible loop. |
 | 19. Particles | Every particle has a cause and matches its material. It is lit by the scene, hits things, leaves marks and has soft edges. |

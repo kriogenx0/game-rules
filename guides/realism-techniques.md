@@ -317,6 +317,19 @@ Beams through trees, windows and doors, and the glow around a street light in fo
 - **Uneven and moving.** Noise varies the mist, which drifts slowly. No stripes, blocks or flicker.
 - It is an early cut when the frame rate drops. Plain distance fog stays.
 
+### Every light can light the air
+
+- **Lamps, headlights, flashlights, fires, signs and screens** do it as well as the sun. A street light in fog has a soft cone below it, a headlight a long beam, and a fire an uneven, flickering glow.
+- **The air decides how much.** Thin haze gives a faint glow, thick fog a bright one that swallows what is behind it. Smoke, dust and steam catch the light only where they are.
+- **It fades properly:** with distance from the lamp, and again on the way to the eye, so a far light in fog is a dim, blurred spot.
+- **Objects cut it.** A person in front of a headlight throws a dark shaft through the fog. Light never fills the air behind a wall.
+- **It keeps its color.** Two lights of different colors mix where their beams cross.
+- **Fog has a shape.** It lies in hollows and over water, thins with height, drifts with the wind, and is stirred by what moves through it.
+- **It lights everything in the fog the same way.** Smoke, particles, glass and characters in the same air get the same haze and glow.
+- **Moving lights leave no trail,** and a light switched off takes its beam with it at once.
+- **Use one shared 3D grid** in front of the camera for fog and light, finer near the player. Every light adds to it, so ten lamps cost little more than one. Small lamps that never move can use a soft glow shape instead.
+- **Choose which lights count.** Only the few brightest or nearest cast shadows through the air.
+
 ### God rays are the gaps between shadows
 
 Shafts of sunlight show when something blocks part of the light: treetops, clouds, a window frame, a broken roof, the surface of the sea.
@@ -376,6 +389,18 @@ Water, smoke, fire and mud that flow and react, instead of playing the same anim
 - **Keep it in a small area** near the player, with a fixed limit, and blend its edges into the simple water or smoke around it.
 - **It never explodes.** It stays steady at low frame rates and with fast objects.
 - If the flow affects play, everyone gets the same result at every quality level.
+
+### Liquids pour, splash and flow
+
+- **Falling water breaks up.** A stream leaves smooth, thins as it speeds up, then splits into ropes, drops and mist. A waterfall is mostly white by the bottom.
+- **A splash has parts:** a thin crown or sheet, drops thrown from its rim, then rings, foam and bubbles. Its size and direction come from what hit, how fast and at what angle.
+- **Liquid finds its level.** It runs downhill, fills hollows, spills over the lowest edge and settles flat. In a glass, tank or boat it tilts and sloshes as the container moves, and stays level when the container is still.
+- **Thickness changes everything.** Water is quick and breaks into drops. Oil slides in a smooth sheet. Honey and lava fold and coil. Blood is a little thicker than water. Mud holds its shape until pushed.
+- **It looks like one liquid.** Blend particles into a single smooth surface that reflects and bends light. Separate balls or blobs never show. Thin parts are clear, deep parts take on color, and broken water turns white with foam.
+- **It wets what it touches.** Surfaces turn darker and shinier, drips run down and hang from edges, puddles stay in the low spots, and all of it dries slowly.
+- **Flow goes around things.** Water piles up in front of a rock, leaves a calm patch behind it, and speeds up through a gap.
+- **Hand over cleanly.** When simulated water lands in a pool or river, it becomes ripples and foam there, with no pop or visible border.
+- **When the frame rate drops,** use fewer, larger particles and a smaller area, then a recorded simulation. The splash still happens every time.
 
 ### Ripples answer every touch
 
@@ -510,6 +535,7 @@ All of this still holds the frame rate in the Frame rate rule (`game-frame-rate.
 - Walk past water, glass, a wet street and a car while turning the camera. Reflections stay in place, don't cut off at the screen edge, and show the room or street they are in.
 - Stand by a mirror, a puddle and a car. Walk past, drive a vehicle by, switch a lamp off and change the time of day. Every change shows in all three.
 - Wade, run, stop, throw a stone and fire into still water, next to a wall. Rings match each cause, bounce, bend the reflection and fade, with no square edge.
+- Pour, spill and splash water onto a floor, down steps and into a pool. It breaks up, runs downhill, wets the surface and settles, with no blobs, leaks or sudden end.
 - Watch smoke from its start until it is gone, with the sun in front and behind, and walk through it. It has a bright and a dark side, no flat cards and no visible loop.
 - Pull focus from near to far on a scene with lights and hair. Edges stay clean, lights are round, and text stays sharp.
 - Circle the nearest models with the light low. No gaps, paper-thin parts, shading smears or clean lines where they meet the ground.
@@ -518,6 +544,7 @@ All of this still holds the frame rate in the Frame rate rule (`game-frame-rate.
 - Turn off every direct light's own contribution and look at the bounced light alone. It is brightest near sunlit surfaces, carries their color, and fades into the corners.
 - Walk a character from sun into a room and past a colored wall. The light on them changes smoothly to match.
 - Look through trees at a low sun in mist, then turn until the sun is off screen. Shafts stay lined up with the gaps and the patches of light below, with no stripes, and disappear when the mist does.
+- Stand in fog at night with a street light, a car's headlights and a fire. Each has its own shape and color, a person walking through cuts the beams, and nothing glows through a wall.
 - Close a door on a lit room. The room beyond goes dark, with no light through the walls.
 - Raise the wind from calm to storm, and put the camera at the waterline. Waves grow smoothly, a boat rides them, its wake shows on top, and crests glow against the sun.
 - Watch the clouds speed through a day, from clear to storm, then look from below, from above and from inside one. Shapes stay natural, shadows cross the land with them, and no stripes, noise or repeats show.

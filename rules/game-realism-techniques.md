@@ -54,7 +54,7 @@ A polygonal shape is anything that shows the mesh it is made of: flat facets on 
 | 4. Noise | Turns a flat color into a material: white paper becomes snow |
 | 5. Normal maps and parallax | Give flat surfaces depth: tire tracks look pressed in, and bricks stand out from the mortar |
 | 6. Roughness maps | Decide what shines: ice does, rubber doesn't |
-| 7. Subsurface scattering | Lets light into skin, snow, leaves and wax, so they glow softly instead of looking like plastic |
+| 7. Subsurface scattering and leaf translucency | Lets light into skin, snow, leaves and wax, so they glow softly instead of looking like plastic |
 | 8. HDRI sky | Lights the scene and gives shiny things something to reflect |
 | 9. Bounced light (global illumination) | Lights what no lamp or sun reaches, so one window lights a room |
 | 10. Ambient occlusion | Darkens what the open sky can't reach: shade under trees |
@@ -214,6 +214,20 @@ Light goes a little way into some materials, spreads, and comes out again nearby
 - **Real distances.** Light spreads millimetres in skin and centimetres in snow and ice. Too far and everything looks like wax.
 - **It needs light.** Nothing glows in the dark or in full shadow.
 - **Pay for it where it shows.** Faces and hands close to the camera get the full version. Leaves, snow and distant characters get a cheap one: a softer light falloff and a glow from behind. When the frame rate drops, use the cheap one everywhere before turning it off.
+
+### Leaf translucency lights up plants
+
+A leaf is so thin that sunlight comes out the other side. Without this, trees and grass look like painted paper or dark plastic.
+
+- **Every leaf, blade of grass, petal and fern has it,** near and far, so a forest doesn't go dark where the detailed plants end.
+- **Brightest looking toward the sun.** Seen from below or against the light, leaves glow. With the sun behind the player, they show their normal color and a slight shine.
+- **The color changes.** Light that comes through is a brighter, yellower green than the leaf's surface. Autumn leaves glow orange and red. Petals keep their own color.
+- **Veins and stems stay darker.** A map of thickness shows them, along with holes, dry spots and brown edges. Thick or waxy leaves let less through, and bark none.
+- **Shadows fall through it.** The shadow of one leaf shows on the glowing side of another, and leaves deep inside the tree or in full shade don't glow.
+- **The light below changes too.** Under a thick canopy it is soft and slightly green, with brighter patches of sun.
+- **Both sides are lit.** The back of a leaf is paler and duller, never black.
+- **It moves with the wind.** Leaves flicker between bright and dark as they turn, without shimmering at a distance.
+- **Keep it cheap.** Two-sided shading with one added light from behind is enough for nearly all plants. It stays on at every quality level.
 
 ## 8. An HDRI sky lights the scene
 
@@ -455,6 +469,7 @@ All of this still holds the frame rate in [Frame rate](game-frame-rate.md), whic
 - Move the light to the other side. The dents still look like dents.
 - Walk along a brick wall and a cobbled street, looking at a low angle. The gaps shift and hide behind the high parts, with no slices, swimming or visible line where the effect ends.
 - Make every color the same gray and move the light. Ice, rubber and snow can still be told apart by how they shine.
+- Stand under a tree and look up toward the sun, then walk around to the sunny side. Leaves glow with dark veins from below, show their normal color from the front, and distant trees match.
 - Put the sun behind a leaf, an ear and a snow edge. They glow, and a rock beside them doesn't.
 - Turn off the sun. Trees, rocks and walls still have soft shade where they meet the ground.
 - Put a chrome ball and a plain gray ball in the scene. The chrome one shows the same sky as the background, and the gray one is brightest on the sun's side.

@@ -19,7 +19,7 @@ The numbers match the rule's list. Read a technique's section before working on 
 11. [Soft shadows](#11-soft-shadows)
 12. [Reflections show the world around](#12-reflections-show-the-world-around)
 13. [Volumetric lighting and god rays](#13-volumetric-lighting-and-god-rays)
-14. [An FFT ocean makes real waves](#14-an-fft-ocean-makes-real-waves)
+14. [FFT water makes real waves](#14-fft-water-makes-real-waves)
 15. [Ray-traced water](#15-ray-traced-water)
 16. [Fluid and ripple simulation](#16-fluid-and-ripple-simulation)
 17. [Ray-marched clouds](#17-ray-marched-clouds)
@@ -312,7 +312,7 @@ Shafts of sunlight show when something blocks part of the light: treetops, cloud
 - **The cheap version** smears bright sky outward from the sun on the screen. It works only while the sun is in view, so fade it out before the sun reaches the edge, and never let it shine through walls or objects in front.
 - **Draw at half resolution or less,** with a little noise smoothed over several frames, and keep edges clean against trees and walls.
 
-## 14. An FFT ocean makes real waves
+## 14. FFT water makes real waves
 
 A fast Fourier transform (FFT) adds up thousands of waves of every size, as in a real sea. Use it for open sea and large lakes. Ponds, puddles and rivers use normal maps or a fluid simulation.
 
@@ -322,7 +322,13 @@ A fast Fourier transform (FFT) adds up thousands of waves of every size, as in a
 - **Foam where waves break:** it appears on folding crests, stretches and fades slowly. Add more at shores, rocks and hulls.
 - **Calmer near land.** Waves get lower and turn toward the beach in shallow water.
 - **Boats float on the same waves the player sees.** Wave height is the same at every quality level and, in multiplayer, for everyone.
-- **Detail near the camera only.** Far water keeps the shine and color and drops the shape, with no shimmer at the horizon.
+- **Ripples go on top.** The FFT makes the wind's waves. Hulls, swimmers, bullets and rain add their own rings and wakes to the same surface (see [16](#16-fluid-and-ripple-simulation)).
+- **Light comes through the crests.** Thin wave tops glow green or blue against the sun, troughs are darker, and the sun leaves a broken path of glints, not one smooth streak.
+- **Fit the size of the water.** A lake has short, low waves, because the wind has less room to build them. Only open sea has long swell, which can come from another direction than today's wind.
+- **Weather changes it slowly.** Waves build and settle over minutes, with more foam and spray as the wind rises. None jumps to a new state.
+- **It works at the waterline and below.** The camera crosses the surface cleanly, and from underneath the same waves bend the light.
+- **Know the cost.** Waves are computed on the graphics card each frame, at 256 by 256 points per patch to start with, and 128 on weak devices. Where that is too much, add up a few dozen simple waves, or play a recorded loop, with the same wind and height.
+- **Detail near the camera only.** The surface is finest close by and coarser with distance, with no visible seams or corners on the waves. Far water keeps the shine and color and drops the shape, with no shimmer at the horizon.
 
 ## 15. Ray-traced water
 
@@ -488,6 +494,7 @@ All of this still holds the frame rate in the Frame rate rule (`game-frame-rate.
 - Walk a character from sun into a room and past a colored wall. The light on them changes smoothly to match.
 - Look through trees at a low sun in mist, then turn until the sun is off screen. Shafts stay lined up with the gaps and the patches of light below, with no stripes, and disappear when the mist does.
 - Close a door on a lit room. The room beyond goes dark, with no light through the walls.
+- Raise the wind from calm to storm, and put the camera at the waterline. Waves grow smoothly, a boat rides them, its wake shows on top, and crests glow against the sun.
 - Look at the sea from high up and along the horizon: no repeats and no shimmer. A floating object sits on the waves.
 - Generate many worlds by code and check that each can be finished.
 - Run the heaviest scene on the slowest device with the cheaper versions on. It still looks real.

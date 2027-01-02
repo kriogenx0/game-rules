@@ -112,7 +112,7 @@
     {
       "slug": "game-realism-techniques",
       "title": "Realism techniques",
-      "description": "For games with a realistic art style: the level of realism expected of every one, and no polygonal shape is ever visible, not even in an explosion. Plus 22 techniques: high poly geometry, procedural generation and modeling, PBR materials, noise, normal maps and parallax occlusion mapping, roughness maps, subsurface scattering and leaf translucency, HDRI sky, bounced light (global illumination), ambient occlusion, soft shadows and cascaded shadow maps, reflections, volumetric lighting and god rays, FFT ocean, ray-traced water, fluid and ripple simulation, ray-marched clouds, smoke, particles, motion blur, camera aperture blur and color grade. What must be true of each, and which go first when the frame rate drops. The guide has the detail.",
+      "description": "For games with a realistic art style: the level of realism expected of every one, and no polygonal shape is ever visible, not even in an explosion. Plus 22 techniques: high poly geometry, procedural generation and modeling, PBR materials, noise, normal maps and parallax occlusion mapping, roughness maps, subsurface scattering and leaf translucency, HDRI sky, bounced light (global illumination), ambient occlusion, soft shadows and cascaded shadow maps, reflections, volumetric lighting and god rays, FFT water, ray-traced water, fluid and ripple simulation, ray-marched clouds, smoke, particles, motion blur, camera aperture blur and color grade. What must be true of each, and which go first when the frame rate drops. The guide has the detail.",
       "path": "rules/game-realism-techniques.md",
       "applies": [
         "2d-realistic",
@@ -170,7 +170,7 @@
     {
       "slug": "realism-techniques",
       "title": "Realism techniques in detail",
-      "description": "How to do each technique in the Realism techniques rule: meshes, procedural modeling, materials, noise, parallax occlusion mapping, leaf translucency, bounced light, cascaded shadow maps, dynamic reflections, god rays, ocean, ripples, clouds, smoke, particles, motion and aperture blur and color grade. What makes each look right, what goes wrong, what it costs and how to check it. Requirements, not ideas.",
+      "description": "How to do each technique in the Realism techniques rule: meshes, procedural modeling, materials, noise, parallax occlusion mapping, leaf translucency, bounced light, cascaded shadow maps, dynamic reflections, god rays, FFT water, ripples, clouds, smoke, particles, motion and aperture blur and color grade. What makes each look right, what goes wrong, what it costs and how to check it. Requirements, not ideas.",
       "path": "guides/realism-techniques.md",
       "kind": "requirements",
       "applies": [

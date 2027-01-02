@@ -270,8 +270,16 @@ Nearly everything reflects something, not only mirrors. A wet street, a car door
 - **The right color.** Bare metal tints what it reflects. Paint, glass, water and plastic don't.
 - **The right place.** It shows what is really there, at the same time of day, moves correctly with the camera, and never shows sky inside a closed room.
 - **Break it up.** Ripples, scratches, smudges and dust bend and dull it, and frost and snow hide it. Only a true mirror is perfect.
-- **Moving things show up** in large, clear reflections: people, vehicles and the player's own character.
 - **Steady.** No noise, trails, flicker or sudden jump from one probe to the next.
+
+**Reflections are dynamic.** They change as the scene does, and never show a frozen picture of it.
+
+- **Moving things show up** in clear reflections: people, vehicles, doors, fire, and the player's own character. They move in step with the real thing.
+- **Light changes show at once.** A lamp that goes out, a muzzle flash, headlights and a passing neon sign all appear in wet ground, glass and metal.
+- **Time and weather show too.** When the sky, sun or rain changes, every probe and sky reflection changes with it.
+- **A baked probe is only the base.** It holds walls and furniture that never move. Add what moves with screen-space, planar or ray-traced reflections, or with a live probe near the player.
+- **Update live probes a little at a time:** one side of the cube per frame, nearest probe first, sooner when something big changes. Blend from the old picture to the new, so nothing jumps.
+- **A cheaper version still moves.** When the frame rate drops, update less often and draw fewer things, but keep the player, nearby characters, vehicles and bright lights in it.
 
 For a planar reflection:
 
@@ -438,6 +446,7 @@ All of this still holds the frame rate in [Frame rate](game-frame-rate.md), whic
 - Compare an object's shadow near its base and far from it, and its reflection where it touches the surface.
 - Turn off motion blur, aperture blur, volumetric lighting and the color grade. The scene still looks real without them.
 - Walk past water, glass, a wet street and a car while turning the camera. Reflections stay in place, don't cut off at the screen edge, and show the room or street they are in.
+- Stand by a mirror, a puddle and a car. Walk past, drive a vehicle by, switch a lamp off and change the time of day. Every change shows in all three.
 - Watch smoke from its start until it is gone, with the sun in front and behind, and walk through it. It has a bright and a dark side, no flat cards and no visible loop.
 - Pull focus from near to far on a scene with lights and hair. Edges stay clean, lights are round, and text stays sharp.
 - Circle the nearest models with the light low. No gaps, paper-thin parts, shading smears or clean lines where they meet the ground.

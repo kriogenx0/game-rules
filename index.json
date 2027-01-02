@@ -170,7 +170,7 @@
     {
       "slug": "realism-techniques",
       "title": "Realism techniques in detail",
-      "description": "How to do each technique in the Realism techniques rule: meshes, procedural modeling, materials, noise, parallax occlusion mapping, leaf translucency, bounced light, cascaded shadow maps, dynamic reflections, god rays, FFT water, ripples, clouds, smoke, particles, motion and aperture blur and color grade. What makes each look right, what goes wrong, what it costs and how to check it. Requirements, not ideas.",
+      "description": "How to do each technique in the Realism techniques rule: meshes, procedural generation and modeling, materials, noise, parallax occlusion mapping, leaf translucency, bounced light, cascaded shadow maps, dynamic reflections, god rays, FFT water, ripples, clouds, smoke, particles, motion and aperture blur and color grade. What makes each look right, what goes wrong, what it costs and how to check it. Requirements, not ideas.",
       "path": "guides/realism-techniques.md",
       "kind": "requirements",
       "applies": [

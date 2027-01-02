@@ -56,6 +56,25 @@ Rules place and shape things, such as terrain, forests, rocks, buildings and clu
 - **Check every result by code:** the goal can be reached, nothing floats, overlaps or blocks the way, and no one spawns inside anything. If a result fails, make another.
 - **Generate ahead of time** or while loading, or in the background far from the player. Play never stutters and nothing pops in.
 
+### Build the world in the order nature did
+
+Each step reads the ones before it, so everything has a reason to be where it is.
+
+1. **Land.** Start with large shapes such as ridges, plains and coasts, then hills, then small bumps. Layered noise alone looks like a crumpled sheet, so bend it, sharpen ridges and flatten valley floors.
+2. **Erosion.** Let simulated rain carve gullies and carry soil down. Slopes end in loose rock, and valleys fill with soil.
+3. **Water.** Rivers start high, join on the way down, widen and reach a lake or the sea. They never run uphill or split for no reason.
+4. **Climate.** Height, distance from water and the side facing the sun decide snow, forest, grass or desert. Zones blend into each other over a wide band.
+5. **Ground.** Slope, height and wetness pick the material: rock where it is steep, mud by the water, soil where it is flat.
+6. **Plants.** Each kind has its own needs for light, water and slope. Big trees come first, smaller plants fill the gaps around them, and seedlings, dead wood and leaf litter come last.
+7. **People.** Towns sit by water, crossings and harbors. Roads join them along gentle slopes, and fields, fences and buildings follow the roads.
+8. **Detail and wear.** Rocks, litter, paths, puddles and tracks, placed by what happened there.
+
+- **Space things naturally.** Keep a smallest distance between neighbors that changes with their size, and vary the density with soft noise. No rows, grids or even carpets, unless people planted them.
+- **Give it rhythm.** Dense forest opens into a clearing, a narrow valley into a wide view. The same mix everywhere is boring, however varied each part is.
+- **Lead the player.** Keep slopes walkable on the main routes, put something worth reaching in view, and leave room for play.
+- **No seams.** When the world is built in pieces, each piece knows its neighbors, so rivers, roads, heights and forests continue across the edge.
+- **Inside buildings too.** Rooms connect sensibly, stairs line up, windows match the outside, and furniture leaves room to walk.
+
 ### Procedural modeling builds the objects
 
 Rules build the model itself, so one set of rules gives a hundred different trees, rocks, buildings, fences or pipes.
@@ -496,7 +515,7 @@ All of this still holds the frame rate in the Frame rate rule (`game-frame-rate.
 - Close a door on a lit room. The room beyond goes dark, with no light through the walls.
 - Raise the wind from calm to storm, and put the camera at the waterline. Waves grow smoothly, a boat rides them, its wake shows on top, and crests glow against the sun.
 - Look at the sea from high up and along the horizon: no repeats and no shimmer. A floating object sits on the waves.
-- Generate many worlds by code and check that each can be finished.
+- Generate many worlds by code and check that each can be finished. Look at a dozen from above and walk through a few: rivers run downhill, zones blend, and no rows, seams or repeats show.
 - Run the heaviest scene on the slowest device with the cheaper versions on. It still looks real.
 - Look at it up close, at normal play distance and from far above: no plain areas, repeats or flicker.
 - Put it next to a photo of the real material.

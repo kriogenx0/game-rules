@@ -51,7 +51,7 @@ The guide `realism-techniques.md` (Realism techniques in detail) is required too
 | Technique | What must be true |
 |---|---|
 | 1. High poly geometry | Meshes are smooth in outline, built from real parts with real thickness, slightly rounded at the edges and joined to the ground. Simpler with distance, and the switch never shows. |
-| 2. Procedural generation and modeling | Worlds and objects built from rules follow real causes and real measurements. No two look the same, none is broken, and people still place what matters. |
+| 2. Procedural generation and modeling | Worlds are built in nature's order: land, erosion, water, climate, plants, then people. Objects built from rules follow real measurements. No two look the same, none is broken, and people still place what matters. |
 | 3. PBR materials | Every surface uses the same full set of maps with real values, and looks right in any light. |
 | 4. Noise | No surface is one flat color. Noise at three sizes or more varies height, normals, roughness and color together: white paper becomes snow. No visible repeat. |
 | 5. Normal maps and parallax occlusion mapping | Small detail catches the light the right way: tire tracks look pressed in. Brick, cobbles, bark and mud seen from nearby use parallax occlusion mapping, so gaps shift as the player moves. Anything deeper is modeled. |

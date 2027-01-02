@@ -398,10 +398,16 @@ The engine steps through the sky and adds up how thick the cloud is, so clouds h
 
 - **Use them when the sky changes or the player gets close:** flying, high mountains, moving weather or time of day. Otherwise the HDRI sky already has clouds.
 - **Real shapes.** Flat bases, puffy tops and wispy edges, from large noise with finer noise eating into it. Clouds of the same kind sit at the same height.
-- **Lit by the sun.** Bright edges when the sun is behind them, darker bases, red and orange at sunset.
+- **The kind fits the weather.** Small separate heaps on a fair day, a flat gray sheet for drizzle, tall dark towers for a storm, thin streaks high up. A weather map says where each kind is and how thick, and changes slowly.
+- **Uneven cover.** Clouds gather in groups and streets with open sky between them, in many sizes. No even pattern, and no repeat from high up.
+- **Lit by the sun.** At each step through the cloud, take a few more steps toward the sun to see how much light is left. That gives bright tops, darker bases and shaded sides, with red and orange at sunset.
+- **Light scatters forward.** Edges near the sun shine like silver. Light also bounces around inside, so thick clouds are gray, not black, and the sky and ground tint their undersides.
+- **They belong to the sky.** Distant clouds fade into the haze and sink toward the horizon with the curve of the earth. They hide the sun, moon and stars, and the sun dims as one passes over.
+- **They show elsewhere:** in water and other reflections, in the soft light on the scene and in god rays.
 - **They change the ground.** Their shadows move over the land, and an overcast sky dims the sun and softens shadows.
 - **They drift and slowly change shape** with the same wind as the trees and waves.
-- **Make them cheap.** Draw them at a half or a quarter of the resolution, spread the work over several frames, and take long steps through empty air. They still show no noise, stripes, or trails when the camera turns.
+- **Flying through one** is white and close, with shreds passing by, and the view fades in and out smoothly. Mountains and aircraft go into clouds with no hard line.
+- **Make them cheap.** Start with about 64 steps toward the horizon and fewer straight up, and stop once the cloud is solid. Draw them at a half or a quarter of the resolution, spread the work over several frames, and take long steps through empty air. They still show no noise, stripes, or trails when the camera turns.
 - On devices that can't hold the frame rate, use an HDRI sky or flat cloud layers with the same weather.
 
 ## 18. Smoke has body
@@ -514,6 +520,7 @@ All of this still holds the frame rate in the Frame rate rule (`game-frame-rate.
 - Look through trees at a low sun in mist, then turn until the sun is off screen. Shafts stay lined up with the gaps and the patches of light below, with no stripes, and disappear when the mist does.
 - Close a door on a lit room. The room beyond goes dark, with no light through the walls.
 - Raise the wind from calm to storm, and put the camera at the waterline. Waves grow smoothly, a boat rides them, its wake shows on top, and crests glow against the sun.
+- Watch the clouds speed through a day, from clear to storm, then look from below, from above and from inside one. Shapes stay natural, shadows cross the land with them, and no stripes, noise or repeats show.
 - Look at the sea from high up and along the horizon: no repeats and no shimmer. A floating object sits on the waves.
 - Generate many worlds by code and check that each can be finished. Look at a dozen from above and walk through a few: rivers run downhill, zones blend, and no rows, seams or repeats show.
 - Run the heaviest scene on the slowest device with the cheaper versions on. It still looks real.
